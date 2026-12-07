@@ -36,6 +36,25 @@
   }
 
   /* ---- search ---- */
+  #cardSheet{position:fixed; inset:0; z-index:40; max-height:none; height:100%; border:0; border-radius:0; background:var(--bg); display:flex; flex-direction:column; padding:calc(8px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom)); overflow:hidden;}
+  #cardSheet[hidden]{display:none;}
+  .fcHead{display:flex; align-items:center; gap:6px; padding-bottom:8px; border-bottom:1px solid var(--line); margin:0 -14px 10px; padding-left:8px; padding-right:14px;}
+  .fcHead h3{margin:0; font-size:18px;}
+  #cardBody{flex:1; min-height:0; display:flex; flex-direction:column;}
+  .fcScroll{flex:1; min-height:0; overflow-y:auto;}
+  .fcScroll .fcImg img{max-height:none;}
+  .fcFoot{flex:none;}
+  .fcsave{flex:none; width:40px; height:40px; border:none; border-radius:12px; background:rgba(169,184,255,.18); color:#C9D3FF; display:flex; align-items:center; justify-content:center; cursor:pointer; margin-right:6px;}
+  .fcsave svg{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+  .fcsave:active{transform:scale(.92);}
+  .fcNav{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px;}
+  .fcNav button{flex:none; width:44px; height:40px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.06); color:inherit; font-size:18px; font-weight:700; cursor:pointer;}
+  .fcNav button:disabled{opacity:.35;}
+  .fcNav .mid{flex:1; text-align:center; font-size:12.5px; color:var(--soft); font-weight:700;}
+  .fcAct{display:flex; gap:10px; margin-top:12px;}
+  .fcAct button{flex:1; display:flex; align-items:center; justify-content:center; gap:8px; padding:13px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.06); color:inherit; font-weight:700; font-size:14px; cursor:pointer;}
+  .fcAct button.go{background:linear-gradient(135deg,var(--violet),#5A3DE0); border-color:transparent; color:#fff;}
+  .fcAct svg{width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
   .searchbar{flex:none; display:flex; align-items:center; gap:6px; padding:8px 10px; background:var(--bar); border-bottom:1px solid var(--line); z-index:19;}
   .searchbar input{
     flex:1; min-width:0; background:rgba(255,255,255,.07); border:1px solid var(--line); border-radius:12px; color:var(--ink);
@@ -251,6 +270,7 @@
   <header class="bar">
     <button class="ib" id="backBtn" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
     <div class="ttl" id="ttl">PDF</div>
+    <button class="fcsave" id="fcSaveBtn" hidden aria-label="Highlight ko flashcard banao"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h14v12"/></svg></button>
     <button class="savebtn" id="saveBtn" hidden>Save</button>
     <button class="pg" id="pgInd" aria-label="Go to page">&ndash; / &ndash;</button>
     <button class="ib" id="fullBtn" aria-label="Full view"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -280,7 +300,7 @@
 
 <button class="aiFab" id="aiFab" aria-label="Ask AI about this page"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg></button>
 <div class="sheet tall" id="aiSheet" hidden>
-  <div class="aiTop"><div style="flex:1;min-width:0"><h3>Biology AI</h3><small id="aiCtx"></small></div><button class="aiX" id="aiClr" aria-label="Clear chat"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button><button class="aiX" id="aiX" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="aiTop"><div style="flex:1;min-width:0"><h3>Bio Assistant</h3><small id="aiCtx"></small></div><button class="aiX" id="aiClr" aria-label="Clear chat"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button><button class="aiX" id="aiX" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div id="aiChips"></div>
   <div id="aiMsgs"></div>
   <div class="aiRow"><textarea id="aiTa" placeholder="Is page ke bare mein pucho…" rows="1"></textarea><button id="aiGo" aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></div>
@@ -377,7 +397,7 @@
 </div>
 
 <div class="sheet tall" id="cardSheet" hidden>
-  <h3>Flashcards <span style="font-weight:600;color:var(--soft);font-size:13px">(aapke highlights se)</span></h3>
+  <div class="fcHead"><button class="ib" id="fcBack" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" style="stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><h3>Flashcards <span style="font-weight:600;color:var(--soft);font-size:13px">(aapke save kiye hue)</span></h3></div>
   <div id="cardBody"></div>
 </div>
 
@@ -444,7 +464,7 @@ var COLORS = {
 };
 var cfg = { pen: { c: COLORS.pen[0], s: 3 }, hl: { c: COLORS.hl[0], s: 18 } };
 var ann = {};                       // page number -> [stroke]
-var undoSt = [], redoSt = [];
+var undoSt = [], redoSt = [], hlNew = [];
 var searchToken = 0, matches = [], curMatch = -1, query = '';
 var bookmarks = lsGet(K_BM, []);
 
@@ -485,7 +505,7 @@ function boot(tries){
     return setTimeout(function(){ boot(tries + 1); }, 100);
   }
   pdfjsLib.GlobalWorkerOptions.workerSrc = window.__pdfWorkerUrl;
-  var task = pdfjsLib.getDocument({ url: file, isEvalSupported: false, disableRange: true, wasmUrl: new URL('pdfjs-wasm/', location.href).href });
+  var task = pdfjsLib.getDocument({ url: file, isEvalSupported: false, disableRange: true });
   task.onProgress = function(p){ if(p && p.total) $('msg').textContent = 'Loading… ' + Math.round(p.loaded / p.total * 100) + '%'; };
   task.promise.then(async function(doc){
     pdf = doc; N = doc.numPages;
@@ -1034,6 +1054,7 @@ function finishStroke(){
   for(var i = 0; i < s.p.length; i++) s.p[i] = Math.round(s.p[i] * 10000) / 10000;
   s.w = Math.round(s.w * 100000) / 100000;
   listFor(c.p.n).push(s);
+  if(s.k === 'h') hlNew.push({ n: c.p.n, s: s });
   pushUndo({ t: 'add', n: c.p.n, s: s });
   saveAnnSoon();
   if(s.k === 'h') attachHlText(c.p, s);
@@ -1110,14 +1131,14 @@ function enterAnnotate(){
   if(annotating) return;
   annotating = true; document.body.classList.add('annotating');
   if(!annVisible) setAnnVisible(true);
-  $('fab').hidden = true; $('pgnav').hidden = true; $('tools').hidden = false; $('saveBtn').hidden = false; $('pgInd').hidden = true; $('searchBtn').hidden = true; $('fullBtn').hidden = true;
+  $('fab').hidden = true; $('pgnav').hidden = true; $('tools').hidden = false; $('saveBtn').hidden = false; $('fcSaveBtn').hidden = false; $('pgInd').hidden = true; $('searchBtn').hidden = true; $('fullBtn').hidden = true;
   syncTools();
   pushLayer('annotate', exitAnnotate);
 }
 function exitAnnotate(){
   annotating = false; document.body.classList.remove('annotating'); cancelStroke(); multi = 0;
   hidePop(); saveAnn();
-  $('fab').hidden = false; $('pgnav').hidden = false; $('tools').hidden = true; $('saveBtn').hidden = true; $('pgInd').hidden = false; $('searchBtn').hidden = false; $('fullBtn').hidden = false;
+  $('fab').hidden = false; $('pgnav').hidden = false; $('tools').hidden = true; $('saveBtn').hidden = true; $('fcSaveBtn').hidden = true; $('pgInd').hidden = false; $('searchBtn').hidden = false; $('fullBtn').hidden = false;
 }
 $('fab').onclick = enterAnnotate;
 $('saveBtn').onclick = function(){ saveAnn(); toast('Annotations saved'); closeLayer('annotate'); };
@@ -1605,48 +1626,71 @@ function cropOf(c){
   var pad = (s.w || 0.02) * X * 0.5 + 4;
   x0 = Math.max(0, x0 * X - pad); x1 = Math.min(X, x1 * X + pad); y0 = Math.max(0, y0 * Y - pad); y1 = Math.min(Y, y1 * Y + pad);
   var w = Math.max(10, x1 - x0), h = Math.max(10, y1 - y0);
-  var sc = Math.min(3, 1400 / w, 2600 / h); sc = Math.max(sc, 1);
+  var sc = c.save ? Math.max(0.8, Math.min(2, 820 / w, 1600 / h)) : Math.max(Math.min(3, 1400 / w, 2600 / h), 1);
   var cv = document.createElement('canvas'); cv.width = Math.round(w * sc); cv.height = Math.round(h * sc);
   var vp = p.page.getViewport({ scale: sc });
   return p.page.render({ canvasContext: cv.getContext('2d'), viewport: vp, transform: [1, 0, 0, 1, -x0 * sc, -y0 * sc], background: '#ffffff' }).promise.then(function(){
-    c.img = cv.toDataURL('image/jpeg', 0.92); return c.img;
+    c.img = cv.toDataURL('image/jpeg', c.save ? 0.8 : 0.92); return c.img;
   }).catch(function(){ return null; });
 }
-var deck = [], deckTotal = 0, shown = false;
+/* ---- saved flashcards (icon next to Save) ---- */
+var CARDS_K = 'skc_cards';
+function cardsAll(){ try { var v = JSON.parse(localStorage.getItem(CARDS_K)); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
+function cardsPut(a){ try { localStorage.setItem(CARDS_K, JSON.stringify(a)); return true; } catch(e){ return false; } }
+var fcBusy = false;
+async function saveFlashcards(){
+  if(fcBusy) return;
+  var live = hlNew.filter(function(x){ var l = ann[x.n]; return l && l.indexOf(x.s) >= 0; });
+  if(!live.length){ toast('Pehle text par highlighter chalao, phir ye icon dabao'); return; }
+  fcBusy = true; toast('Flashcard ban raha hai…');
+  try {
+    var by = {}; live.forEach(function(x){ (by[x.n] = by[x.n] || []).push(x.s); });
+    var all = cardsAll(), made = 0, failed = false;
+    for(var k of Object.keys(by)){
+      var n = +k, strokes = by[k], pts = [], w = 0, txt = [];
+      for(var s of strokes){
+        pts = pts.concat(s.p); w = Math.max(w, s.w || 0);
+        var t = s.t; if(!t){ try { t = await hlText(pages[n - 1], s); } catch(e){ t = ''; } }
+        if(t) txt.push(t);
+      }
+      var c = { n: n, s: { k: 'h', p: pts, w: w }, save: true };
+      var img = await cropOf(c);
+      if(!img){ failed = true; continue; }
+      all.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), f: file, ti: title, n: n, img: img, t: txt.join(' ').replace(/\s+/g, ' ').trim().slice(0, 900), ts: Date.now() });
+      made++;
+    }
+    if(made && !cardsPut(all)){ toast('Phone ki storage bhar gayi, purane flashcards delete karo'); fcBusy = false; return; }
+    hlNew = [];
+    toast(made ? (made > 1 ? made + ' flashcards save ho gaye' : 'Flashcard save ho gaya ✓') : (failed ? 'Flashcard nahi ban paya' : 'Kuch save nahi hua'));
+  } catch(e){ toast('Flashcard nahi ban paya'); }
+  fcBusy = false;
+}
+$('fcSaveBtn').onclick = saveFlashcards;
+var deck = [], di = 0;
 function openCards(){
-  var jobs = [];
-  Object.keys(ann).forEach(function(k){
-    (ann[k] || []).forEach(function(s){ if(s.k === 'h' && !s.t){ var p = pages[(+k) - 1]; if(p) jobs.push(hlText(p, s).then(function(t){ if(t && t.length >= 4) s.t = t; }).catch(function(){})); } });
-  });
-  Promise.all(jobs).then(function(){
-    if(jobs.length) saveAnnSoon();
-    var seen = {}; deck = [];
-    Object.keys(ann).sort(function(a, b){ return a - b; }).forEach(function(k){
-      (ann[k] || []).forEach(function(s){ if(s.k === 'h' && s.t && s.t.length >= 12 && !seen[s.t]){ seen[s.t] = 1; deck.push({ n: +k, t: s.t, s: s }); } });
-    });
-    deckTotal = deck.length; shown = false; renderCard();
-    openSheet('cardSheet', 'cards', plainClose('cardSheet'));
-  });
+  deck = cardsAll().filter(function(c){ return c.f === file; }); di = 0; renderCard();
+  openSheet('cardSheet', 'cards', plainClose('cardSheet'));
 }
 function renderCard(){
   var box = $('cardBody');
-  if(!deckTotal){ box.innerHTML = '<div class="empty">Abhi koi highlight nahi mila.<br>Pencil dabakar highlighter se text par line khichiye, phir yahan card ban jayega.</div>'; return; }
-  if(!deck.length){ box.innerHTML = '<div class="empty">Sab cards ho gaye!</div><div class="row"><button class="go" id="fcAgain">Dobara shuru karo</button></div>'; $('fcAgain').onclick = function(){ openCardsAgain(); }; return; }
-  var c = deck[0], cl = clozeOf(c.t), idx = deckTotal - deck.length + 1;
-  var face = shown ? (cl ? cl.back : esc(c.t)) : (cl ? cl.front : '<span style="color:var(--soft)">Is page ke highlight ko yaad karne ki koshish kijiye, phir jawab dekhiye.</span>');
-  var imgHtml = '<div class="fcImg" id="fcImg">' + (c.img ? '<img src="' + c.img + '" alt="">' : '<span style="color:var(--soft);font-size:13px">Tasveer ban rahi hai…</span>') + '</div>';
-  box.innerHTML = '<div class="fcMeta"><span>Card ' + idx + ' / ' + deckTotal + '</span><span id="fcPg" style="cursor:pointer;text-decoration:underline">Page ' + c.n + '</span></div><div class="fc">' + imgHtml + (shown ? '<div class="fcTx">' + face + '</div>' : '') + '</div>' +
-    (shown ? '<div class="row"><button id="fcAgainOne">Phir se</button><button class="go" id="fcKnow">Yaad hai</button></div>' : '<div class="row"><button class="go" id="fcShow">Jawab dikhao</button></div>');
-  if(!c.img) cropOf(c).then(function(u){ var el = $('fcImg'); if(deck[0] !== c || !el) return; if(u) el.innerHTML = '<img src="' + u + '" alt="">'; else { el.remove(); var f = box.querySelector('.fc'); if(f && !shown) f.insertAdjacentHTML('beforeend', '<div class="fcTx">' + face + '</div>'); } });
-  else if(!c.img && false) {}
-  $('fcPg').onclick = function(){ closeLayer('cards'); setTimeout(function(){ goPage(c.n); }, 80); };
-  if(shown){
-    $('fcKnow').onclick = function(){ deck.shift(); shown = false; renderCard(); };
-    $('fcAgainOne').onclick = function(){ deck.push(deck.shift()); shown = false; renderCard(); };
-  } else $('fcShow').onclick = function(){ shown = true; renderCard(); };
+  if(!deck.length){ box.innerHTML = '<div class="empty">Abhi koi flashcard nahi.<br>Pencil dabao, highlighter se text par line khicho, phir upar Save ke bagal wala flashcard icon dabao.</div>'; return; }
+  if(di >= deck.length) di = deck.length - 1; if(di < 0) di = 0;
+  var c = deck[di];
+  box.innerHTML = '<div class="fcScroll"><div class="fcMeta"><span>Card ' + (di + 1) + ' / ' + deck.length + '</span><span id="fcPg" style="cursor:pointer;text-decoration:underline">Page ' + c.n + '</span></div>' +
+    '<div class="fc"><div class="fcImg"><img src="' + c.img + '" alt=""></div></div></div><div class="fcFoot">' +
+    '<div class="fcNav"><button id="fcPrev" aria-label="Pichla"' + (di ? '' : ' disabled') + '>&#8249;</button><span class="mid"><a id="fcDel" style="text-decoration:underline;cursor:pointer">Delete</a></span><button id="fcNext" aria-label="Agla"' + (di < deck.length - 1 ? '' : ' disabled') + '>&#8250;</button></div>' +
+    '<div class="fcAct"><button id="fcAsk"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Ask AI</button><button class="go" id="fcOpen"><svg viewBox="0 0 24 24"><path d="M4 5h6a3 3 0 013 3v12a2 2 0 00-2-2H4zM20 5h-6a3 3 0 00-3 3v12a2 2 0 012-2h7z"/></svg>Open book</button></div></div>';
+  $('fcPrev').onclick = function(){ di--; renderCard(); };
+  $('fcNext').onclick = function(){ di++; renderCard(); };
+  $('fcPg').onclick = $('fcOpen').onclick = function(){ closeLayer('cards'); setTimeout(function(){ goPage(c.n); }, 80); };
+  $('fcAsk').onclick = function(){ closeLayer('cards'); setTimeout(function(){ if(window.skcAskCard) window.skcAskCard(c); }, 120); };
+  $('fcDel').onclick = function(){
+    if(!confirm('Ye flashcard delete karna hai?')) return;
+    cardsPut(cardsAll().filter(function(x){ return x.id !== c.id; })); deck.splice(di, 1); renderCard();
+  };
 }
-function openCardsAgain(){ var seen = {}; deck = []; Object.keys(ann).sort(function(a, b){ return a - b; }).forEach(function(k){ (ann[k] || []).forEach(function(s){ if(s.k === 'h' && s.t && s.t.length >= 12 && !seen[s.t]){ seen[s.t] = 1; deck.push({ n: +k, t: s.t, s: s }); } }); }); deckTotal = deck.length; shown = false; renderCard(); }
 $('mCards').onclick = menuThen(openCards);
+$('fcBack').onclick = function(){ closeLayer('cards'); };
 
 /* ---- read aloud ---- */
 var tts = { on: false, paused: false, n: 1, chunks: [], i: 0, tok: 0 };
@@ -1735,7 +1779,7 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
    Settings index.html ke Ask AI se share hoti hain (same phone storage)
    ===================================================================== */
 (function(){
-  var SK = 'bio_ai_settings', st = lsGet(SK, {}), busy = false, hist = [];
+  var SK = 'skc_ai_settings', st = lsGet(SK, {}), busy = false, hist = [];
   var G = null;
   try { if(window.Capacitor && window.Capacitor.isPluginAvailable && window.Capacitor.isPluginAvailable('Gemma')) G = window.Capacitor.Plugins.Gemma; } catch(e){ G = null; }
   var FALL = ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-flash-lite-latest', 'gemini-2.5-flash-lite'], chain = null, cool = {};
@@ -1746,7 +1790,7 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
   async function models(){
     if(vtx()) return ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash-lite', 'gemini-flash-lite-latest'];
     if(chain && Date.now() - chain.t < 6 * 3600e3) return chain.l;
-    var list = [], c = lsGet('bio_ai_models', null);
+    var list = [], c = lsGet('skc_ai_models', null);
     if(c && c.list && Date.now() - c.t < 24 * 3600e3) list = c.list;
     else {
       var r = null; try { r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': st.key } }); } catch(e){ r = null; }
@@ -1755,7 +1799,7 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
         (j.models || []).forEach(function(m){ var n = String(m.name || '').replace(/^models\//, ''), k = kind(n); if(k && (m.supportedGenerationMethods || []).indexOf('generateContent') > -1) f.push({ n: n, k: k }); });
         f.sort(function(a, b){ return b.k.v - a.k.v || a.k.lite - b.k.lite || a.k.pre - b.k.pre; });
         list = f.slice(0, 3).map(function(x){ return x.n; });
-        if(list.length) lsSet('bio_ai_models', { t: Date.now(), list: list });
+        if(list.length) lsSet('skc_ai_models', { t: Date.now(), list: list });
       } else if(r && (r.status === 400 || r.status === 401 || r.status === 403)){ var m2 = ''; try { m2 = (await r.json()).error.message; } catch(e){} throw new GE(r.status, m2); }
     }
     var out = []; list.concat(FALL).forEach(function(n){ if(out.indexOf(n) < 0) out.push(n); });
@@ -1771,29 +1815,36 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
       if(k === 'vertex') return ['https://aiplatform.googleapis.com/v1/publishers/google/models/' + enc(model) + ':streamGenerateContent?alt=sse&key=' + enc(st.key), json];
       return [gl, { 'Content-Type': 'application/json', 'x-goog-api-key': st.key }];
     }
-    var aq = vtx(), kinds = aq ? ['bearer', 'query', 'vertex'] : ['header'], mem = lsGet('bio_ai_auth', null);
+    var aq = vtx(), kinds = aq ? ['bearer', 'query', 'vertex'] : ['header'], mem = lsGet('skc_ai_auth', null);
     if(aq && mem && kinds.indexOf(mem) > -1) kinds = [mem].concat(kinds.filter(function(k){ return k !== mem; }));
     var lastRes = null, lastErr = null;
     for(var i = 0; i < kinds.length; i++){
       try {
         var r = req(kinds[i]), res = await fetch(r[0], { method: 'POST', headers: r[1], body: body });
         if(res.status === 401 || res.status === 403){ lastRes = res; continue; }
-        if(aq && res.ok) lsSet('bio_ai_auth', kinds[i]);
+        if(aq && res.ok) lsSet('skc_ai_auth', kinds[i]);
         return res;
       } catch(e){ lastErr = e; }
     }
     if(lastRes) return lastRes;
     throw lastErr;
   }
+  function wto(p, ms){ return new Promise(function(ok, no){ var t = setTimeout(function(){ var e = new GE(0, 'Gemini ne der tak jawab nahi diya'); e.timeout = true; no(e); }, ms); p.then(function(v){ clearTimeout(t); ok(v); }, function(e){ clearTimeout(t); no(e); }); }); }
   async function callG(model, sys, msgs, on){
-    var res = await postAuth(model, JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: msgs.map(function(m){ return { role: m.r === 'u' ? 'user' : 'model', parts: [{ text: m.t }] }; }), generationConfig: { temperature: 0.4, maxOutputTokens: 1400 } }));
+    function mk(think){
+      var gc = { temperature: 0.4, maxOutputTokens: 1800 };
+      if(think) gc.thinkingConfig = /gemini-3/.test(model) ? { thinkingLevel: 'minimal' } : { thinkingBudget: 0 };
+      return JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: msgs.map(function(m){ var pt = [{ text: m.t }]; if(m.i) pt.push({ inlineData: { mimeType: 'image/jpeg', data: m.i } }); return { role: m.r === 'u' ? 'user' : 'model', parts: pt }; }), generationConfig: gc });
+    }
+    var res = await wto(postAuth(model, mk(true)), 12000);
+    if(res.status === 400){ var r2 = await wto(postAuth(model, mk(false)), 12000); if(r2.ok) res = r2; }
     if(!res.ok){ var msg = ''; try { msg = (await res.json()).error.message; } catch(e){} throw new GE(res.status, msg); }
     var full = '';
     if(!res.body || !res.body.getReader){ try { JSON.parse(await res.text()).forEach(function(x){ full += gtxt(x); }); } catch(e){} if(full) on(full); }
     else {
       var rd = res.body.getReader(), dec = new TextDecoder(), buf = '';
       for(;;){
-        var x = await rd.read(); if(x.done) break; buf += dec.decode(x.value, { stream: true }); var i;
+        var x; try { x = await wto(rd.read(), 20000); } catch(te){ try { rd.cancel(); } catch(_){} if(full) break; throw te; } if(x.done) break; buf += dec.decode(x.value, { stream: true }); var i;
         while((i = buf.indexOf('\n')) > -1){
           var line = buf.slice(0, i).replace(/\r$/, '').trim(); buf = buf.slice(i + 1);
           if(line.indexOf('data:') !== 0) continue; var d = line.slice(5).trim(); if(!d || d === '[DONE]') continue;
@@ -1805,11 +1856,13 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
     return full;
   }
   async function gemini(sys, msgs, on){
-    var ms = await models(), av = ms.filter(function(m){ return !(cool[m] > Date.now()); }), last = null;
+    var ms = await models(), av = ms.filter(function(m){ return !(cool[m] > Date.now()); }), last = null, tmo = 0;
     if(!av.length){ cool = {}; av = ms; }
+    function rk(m){ return (/lite/.test(m) ? 0 : 1) + (/preview|exp/.test(m) ? 4 : 0) + (/latest/.test(m) ? 0.5 : 0); }
+    av = av.slice().sort(function(a, b){ return rk(a) - rk(b); });
     for(var i = 0; i < av.length; i++){
       try { return { t: await callG(av[i], sys, msgs, on), m: av[i] }; }
-      catch(e){ last = e; if(!(e instanceof GE) || keyErr(e)) throw e; if(e.status === 429 || e.status === 503) cool[av[i]] = Date.now() + 60000; }
+      catch(e){ last = e; if(!(e instanceof GE) || keyErr(e)) throw e; if(e.status === 429 || e.status === 503) cool[av[i]] = Date.now() + 60000; if(e.timeout){ cool[av[i]] = Date.now() + 90000; if(++tmo >= 2) throw e; } }
     }
     throw last || new GE(0, 'Koi model available nahi.');
   }
@@ -1823,22 +1876,24 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
   }
   async function gemma(prompt){
     if(!G) throw new Error('Offline Gemma sirf installed app mein chalta hai.');
-    var s = await G.status();
-    if(!s.hasModel) throw new Error('Gemma model abhi set nahi hai. Home page > Ask AI > Settings se model chuno.');
-    if(!s.loaded) await G.load();
+    var mid = actId(), s = await G.status({ id: mid });
+    if(!s.hasModel) throw new Error('Offline AI model abhi set nahi hai. Home page > Ask AI > Settings se model download karo.');
+    if(!s.loaded) await G.load({ id: mid });
     var r = await G.generate({ prompt: prompt });
-    return String(r.text || '').replace(/<end_of_turn>[\s\S]*$/, '').trim();
+    return String(r.text || '').replace(/<(?:end_of_turn|\|im_end\|)>[\s\S]*$/, '').trim();
   }
-  async function hasGemma(){ if(!G) return false; try { return !!(await G.status()).hasModel; } catch(e){ return false; } }
+  function actId(){ try { return localStorage.getItem('skc_off_model') || 'gemma'; } catch(e){ return 'gemma'; } }
+  function gprompt(sys, user){ return actId() === 'qwen15' ? '<|im_start|>system\n' + sys + '<|im_end|>\n<|im_start|>user\n' + user + '<|im_end|>\n<|im_start|>assistant\n' : '<start_of_turn>user\n' + sys + '\n\n' + user + '<end_of_turn>\n<start_of_turn>model\n'; }
+  async function hasGemma(){ if(!G) return false; try { return !!(await G.status({ id: actId() })).hasModel; } catch(e){ return false; } }
 
   /* ---- page text ---- */
-  async function ctxText(max){
-    var n = curPage(), out = '';
+  async function ctxText(max, pn){
+    var n = pn || curPage(), out = '';
     try { out = await pageSpeechText(pages[n - 1]); } catch(e){ out = ''; }
     if(out.length < max * 0.6 && n < N){ try { out += ' ' + await pageSpeechText(pages[n]); } catch(e){} }
     return out.slice(0, max);
   }
-  var RULES = 'You are "Biology AI", a friendly Class 11 Biology (NEET) tutor inside the Biology for NEET app. The student is reading a book page right now. Use the PAGE TEXT as the main source and say which concept it is about. If the page text does not answer the question, use standard Class 11 NCERT biology and say it is general knowledge. Reply in the same language as the student (Hindi, English or Hinglish). Be short and step by step; give key terms and a tiny example when useful, plus a NEET exam tip. Write any equation in simple LaTeX inside single dollar signs, e.g. $6CO_2 + 6H_2O \\rightarrow C_6H_{12}O_6 + 6O_2$. Put an important equation alone on a line as $$ ... $$. Never write math with curly braces in plain text.';
+  var RULES = 'You are "Bio Assistant", a friendly Class 11 Biology (NEET) tutor inside the Biology for NEET app. The student is reading a book page right now. Use the PAGE TEXT as the main source and say which concept it is about. If the page text does not answer the question, use standard NCERT biology and say it is general knowledge. Reply in the same language as the student (Hindi, English or Hinglish). Be short and step by step with bullet points; give NEET key points (exceptions, examples) when useful.';
 
   /* ---- UI ---- */
   var sheet = $('aiSheet'), msgs = $('aiMsgs'), ta = $('aiTa'), go = $('aiGo');
@@ -1929,7 +1984,7 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
   function add(role, text){ var d = document.createElement('div'); d.className = 'aiM ' + role; if(role === 'u') d.textContent = text; else d.innerHTML = md(text); msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; }
   function chips(){
     var box = $('aiChips'); box.innerHTML = '';
-    ['Is page ka concept samjhao', 'Important points', 'Ek example do', 'Short notes banao', 'Common mistakes'].forEach(function(t){
+    ['Is page ka concept samjhao', 'Important formulas', 'Ek example do', 'Short notes banao', 'Common mistakes'].forEach(function(t){
       var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = function(){ ta.value = t; ask(); }; box.appendChild(b);
     });
   }
@@ -1944,12 +1999,17 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
   $('aiClr').onclick = function(){ if(busy) return; hist = []; msgs.innerHTML = ''; add('a', 'Chat saaf ho gayi. Naya sawal pucho.'); };
   ta.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); ask(); } });
   ta.addEventListener('input', function(){ ta.style.height = '46px'; ta.style.height = Math.min(ta.scrollHeight, 110) + 'px'; });
-  go.onclick = ask;
+  go.onclick = function(){ ask(); };
+  window.skcAskCard = function(c){
+    openAI();
+    var q = 'Ye flashcard (highlight kiya hua hissa) step by step samjhao.' + (c.t ? ' Text: "' + c.t.slice(0, 700) + '"' : '');
+    setTimeout(function(){ ask(q, c.img ? String(c.img).split(',')[1] : '', c.n); }, 250);
+  };
 
-  async function ask(){
-    var q = ta.value.trim(); if(!q || busy) return;
+  async function ask(qq, img, pn){
+    var q = (typeof qq === 'string' ? qq : ta.value).trim(); if(!q || busy) return;
     ta.value = ''; ta.style.height = '46px'; head();
-    add('u', q); st = lsGet(SK, {}); busy = true; go.disabled = true;
+    add('u', typeof qq === 'string' && img ? 'Flashcard (page ' + pn + ') — Ask AI' : q); st = lsGet(SK, {}); busy = true; go.disabled = true;
     var bub = add('a', ''); bub.innerHTML = '<span style="color:var(--soft)">Soch raha hun…</span>';
     var on = function(t){ bub.innerHTML = md(t); msgs.scrollTop = msgs.scrollHeight; };
     var mode = st.mode || 'auto', online = navigator.onLine !== false, eng = 'none';
@@ -1964,16 +2024,16 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
         var past = hist.slice(-6), label = '', ans = '';
         if(eng === 'gemini'){
           try {
-            var page = await ctxText(7000);
-            var sys = RULES + '\n\nChapter: ' + title + ' | Page ' + curPage() + '\nPAGE TEXT:\n' + (page || '(is page ka text nahi mila - shayad scanned image hai)');
-            var g = await gemini(sys, past.concat([{ r: 'u', t: q }]), on); ans = g.t; label = 'Gemini · ' + g.m;
+            var page = await ctxText(7000, pn);
+            var sys = RULES + '\n\nChapter: ' + title + ' | Page ' + (pn || curPage()) + '\nPAGE TEXT:\n' + (page || '(is page ka text nahi mila - shayad scanned image hai)');
+            var g = await gemini(sys, past.concat([{ r: 'u', t: q, i: img || '' }]), on); ans = g.t; label = 'Gemini · ' + g.m;
           } catch(e){ if(!keyErr(e) && mode === 'auto' && await hasGemma()) eng = 'device'; else throw e; }
         }
         if(eng === 'device'){
-          bub.innerHTML = '<span style="color:var(--soft)">Gemma soch raha hai…</span>';
-          var pg = await ctxText(1300);
-          ans = await gemma('<start_of_turn>user\n' + RULES + '\n\nChapter: ' + title + ' | Page ' + curPage() + '\nPAGE TEXT:\n' + (pg || '(no text)') + '\n\nStudent question: ' + q + '<end_of_turn>\n<start_of_turn>model\n');
-          label = 'Gemma · on-device'; on(ans);
+          bub.innerHTML = '<span style="color:var(--soft)">Offline AI soch raha hai…</span>';
+          var pg = await ctxText(1300, pn);
+          ans = await gemma(gprompt(RULES, 'Chapter: ' + title + ' | Page ' + (pn || curPage()) + '\nPAGE TEXT:\n' + (pg || '(no text)') + '\n\nStudent question: ' + q));
+          label = 'Offline AI'; on(ans);
         }
         if(!ans) throw new Error('Khaali jawab aaya.');
         bub.innerHTML = md(ans) + '<span class="eng">' + esc(label) + '</span>';

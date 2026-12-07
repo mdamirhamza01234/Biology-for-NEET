@@ -16,8 +16,8 @@
     --line: #243453;
     --text: #e8eefb;
     --muted: #8da0c2;
-    --blue: #10b981;
-    --cyan: #2dd4bf;
+    --blue: #3b82f6;
+    --cyan: #22d3ee;
     --amber: #fbbf24;
     --radius: 18px;
     --nav-h: 68px;
@@ -28,7 +28,7 @@
   html { scroll-behavior: smooth; }
   body {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif;
-    background: radial-gradient(1200px 600px at 50% -10%, #0c4a3a 0%, transparent 60%), var(--bg);
+    background: radial-gradient(1200px 600px at 50% -10%, #17306b 0%, transparent 60%), var(--bg);
     background-attachment: fixed;
     color: var(--text);
     min-height: 100vh;
@@ -52,7 +52,7 @@
     width: 42px; height: 42px; border-radius: 13px; flex: none;
     display: grid; place-items: center;
     background: linear-gradient(135deg, var(--blue), var(--cyan));
-    box-shadow: 0 6px 18px rgba(16, 185, 129, .35);
+    box-shadow: 0 6px 18px rgba(59, 130, 246, .35);
   }
   .logo svg { width: 22px; height: 22px; stroke: #04112b; stroke-width: 2.2; }
   .brand h1 { font-size: 18px; font-weight: 700; letter-spacing: .2px; line-height: 1.2; }
@@ -72,9 +72,9 @@
   /* ---------- hero + search ---------- */
   .hero {
     border-radius: 22px; padding: 20px;
-    background: linear-gradient(135deg, #047857 0%, #059669 45%, #0d9488 100%);
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 45%, #0891b2 100%);
     position: relative; overflow: hidden;
-    box-shadow: 0 14px 34px rgba(5, 150, 105, .28);
+    box-shadow: 0 14px 34px rgba(37, 99, 235, .28);
   }
   .hero::after {
     content: ""; position: absolute; right: -50px; top: -50px; width: 190px; height: 190px; border-radius: 50%;
@@ -89,12 +89,49 @@
     padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
   }
 
+  /* ---------- update popup ---------- */
+  .upd-bg { position: fixed; inset: 0; z-index: 95; display: none; align-items: center; justify-content: center; padding: 22px; background: rgba(2,6,16,.7); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .upd-bg.show { display: flex; animation: rise .25s ease both; }
+  .upd-card { width: min(100%, 380px); border-radius: 24px; padding: 24px 22px 20px; background: linear-gradient(160deg, #162447, #131d35 60%); border: 1px solid #2d4373; box-shadow: 0 24px 70px rgba(0,0,0,.6); text-align: center; }
+  .upd-ic { width: 60px; height: 60px; margin: 0 auto 14px; border-radius: 20px; display: grid; place-items: center; background: linear-gradient(135deg, #2563eb, #22d3ee); box-shadow: 0 10px 26px rgba(37,99,235,.4); }
+  .upd-ic svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .upd-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+  .upd-card .upd-v { display: inline-block; font-size: 12px; font-weight: 700; color: var(--amber); padding: 4px 11px; border-radius: 999px; border: 1px solid rgba(251,191,36,.35); background: rgba(251,191,36,.08); margin-bottom: 12px; }
+  .upd-card p { font-size: 13.5px; line-height: 1.6; color: #c6d3ec; }
+  .upd-notes { margin-top: 12px; text-align: left; max-height: 120px; overflow: auto; font-size: 12.5px; line-height: 1.55; color: #aebbd6; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid var(--line); white-space: pre-wrap; }
+  .upd-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+  .upd-actions button { height: 48px; border-radius: 14px; font-size: 15px; font-weight: 700; }
+  .upd-go { background: linear-gradient(135deg, #2563eb, #0891b2); color: #fff; box-shadow: 0 8px 22px rgba(37,99,235,.35); }
+  .upd-later { color: var(--muted); background: transparent; }
+  .gdl { margin: 10px 0 4px; }
+  .gdl-bar { height: 8px; border-radius: 8px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .gdl-bar i { display: block; height: 100%; width: 0; border-radius: 8px; background: linear-gradient(90deg, #22d3ee, #2563eb); transition: width .25s; }
+  .gdl-txt { margin-top: 6px; font-size: 12px; color: #c6d3ec; }
+  .btn2.prim { background: linear-gradient(135deg, #2563eb, #0891b2); color: #fff; border-color: transparent; }
+  .keylink { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 700; color: #22d3ee; text-decoration: none; }
+  .upd-prog { margin-top: 16px; display: none; }
+  .upd-prog.on { display: block; }
+  .upd-prog .pb { height: 8px; border-radius: 8px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .upd-prog .pb i { display: block; height: 100%; width: 0; border-radius: 8px; background: linear-gradient(90deg, #22d3ee, #2563eb); transition: width .25s; }
+  .upd-prog .pt { margin-top: 8px; font-size: 12.5px; color: #c6d3ec; }
+  .upd-hint { margin-top: 10px; font-size: 11.5px; color: var(--muted); }
+
+  /* ---------- class cards (swipe) ---------- */
+  .hero-track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain; padding: 0 0 26px; margin-bottom: -26px; }
+  .hero-track::-webkit-scrollbar { display: none; }
+  .hero-track .hero { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; }
+  .hero.h12 { background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 45%, #db2777 100%); box-shadow: 0 14px 34px rgba(124, 58, 237, .28); }
+  .hero-stats .swipe { background: rgba(0,0,0,.22); }
+  .hero-dots { display: flex; justify-content: center; gap: 6px; margin: 10px 0 0; }
+  .hero-dots button { width: 8px; height: 8px; border-radius: 99px; background: var(--line); border: 0; padding: 0; transition: all .2s; }
+  .hero-dots button.on { width: 22px; background: var(--blue); }
+
   .search {
     margin: 16px 0 6px; display: flex; align-items: center; gap: 10px;
     background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 0 14px; height: 50px;
     transition: border-color .2s, box-shadow .2s;
   }
-  .search:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(16,185,129,.2); }
+  .search:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(59,130,246,.2); }
   .search svg { width: 20px; height: 20px; color: var(--muted); flex: none; }
   .search input {
     flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--text);
@@ -163,7 +200,7 @@
   }
   .card::before {
     content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%; right: -90px; top: -90px;
-    background: radial-gradient(circle, rgba(16,185,129,.28), transparent 70%);
+    background: radial-gradient(circle, rgba(59,130,246,.28), transparent 70%);
   }
   .eyebrow { position: relative; text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--cyan); }
   .card h2 { position: relative; text-align: center; font-size: 26px; font-weight: 800; margin: 6px 0 22px; }
@@ -173,10 +210,10 @@
   .ring {
     width: 190px; height: 190px; border-radius: 50%; padding: 5px;
     background: conic-gradient(from 200deg, var(--blue), var(--cyan), var(--amber), var(--blue));
-    box-shadow: 0 16px 40px rgba(5, 150, 105, .35);
+    box-shadow: 0 16px 40px rgba(37, 99, 235, .35);
   }
   .ring { overflow: hidden; isolation: isolate; }
-  .ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center top; border: 4px solid var(--bg); display: block; background: #0f3d33; }
+  .ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center top; border: 4px solid var(--bg); display: block; background: #12306b; }
   .who h3 { margin-top: 16px; font-size: 21px; font-weight: 700; }
   .who .role { color: var(--amber); font-size: 13px; font-weight: 600; margin: 3px 0 12px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 280px; }
@@ -211,7 +248,7 @@
   .btn {
     flex: none; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: 12px;
     font-weight: 700; font-size: 13.5px; color: #04112b; background: linear-gradient(135deg, var(--cyan), var(--blue));
-    box-shadow: 0 8px 18px rgba(45, 212, 191, .25); transition: transform .12s;
+    box-shadow: 0 8px 18px rgba(34, 211, 238, .25); transition: transform .12s;
   }
   .btn:active { transform: scale(.95); }
   .btn svg { width: 16px; height: 16px; stroke-width: 2.4; }
@@ -230,7 +267,7 @@
   }
   .tab svg { width: 22px; height: 22px; }
   .tab:active { transform: scale(.94); }
-  .tab[aria-selected="true"] { color: #fff; background: linear-gradient(135deg, rgba(16,185,129,.9), rgba(13,148,136,.9)); box-shadow: 0 8px 20px rgba(5,150,105,.35); }
+  .tab[aria-selected="true"] { color: #fff; background: linear-gradient(135deg, rgba(59,130,246,.9), rgba(8,145,178,.9)); box-shadow: 0 8px 20px rgba(37,99,235,.35); }
 
   /* ---------- toast ---------- */
   .toast {
@@ -262,11 +299,11 @@
   .ai-scope { display: flex; align-items: center; gap: 10px; margin: 14px 0 6px; }
   .ai-scope span { font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); flex: none; }
   .select, .field { width: 100%; background: var(--surface); border: 1px solid var(--line); color: var(--text); border-radius: 13px; padding: 0 12px; height: 44px; font: inherit; font-size: 14.5px; outline: 0; -webkit-user-select: text; user-select: text; }
-  .select:focus, .field:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(16,185,129,.2); }
+  .select:focus, .field:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(59,130,246,.2); }
   .select option { background: #131d35; color: #e8eefb; }
   .chat { display: flex; flex-direction: column; gap: 12px; padding: 10px 2px 12px; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
   .msg { max-width: 92%; padding: 12px 14px; border-radius: 18px; font-size: 15px; line-height: 1.55; -webkit-user-select: text; user-select: text; word-wrap: break-word; overflow-wrap: anywhere; animation: rise .22s ease both; }
-  .msg.user { align-self: flex-end; background: linear-gradient(135deg, #059669, #0d9488); color: #fff; border-bottom-right-radius: 6px; white-space: pre-wrap; }
+  .msg.user { align-self: flex-end; background: linear-gradient(135deg, #2563eb, #0891b2); color: #fff; border-bottom-right-radius: 6px; white-space: pre-wrap; }
   .msg.ai { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); border-bottom-left-radius: 6px; color: #dbe5f8; }
   .msg.ai.err { border-color: rgba(251,113,133,.45); background: rgba(251,113,133,.08); }
   .msg p { margin: 0 0 8px; } .msg p:last-child { margin-bottom: 0; }
@@ -367,6 +404,52 @@
   html.kb .nav { display: none; }
   html.kb #view-ai:not([hidden]) { bottom: 0; }
 
+  /* ---------- Ask AI: Google AI Edge Gallery style ---------- */
+  html.ai-on .appbar { display: none; }
+  html.ai-on .nav { display: none; }
+  html.ai-on #view-ai:not([hidden]) { bottom: var(--safe-b, 0px); }
+  html.ai-on.kb #view-ai:not([hidden]) { bottom: 0; }
+  #view-ai:not([hidden]) { top: 0; max-width: none; padding: calc(var(--safe-t, 0px) + 8px) 14px 0; background: #121212; --g-accent: #e5645b; }
+  #view-ai .ai-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 4px; padding-bottom: 4px; }
+  #view-ai .ai-actions { justify-self: end; display: flex; gap: 0; }
+  .gbtn { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: transparent; border: 0; color: #e8e8e8; transition: background .15s; }
+  .gbtn:active { background: #2a2a2a; }
+  .gbtn svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .gtitle { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+  .gt { display: flex; align-items: center; gap: 8px; color: var(--g-accent); font-size: 21px; font-weight: 600; padding-top: 7px; }
+  .gt svg { width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #aiStatus { display: inline-flex; align-items: center; gap: 8px; max-width: 74vw; min-height: 38px; padding: 6px 12px 6px 8px; border-radius: 999px; background: #262626; border: 0; color: #f1f1f1; font-size: 14.5px; font-weight: 500; line-height: 1.25; text-align: left; }
+  #aiStatus::after { content: ''; flex: none; margin-left: 2px; border: 5px solid transparent; border-top-color: #cfcfcf; border-bottom: 0; }
+  #aiStatus i { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--g-accent); display: inline-block; margin: 0; box-shadow: none; }
+  #aiStatus.on i { background: #3ecf8e; }
+  #view-ai .ai-scope { margin: 8px 0 2px; justify-content: center; }
+  #view-ai .ai-scope > span:not(.keep) { display: none; }
+  #view-ai .ai-scope .select { width: auto; min-width: 210px; max-width: 100%; height: 36px; padding: 0 14px; border-radius: 999px; background: #1e1e1e; border: 1px solid #343434; color: #cfcfcf; font-size: 13.5px; text-align: center; text-align-last: center; }
+  #view-ai .select:focus { border-color: var(--g-accent); box-shadow: none; }
+  #view-ai .chat { padding: 8px 2px 10px; gap: 18px; }
+  #view-ai .msg { font-size: 16px; }
+  #view-ai .msg.user { background: #2c2c2e; color: #f5f5f5; border-radius: 22px 22px 8px 22px; }
+  #view-ai .msg.ai { background: none; border: 0; border-radius: 0; padding: 2px; max-width: 100%; color: #e6e6e6; }
+  #view-ai .msg.ai.err { background: rgba(229,100,91,.1); border: 1px solid rgba(229,100,91,.4); border-radius: 14px; padding: 10px 12px; }
+  #view-ai .msg code { background: #2a2a2a; }
+  #view-ai .meta span { background: #242424; border-color: #363636; color: #bdbdbd; }
+  #view-ai .meta .eng { color: #f0a8a2; }
+  .gempty { margin: auto; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 16px 6px 8px; }
+  .gempty h2 { font-size: 46px; font-weight: 500; letter-spacing: -.5px; color: #ececec; margin: 0 0 12px; }
+  .gempty p { font-size: 17px; line-height: 1.5; color: #b9b9b9; max-width: 300px; margin: 0 0 22px; }
+  .gempty .suggest { justify-content: center; }
+  #view-ai .suggest button { background: #1e1e1e; border: 1px solid #353535; color: #d6d6d6; }
+  #view-ai .suggest button:active { border-color: var(--g-accent); }
+  #view-ai .composer { padding: 6px 0 10px; }
+  #view-ai .composer-in { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "ta ta ta" "att . send"; align-items: center; gap: 4px 8px; background: #1e1e1e; border: 1px solid #3a3a3a; border-radius: 28px; padding: 14px 12px 10px 18px; box-shadow: none; }
+  #view-ai .composer-in:focus-within { border-color: #5e5e5e; }
+  #view-ai .composer textarea { grid-area: ta; font-size: 17px; padding: 2px 4px 8px 0; color: #f0f0f0; }
+  #view-ai .composer textarea::placeholder { color: #8c8c8c; }
+  #view-ai .attach { grid-area: att; width: 44px; height: 44px; background: transparent; border: 1px solid #4a4a4a; color: #e6e6e6; }
+  #view-ai .send { grid-area: send; width: 48px; height: 48px; background: #5b2926; }
+  #view-ai .send svg { stroke: none; fill: #fff; width: 22px; height: 22px; }
+  #view-ai .aprev { background: #1e1e1e; border-color: #3a3a3a; }
+
   /* ---------- hamburger drawer + home cards ---------- */
   .brand { min-width: 0; } .brand h1, .brand p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   @media (max-width: 430px) { .appbar .badge { display: none; } }
@@ -399,10 +482,10 @@
   .dcard .ic svg { width: 19px; height: 19px; stroke: #fff; }
   .dcard b { font-size: 14.5px; line-height: 1.25; } .dcard small { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); line-height: 1.35; }
   .dcard .big { position: absolute; top: 12px; right: 14px; font-size: 24px; font-weight: 800; color: #fff; }
-  .dcard.recent { grid-column: 1 / -1; min-height: 0; flex-direction: row; align-items: center; gap: 12px; background: linear-gradient(135deg, #065f46, #115e59); border-color: rgba(52,211,153,.35); }
+  .dcard.recent { grid-column: 1 / -1; min-height: 0; flex-direction: row; align-items: center; gap: 12px; background: linear-gradient(135deg, #1d3a8a, #0f4c75); border-color: rgba(96,165,250,.35); }
   .dcard.recent .ic { margin: 0; background: rgba(255,255,255,.16); } .dcard.recent small { color: #bcd3f5; }
   .dcard.recent .bar { height: 5px; border-radius: 4px; background: rgba(255,255,255,.18); margin-top: 8px; overflow: hidden; } .dcard.recent .bar i { display: block; height: 100%; background: var(--cyan); border-radius: 4px; }
-  .dcard.recent .play { margin-left: auto; width: 40px; height: 40px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex: none; } .dcard.recent .play svg { width: 18px; height: 18px; fill: #065f46; stroke: none; }
+  .dcard.recent .play { margin-left: auto; width: 40px; height: 40px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex: none; } .dcard.recent .play svg { width: 18px; height: 18px; fill: #1d3a8a; stroke: none; }
 
   .dcard.study { grid-column: 1 / -1; min-height: 0; background: linear-gradient(160deg, #15204a, #0f1830); }
   .dcard.study .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
@@ -417,7 +500,7 @@
   .dcard.study .day em i { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, var(--cyan), var(--blue)); border-radius: 6px; height: 0; }
   .dcard.study .day span { font-size: 11px; font-weight: 600; color: var(--muted); }
   .dcard.study .day.today span { color: #fff; }
-  .dcard.study .day.today em { box-shadow: 0 0 0 1.5px rgba(45,212,191,.7); }
+  .dcard.study .day.today em { box-shadow: 0 0 0 1.5px rgba(34,211,238,.7); }
   .fav { margin-left: auto; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; flex: none; color: #5c6f93; }
   .fav svg { width: 21px; height: 21px; }
   .fav.on { color: var(--amber); } .fav.on svg { fill: currentColor; }
@@ -425,7 +508,7 @@
   .lib-row { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 12px 6px; border-bottom: 1px solid var(--line); }
   .lib-row:active { background: var(--surface2); }
   .lib-row b { display: block; font-size: 14.5px; } .lib-row small { color: var(--muted); font-size: 12px; }
-  .lib-row .pill { margin-left: auto; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(45,212,191,.12); color: var(--cyan); border: 1px solid rgba(45,212,191,.3); white-space: nowrap; }
+  .lib-row .pill { margin-left: auto; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(34,211,238,.12); color: var(--cyan); border: 1px solid rgba(34,211,238,.3); white-space: nowrap; }
   .lib-grp { font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--cyan); margin: 14px 0 2px; }
   .lib-note { padding: 10px 12px; margin: 6px 0; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid var(--line); font-size: 14px; line-height: 1.45; width: 100%; text-align: left; display: block; }
   .lib-note i { font-style: normal; font-weight: 700; color: var(--amber); margin-right: 6px; }
@@ -473,9 +556,75 @@
   @keyframes up { to { opacity: 1; transform: none; } }
   @keyframes fade { to { opacity: 1; } }
   @keyframes load { to { width: 100%; } }
-  @keyframes halo { 0% { opacity: 0; transform: scale(.4); } 50% { opacity: 1; } 100% { opacity: .75; transform: scale(1.15); } }
-  @keyframes ring { 0% { opacity: .9; transform: scale(.8); } 100% { opacity: 0; transform: scale(1.7); } }
-  @media (prefers-reduced-motion: reduce) { #splash .icon, #splash .halo, #splash .ring { animation-duration: .01s; animation-delay: 0s; } #splash .icon::after { display: none; } }
+  /* ---- v54: in-app picker, offline model list ---- */
+  .chapbtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; cursor: pointer; }
+  #view-ai .ai-scope .chapbtn { min-width: 210px; max-width: 100%; height: 36px; padding: 0 14px; border-radius: 999px; background: #1e1e1e; border: 1px solid #343434; color: #cfcfcf; font-size: 13.5px; }
+  #view-ai .ai-scope .chapbtn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.4; flex: none; }
+  .chapbtn.wide { width: 100%; height: 44px; justify-content: space-between; padding: 0 14px; border-radius: 13px; background: var(--surface); border: 1px solid var(--line); color: var(--text); font-size: 14.5px; }
+  .chapbtn.wide svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.4; flex: none; }
+  #pick { z-index: 80; }
+  .pk h3 { margin-bottom: 8px; }
+  .pk-g { font-size: 11.5px; font-weight: 800; letter-spacing: .9px; text-transform: uppercase; color: var(--muted); margin: 14px 4px 6px; }
+  .pk-i { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 12px 12px; margin: 2px 0; border-radius: 14px; background: transparent; border: 1px solid transparent; color: var(--text); font: inherit; font-size: 15px; cursor: pointer; }
+  .pk-i:active { background: rgba(255,255,255,.07); }
+  .pk-i.on { background: rgba(59,130,246,.16); border-color: rgba(59,130,246,.45); }
+  .pk-i b { font-weight: 700; display: block; }
+  .pk-i small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .pk-i svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .sec { margin-top: 18px; padding: 14px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+  .sec h4 { font-size: 15px; margin-bottom: 2px; }
+  .ramnote { font-size: 12.5px; color: var(--muted); margin: 6px 0 4px; }
+  .mrow { margin-top: 10px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.035); }
+  .mrow.act { border-color: rgba(52,211,153,.55); }
+  .mrow .mt { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .mrow .mt b { font-size: 14.5px; }
+  .mrow .mt .sz { color: var(--muted); font-size: 12.5px; }
+  .mrow .ramb { margin-left: auto; font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: rgba(59,130,246,.2); color: #9cc2ff; white-space: nowrap; }
+  .mrow .ramb.best { background: rgba(52,211,153,.22); color: #6ee7b7; }
+  .mrow .ramb.heavy { background: rgba(251,146,60,.2); color: #fdba74; }
+  .mrow p { font-size: 12px; color: var(--muted); margin: 6px 0 0; line-height: 1.45; }
+  .mrow .btn-row { margin-top: 10px; }
+  .adv { margin-top: 12px; }
+  /* ---- v56: Ask AI uses the app's own blue/cyan theme + one-row selectors ---- */
+  #view-ai:not([hidden]) { background: radial-gradient(900px 480px at 50% -8%, #17306b 0%, transparent 62%), var(--bg); --g-accent: var(--cyan); }
+  #view-ai .gbtn { color: var(--text); } #view-ai .gbtn:active { background: var(--surface2); }
+  #view-ai .gt { color: var(--cyan); }
+  #view-ai .gt span { background: linear-gradient(135deg, #60a5fa, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #view-ai .ai-scope { display: flex; gap: 8px; align-items: center; justify-content: stretch; margin: 6px 0 4px; }
+  #view-ai .ai-scope > #aiStatus, #view-ai .ai-scope > .chapbtn { flex: 1 1 0; min-width: 0; max-width: none; width: auto; height: 40px; min-height: 40px; padding: 0 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); color: var(--text); font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: flex-start; gap: 8px; }
+  #view-ai .ai-scope > .chapbtn { justify-content: space-between; }
+  #view-ai .ai-scope > #aiStatus > span, #view-ai .ai-scope > .chapbtn > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; text-align: left; flex: 1; }
+  #view-ai .ai-scope > #aiStatus > span { display: block; }
+  #aiStatus::after { margin-left: auto; border-top-color: var(--muted); }
+  #view-ai .ai-scope svg { color: var(--muted); }
+  #aiStatus i { width: 12px; height: 12px; background: #f59e0b; }
+  #aiStatus.on i { background: #34d399; box-shadow: 0 0 0 3px rgba(52,211,153,.2); }
+  #view-ai .ai-scope > #aiStatus, #view-ai .ai-scope > .chapbtn, #view-ai .ai-scope > #aiStatus > span, #view-ai .ai-scope > .chapbtn > span { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
+  #view-ai .ai-scope > #aiStatus:active, #view-ai .ai-scope > .chapbtn:active { border-color: var(--blue); }
+  #view-ai .msg.user { background: linear-gradient(135deg, #2563eb, #0e7490); color: #fff; }
+  #view-ai .msg.ai { color: var(--text); }
+  #view-ai .msg code { background: var(--surface2); }
+  #view-ai .meta span { background: var(--surface); border-color: var(--line); color: var(--muted); }
+  #view-ai .meta .eng { color: var(--cyan); }
+  .gempty h2 { background: linear-gradient(135deg, #93c5fd, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .gempty p { color: var(--muted); }
+  #view-ai .suggest button { background: var(--surface); border-color: var(--line); color: var(--text); }
+  #view-ai .suggest button:active { border-color: var(--blue); }
+  #view-ai .composer-in { background: var(--surface); border-color: var(--line); }
+  #view-ai .composer-in:focus-within { border-color: var(--blue); }
+  #view-ai .composer textarea { color: var(--text); } #view-ai .composer textarea::placeholder { color: var(--muted); }
+  #view-ai .attach { border-color: var(--line); color: var(--text); }
+  #view-ai .send { background: linear-gradient(135deg, var(--blue), var(--cyan)); }
+  #view-ai .aprev { background: var(--surface); border-color: var(--line); }
+  #view-ai .select:focus { border-color: var(--blue); }
+  /* ---- NEET PYQ answers inside Bio Assistant ---- */
+  #view-ai .qimg { display: block; width: 100%; margin-top: 8px; border-radius: 12px; background: #fff; }
+  #view-ai .pyqh { font-size: 13px; color: var(--muted); }
+  #view-ai .pyqh b { color: var(--text); }
+  #view-ai .pyqb { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  #view-ai .pyqb button { padding: 8px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--text); font: inherit; font-size: 13.5px; font-weight: 600; }
+  #view-ai .pyqb button:active { border-color: var(--blue); }
+  #view-ai .pyqa { margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: rgba(52,211,153,.12); border: 1px solid rgba(52,211,153,.4); font-size: 14.5px; }
 </style>
 </head>
 <body>
@@ -517,13 +666,15 @@
 
   <!-- ===== Chapters ===== -->
   <section class="view" id="view-chapters" aria-label="Chapters">
-    <div class="hero">
-      <small>Class 11th Biology</small>
-      <h2>Biology for NEET Book PDF</h2>
-      <p>Chapter wise PDFs, ready to read anytime &mdash; no internet needed. Tap a chapter to open it.</p>
-      <div class="hero-stats"><span>19 Chapters</span><span>Works Offline</span></div>
+    <div class="hero-track" id="heroTrack">
+      <div class="hero" data-cls="11">
+        <small>Class 11th Biology</small>
+        <h2>Biology for NEET</h2>
+        <p>NCERT chapter wise PDFs, ready to read anytime &mdash; no internet needed. Tap a chapter to open it.</p>
+        <div class="hero-stats"><span>19 Chapters</span><span>Works Offline</span></div>
+      </div>
     </div>
-
+    <div class="hero-dots" id="heroDots" hidden></div>
 
     <div class="dash" id="dash">
       <button class="dcard recent" id="dRecent" type="button">
@@ -543,15 +694,15 @@
 
     <label class="search" id="searchBox">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Search chapter (e.g. Cell)" aria-label="Search chapters">
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Search chapter (e.g. Cell Cycle)" aria-label="Search chapters">
       <button class="clear" id="clearQ" type="button" aria-label="Clear search"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </label>
 
-    <div class="section-label"><span>All Chapters</span><b id="count">19 shown</b></div>
+    <div class="section-label"><span id="secT">11th Chapters</span><b id="count">18 shown</b></div>
 
     <div class="grid" id="grid">
-<button class="chapter" type="button" data-n="1" data-search="living world characteristics of life taxonomy nomenclature binomial classification taxonomic categories herbarium museum zoological park" style="--h:140" aria-label="Open The Living World PDF">
-        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg></span>
+<button class="chapter" type="button" data-cls="11" data-n="1" data-search="the living world characteristics of life, taxonomy and nomenclature what is living: growth, reproduction, metabolism, cellular organisation, consciousness biodiversity and number of species need for classification taxonomy and systematics binomial nomenclature and icbn / iczn rules taxonomic categories: species, genus, family, order, class, phylum, division, kingdom taxonomical aids: herbarium, botanical garden, museum, zoological park, key" style="--h:120" aria-label="Open The Living World PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
         <span class="info">
           <span class="num">Chapter 01</span>
           <span class="title">The Living World</span>
@@ -559,8 +710,8 @@
         </span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
       </button>
-      <button class="chapter" type="button" data-n="2" data-search="biological classification five kingdom monera protista fungi plantae animalia bacteria archaebacteria viruses viroids lichens mycorrhiza whittaker" style="--h:165" aria-label="Open Biological Classification PDF">
-        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v6M12 9H6v6M12 9h6v6M6 15v4M18 15v4"/><circle cx="12" cy="3" r="1.2"/><circle cx="6" cy="19" r="1.2"/><circle cx="18" cy="19" r="1.2"/></svg></span>
+      <button class="chapter" type="button" data-cls="11" data-n="2" data-search="biological classification five kingdoms, viruses, viroids and lichens two kingdom system and its limitations whittaker five kingdom classification kingdom monera: bacteria, archaebacteria, cyanobacteria, mycoplasma kingdom protista: chrysophytes, dinoflagellates, euglenoids, slime moulds, protozoans kingdom fungi: phycomycetes, ascomycetes, basidiomycetes, deuteromycetes kingdom plantae and kingdom animalia viruses, viroids, prions lichens and mycorrhiza" style="--h:127" aria-label="Open Biological Classification PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
         <span class="info">
           <span class="num">Chapter 02</span>
           <span class="title">Biological Classification</span>
@@ -568,8 +719,8 @@
         </span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
       </button>
-      <button class="chapter" type="button" data-n="3" data-search="plant kingdom algae bryophytes pteridophytes gymnosperms angiosperms life cycle alternation of generations chlorophyceae phaeophyceae rhodophyceae" style="--h:120" aria-label="Open Plant Kingdom PDF">
-        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14zM5 19l8-8"/></svg></span>
+      <button class="chapter" type="button" data-cls="11" data-n="3" data-search="plant kingdom algae, bryophytes, pteridophytes, gymnosperms and angiosperms classification systems: artificial, natural, phylogenetic algae: green, brown, red algae and their pigments bryophytes: liverworts and mosses pteridophytes: selaginella, equisetum, ferns gymnosperms: cycas, pinus angiosperms: monocots and dicots alternation of generations haplontic, diplontic and haplo-diplontic life cycles" style="--h:134" aria-label="Open Plant Kingdom PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
         <span class="info">
           <span class="num">Chapter 03</span>
           <span class="title">Plant Kingdom</span>
@@ -577,8 +728,8 @@
         </span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
       </button>
-      <button class="chapter" type="button" data-n="4" data-search="animal kingdom porifera cnidaria ctenophora platyhelminthes aschelminthes annelida arthropoda mollusca echinodermata hemichordata chordata symmetry coelom" style="--h:25" aria-label="Open Animal Kingdom PDF">
-        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14" cy="6" r="1.8"/><circle cx="18" cy="10" r="1.8"/><path d="M7 17c0-3 2-5 5-5s5 2 5 5-2 3-5 3-5 0-5-3z"/></svg></span>
+      <button class="chapter" type="button" data-cls="11" data-n="4" data-search="animal kingdom classification and phyla of animals basis of classification: levels of organisation, symmetry, germ layers, coelom, segmentation, notochord porifera, coelenterata (cnidaria), ctenophora platyhelminthes, aschelminthes, annelida arthropoda, mollusca, echinodermata, hemichordata phylum chordata: urochordata, cephalochordata, vertebrata cyclostomata, chondrichthyes, osteichthyes amphibia, reptilia, aves, mammalia" style="--h:141" aria-label="Open Animal Kingdom PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
         <span class="info">
           <span class="num">Chapter 04</span>
           <span class="title">Animal Kingdom</span>
@@ -586,8 +737,8 @@
         </span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
       </button>
-      <button class="chapter" type="button" data-n="5" data-search="morphology of flowering plants root stem leaf inflorescence flower fruit seed phyllotaxy aestivation placentation floral formula families fabaceae solanaceae liliaceae" style="--h:330" aria-label="Open Morphology of Flowering Plants PDF">
-        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="2"/><circle cx="12" cy="4.5" r="1.8"/><circle cx="16.5" cy="9" r="1.8"/><circle cx="7.5" cy="9" r="1.8"/><circle cx="12" cy="13.5" r="1.8"/><path d="M12 15.5V22"/></svg></span>
+      <button class="chapter" type="button" data-cls="11" data-n="5" data-search="morphology of flowering plants root, stem, leaf, inflorescence, flower, fruit and seed root: types, regions, modifications stem: modifications (tendril, thorn, rhizome, tuber, runner) leaf: venation, phyllotaxy, modifications inflorescence: racemose and cymose flower: parts, symmetry, position of ovary, aestivation, placentation fruit and seed: structure of dicot and monocot seed semi-technical description of a typical flowering plant families: fabaceae, solanaceae, liliaceae and floral formula" style="--h:148" aria-label="Open Morphology of Flowering Plants PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
         <span class="info">
           <span class="num">Chapter 05</span>
           <span class="title">Morphology of Flowering Plants</span>
@@ -595,8 +746,8 @@
         </span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
       </button>
-      <button class="chapter" type="button" data-n="6" data-search="anatomy of flowering plants meristematic permanent tissue xylem phloem epidermal ground vascular tissue system secondary growth cambium annual rings heartwood sapwood bark" style="--h:95" aria-label="Open Anatomy of Flowering Plants PDF">
-        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 7v10M7 12h10"/></svg></span>
+      <button class="chapter" type="button" data-cls="11" data-n="6" data-search="anatomy of flowering plants tissues, tissue systems and secondary growth meristematic tissues: apical, intercalary, lateral permanent tissues: simple (parenchyma, collenchyma, sclerenchyma) and complex (xylem, phloem) tissue systems: epidermal, ground, vascular anatomy of dicot root, monocot root, dicot stem, monocot stem, leaf vascular bundles: radial, conjoint, open, closed secondary growth: vascular cambium, cork cambium annual rings, heartwood and sapwood, bark, lenticels" style="--h:155" aria-label="Open Anatomy of Flowering Plants PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
         <span class="info">
           <span class="num">Chapter 06</span>
           <span class="title">Anatomy of Flowering Plants</span>
@@ -604,8 +755,8 @@
         </span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
       </button>
-      <button class="chapter" type="button" data-n="7" data-search="structural organisation in animals epithelial connective muscular neural tissue earthworm cockroach frog organ system" style="--h:270" aria-label="Open Structural Organisation in Animals PDF">
-        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></svg></span>
+      <button class="chapter" type="button" data-cls="11" data-n="7" data-search="structural organisation in animals animal tissues, earthworm, cockroach and frog animal tissues: epithelial, connective, muscular, neural types of epithelium and cell junctions types of connective tissue: loose, dense, specialised (cartilage, bone, blood) muscle tissue types earthworm (pheretima): morphology, anatomy, reproduction cockroach (periplaneta americana): morphology, anatomy, physiology frog (rana tigrina): morphology, anatomy, physiology" style="--h:162" aria-label="Open Structural Organisation in Animals PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
         <span class="info">
           <span class="num">Chapter 07</span>
           <span class="title">Structural Organisation in Animals</span>
@@ -613,8 +764,8 @@
         </span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
       </button>
-      <button class="chapter" type="button" data-n="8" data-search="cell the unit of life cell theory prokaryotic eukaryotic cell membrane cell wall nucleus mitochondria chloroplast endoplasmic reticulum golgi ribosome lysosome cytoskeleton" style="--h:205" aria-label="Open Cell: The Unit of Life PDF">
-        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="10" cy="11" r="3"/><circle cx="16" cy="16" r="1.3"/><circle cx="15.5" cy="8" r="1"/></svg></span>
+      <button class="chapter" type="button" data-cls="11" data-n="8" data-search="cell: the unit of life cell theory, cell organelles and structure what is a cell and cell theory prokaryotic cell: cell envelope, ribosomes, inclusion bodies eukaryotic cell: cell membrane (fluid mosaic model), cell wall endomembrane system: er, golgi apparatus, lysosomes, vacuoles mitochondria, plastids (chloroplast, chromoplast, leucoplast) ribosomes, cytoskeleton, cilia and flagella, centrosome and centrioles nucleus: nuclear envelope, chromatin, nucleolus microbodies" style="--h:169" aria-label="Open Cell: The Unit of Life PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
         <span class="info">
           <span class="num">Chapter 08</span>
           <span class="title">Cell: The Unit of Life</span>
@@ -622,8 +773,8 @@
         </span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
       </button>
-      <button class="chapter" type="button" data-n="9" data-search="biomolecules carbohydrates proteins lipids nucleic acids enzymes amino acids monosaccharide polysaccharide metabolism cofactor inhibition michaelis menten" style="--h:15" aria-label="Open Biomolecules PDF">
-        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 4v8l-7 4-7-4V7z"/><path d="M12 11v8M19 7l-7 4-7-4"/></svg></span>
+      <button class="chapter" type="button" data-cls="11" data-n="9" data-search="biomolecules carbohydrates, proteins, lipids, nucleic acids and enzymes chemical composition of living tissues primary and secondary metabolites amino acids, peptide bond, protein structure (primary to quaternary) carbohydrates: mono-, di- and polysaccharides, glycosidic bond lipids: fatty acids, glycerol, phospholipids nucleic acids: nucleotides, dna and rna enzymes: nature, classes, mechanism of action, factors affecting activity enzyme inhibition, cofactors and coenzymes" style="--h:176" aria-label="Open Biomolecules PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
         <span class="info">
           <span class="num">Chapter 09</span>
           <span class="title">Biomolecules</span>
@@ -631,8 +782,8 @@
         </span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
       </button>
-      <button class="chapter" type="button" data-n="10" data-search="cell cycle and cell division interphase g1 s g2 mitosis prophase metaphase anaphase telophase cytokinesis meiosis crossing over synapsis" style="--h:345" aria-label="Open Cell Cycle and Cell Division PDF">
-        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg></span>
+      <button class="chapter" type="button" data-cls="11" data-n="10" data-search="cell cycle and cell division cell cycle, mitosis and meiosis cell cycle phases: g1, s, g2, m interphase and quiescent stage (g0) mitosis: prophase, metaphase, anaphase, telophase and significance cytokinesis in animal and plant cells meiosis i and meiosis ii prophase i substages: leptotene, zygotene, pachytene, diplotene, diakinesis synapsis, crossing over, synaptonemal complex significance of meiosis" style="--h:183" aria-label="Open Cell Cycle and Cell Division PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
         <span class="info">
           <span class="num">Chapter 10</span>
           <span class="title">Cell Cycle and Cell Division</span>
@@ -640,8 +791,8 @@
         </span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
       </button>
-      <button class="chapter" type="button" data-n="11" data-search="photosynthesis in higher plants light reaction calvin cycle c3 c4 photorespiration chlorophyll photosystem cyclic noncyclic photophosphorylation limiting factors" style="--h:50" aria-label="Open Photosynthesis in Higher Plants PDF">
-        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span>
+      <button class="chapter" type="button" data-cls="11" data-n="11" data-search="photosynthesis in higher plants light reaction, calvin cycle, c3 and c4 plants early experiments: priestley, ingenhousz, sachs, engelmann site of photosynthesis and pigments light reaction: ps i, ps ii, z scheme cyclic and non-cyclic photophosphorylation, chemiosmosis calvin cycle: carboxylation, reduction, regeneration c4 pathway (hatch and slack) and kranz anatomy photorespiration factors affecting photosynthesis, blackman's law of limiting factors" style="--h:190" aria-label="Open Photosynthesis in Higher Plants PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
         <span class="info">
           <span class="num">Chapter 11</span>
           <span class="title">Photosynthesis in Higher Plants</span>
@@ -649,8 +800,8 @@
         </span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
       </button>
-      <button class="chapter" type="button" data-n="12" data-search="respiration in plants glycolysis krebs cycle tca electron transport system oxidative phosphorylation fermentation respiratory quotient anaerobic aerobic atp" style="--h:20" aria-label="Open Respiration in Plants PDF">
-        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 4.5v4h-4M4.6 9a7.5 7.5 0 0113.8-2.6M7.5 19.5v-4h4M19.4 15a7.5 7.5 0 01-13.8 2.6"/></svg></span>
+      <button class="chapter" type="button" data-cls="11" data-n="12" data-search="respiration in plants glycolysis, krebs cycle, ets and fermentation do plants breathe? cellular respiration glycolysis fermentation (alcoholic and lactic acid) aerobic respiration: link reaction and krebs / tca cycle electron transport system and oxidative phosphorylation respiratory balance sheet amphibolic pathway respiratory quotient (rq) of different substrates" style="--h:197" aria-label="Open Respiration in Plants PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
         <span class="info">
           <span class="num">Chapter 12</span>
           <span class="title">Respiration in Plants</span>
@@ -658,8 +809,8 @@
         </span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
       </button>
-      <button class="chapter" type="button" data-n="13" data-search="plant growth and development growth regulators auxin gibberellin cytokinin ethylene abscisic acid photoperiodism vernalisation phases of growth differentiation dedifferentiation" style="--h:100" aria-label="Open Plant Growth and Development PDF">
-        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9M12 9l-5 5M12 9l5 5M5 4h14"/></svg></span>
+      <button class="chapter" type="button" data-cls="11" data-n="13" data-search="plant growth and development growth regulators, photoperiodism and vernalisation growth: phases, growth rate, conditions for growth differentiation, dedifferentiation, redifferentiation development and plasticity plant growth regulators: auxins, gibberellins, cytokinins, ethylene, abscisic acid physiological effects of each regulator photoperiodism: short-day, long-day, day-neutral plants vernalisation seed dormancy" style="--h:204" aria-label="Open Plant Growth and Development PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
         <span class="info">
           <span class="num">Chapter 13</span>
           <span class="title">Plant Growth and Development</span>
@@ -667,8 +818,8 @@
         </span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
       </button>
-      <button class="chapter" type="button" data-n="14" data-search="breathing and exchange of gases respiratory system lungs diaphragm inspiration expiration tidal volume vital capacity oxygen dissociation curve haemoglobin carbon dioxide transport respiratory disorders asthma emphysema" style="--h:190" aria-label="Open Breathing and Exchange of Gases PDF">
-        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v9M12 13c-1 3-3 4-5 4-2 0-3-2-3-5 0-4 2-7 4-7 1 0 4 0 4 8M12 13c1 3 3 4 5 4 2 0 3-2 3-5 0-4-2-7-4-7-1 0-4 0-4 8"/></svg></span>
+      <button class="chapter" type="button" data-cls="11" data-n="14" data-search="breathing and exchange of gases respiratory system and gas transport respiratory organs in animals human respiratory system mechanism of breathing: inspiration and expiration respiratory volumes and capacities exchange of gases: diffusion and partial pressures transport of oxygen: haemoglobin, oxygen dissociation curve transport of carbon dioxide regulation of respiration disorders: asthma, emphysema, occupational lung diseases" style="--h:211" aria-label="Open Breathing and Exchange of Gases PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
         <span class="info">
           <span class="num">Chapter 14</span>
           <span class="title">Breathing and Exchange of Gases</span>
@@ -676,8 +827,8 @@
         </span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
       </button>
-      <button class="chapter" type="button" data-n="15" data-search="body fluids and circulation blood plasma rbc wbc platelets blood groups rh coagulation lymph heart cardiac cycle ecg double circulation hypertension coronary artery disease" style="--h:355" aria-label="Open Body Fluids and Circulation PDF">
-        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z"/></svg></span>
+      <button class="chapter" type="button" data-cls="11" data-n="15" data-search="body fluids and circulation blood, lymph, heart and circulation blood: plasma and formed elements blood groups: abo and rh, blood coagulation lymph and lymphatic system circulatory pathways: open and closed human circulatory system: structure of the heart cardiac cycle, cardiac output, heart sounds ecg double circulation and regulation of cardiac activity disorders: hypertension, coronary artery disease, angina, heart failure" style="--h:218" aria-label="Open Body Fluids and Circulation PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
         <span class="info">
           <span class="num">Chapter 15</span>
           <span class="title">Body Fluids and Circulation</span>
@@ -685,8 +836,8 @@
         </span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
       </button>
-      <button class="chapter" type="button" data-n="16" data-search="excretory products and their elimination kidney nephron urine formation glomerular filtration tubular reabsorption counter current mechanism rem raas dialysis uremia calculi ammonotelism ureotelism uricotelism" style="--h:175" aria-label="Open Excretory Products and their Elimination PDF">
-        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s7 8 7 12.5A7 7 0 015 15.5C5 11 12 3 12 3z"/></svg></span>
+      <button class="chapter" type="button" data-cls="11" data-n="16" data-search="excretory products and their elimination kidney, urine formation and osmoregulation nitrogenous wastes: ammonotelism, ureotelism, uricotelism human excretory system, structure of kidney and nephron urine formation: glomerular filtration, reabsorption, secretion function of the tubules mechanism of concentration of filtrate (counter current mechanism) regulation of kidney function: raas, anf, adh micturition role of other organs in excretion disorders: uremia, renal calculi, glomerulonephritis, dialysis" style="--h:225" aria-label="Open Excretory Products and their Elimination PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
         <span class="info">
           <span class="num">Chapter 16</span>
           <span class="title">Excretory Products and their Elimination</span>
@@ -694,8 +845,8 @@
         </span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
       </button>
-      <button class="chapter" type="button" data-n="17" data-search="locomotion and movement muscle contraction sliding filament theory skeletal system joints actin myosin sarcomere bones myasthenia gravis arthritis osteoporosis gout tetany" style="--h:60" aria-label="Open Locomotion and Movement PDF">
-        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/><path d="M9 9l6 6"/></svg></span>
+      <button class="chapter" type="button" data-cls="11" data-n="17" data-search="locomotion and movement muscles, skeleton and joints types of movement: amoeboid, ciliary, muscular skeletal muscle: structure of a muscle fibre and sarcomere contractile proteins: actin and myosin mechanism of muscle contraction: sliding filament theory muscle types: red and white fibres human skeletal system: axial and appendicular types of joints: fibrous, cartilaginous, synovial disorders: myasthenia gravis, tetany, muscular dystrophy, arthritis, osteoporosis, gout" style="--h:232" aria-label="Open Locomotion and Movement PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
         <span class="info">
           <span class="num">Chapter 17</span>
           <span class="title">Locomotion and Movement</span>
@@ -703,8 +854,8 @@
         </span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
       </button>
-      <button class="chapter" type="button" data-n="18" data-search="neural control and coordination neuron synapse nerve impulse action potential resting potential central nervous system brain forebrain midbrain hindbrain reflex arc sense organs eye ear" style="--h:285" aria-label="Open Neural Control and Coordination PDF">
-        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 9V4M14.6 10.5l4-2.5M14.6 13.5l4 2.5M12 15v5M9.4 13.5l-4 2.5M9.4 10.5l-4-2.5"/></svg></span>
+      <button class="chapter" type="button" data-cls="11" data-n="18" data-search="neural control and coordination neuron, brain, reflex and nerve impulse neural system in animals human neural system: cns, pns, autonomic neuron structure and types of neurons generation and conduction of nerve impulse: resting and action potential transmission across synapses: electrical and chemical structure of human brain: forebrain, midbrain, hindbrain reflex action and reflex arc sensory reception: structure of eye and ear, vision and hearing" style="--h:239" aria-label="Open Neural Control and Coordination PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
         <span class="info">
           <span class="num">Chapter 18</span>
           <span class="title">Neural Control and Coordination</span>
@@ -712,8 +863,8 @@
         </span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
       </button>
-      <button class="chapter" type="button" data-n="19" data-search="chemical coordination and integration endocrine glands hormones hypothalamus pituitary thyroid parathyroid adrenal pancreas insulin glucagon gonads mechanism of hormone action diabetes goitre" style="--h:310" aria-label="Open Chemical Coordination and Integration PDF">
-        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/></svg></span>
+      <button class="chapter" type="button" data-cls="11" data-n="19" data-search="chemical coordination and integration endocrine glands and hormones endocrine glands and hormones human endocrine system: hypothalamus, pituitary, pineal thyroid, parathyroid, thymus adrenal gland: cortex and medulla hormones pancreas: insulin and glucagon gonads: testis and ovary hormones of heart, kidney and gastrointestinal tract mechanism of hormone action disorders: dwarfism, acromegaly, goitre, cretinism, cushing's syndrome, addison's disease, diabetes" style="--h:246" aria-label="Open Chemical Coordination and Integration PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
         <span class="info">
           <span class="num">Chapter 19</span>
           <span class="title">Chemical Coordination and Integration</span>
@@ -729,26 +880,28 @@
   <!-- ===== Ask AI ===== -->
   <section class="view" id="view-ai" aria-label="Ask AI" hidden>
     <div class="ai-head">
-      <div class="ai-title">
-        <div class="ai-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg></div>
-        <div><b>Biology AI</b><small id="aiStatus"><i></i>Not set up</small></div>
+      <button class="gbtn" id="aiBack" type="button" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <div class="gtitle">
+        <div class="gt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12a1 1 0 011 1v8a1 1 0 01-1 1H9l-4 3.5V14H4a1 1 0 01-1-1V5a1 1 0 011-1z"/><path d="M20 8.5V19l-3.2-2.6H10"/></svg><span>Bio Assistant</span></div>
       </div>
       <div class="ai-actions">
-        <button class="icon-btn" id="aiClear" type="button" aria-label="Clear chat"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg></button>
-        <button class="icon-btn" id="aiSettings" type="button" aria-label="AI settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3h0a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5h0a1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8v0a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
+        <button class="gbtn" id="aiSettings" type="button" aria-label="AI settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg></button>
+        <button class="gbtn" id="aiClear" type="button" aria-label="Nayi chat"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8"/><path d="M3 3v5h5M12 7.5V12l3 2"/></svg></button>
       </div>
     </div>
-    <div class="ai-scope"><span>Chapter</span>
-      <select class="select" id="aiChapter" aria-label="Limit answers to a chapter"><option value="">All 19 chapters</option><option value="1">Ch 01 &middot; The Living World</option><option value="2">Ch 02 &middot; Biological Classification</option><option value="3">Ch 03 &middot; Plant Kingdom</option><option value="4">Ch 04 &middot; Animal Kingdom</option><option value="5">Ch 05 &middot; Morphology of Flowering Plants</option><option value="6">Ch 06 &middot; Anatomy of Flowering Plants</option><option value="7">Ch 07 &middot; Structural Organisation in Animals</option><option value="8">Ch 08 &middot; Cell: The Unit of Life</option><option value="9">Ch 09 &middot; Biomolecules</option><option value="10">Ch 10 &middot; Cell Cycle and Cell Division</option><option value="11">Ch 11 &middot; Photosynthesis in Higher Plants</option><option value="12">Ch 12 &middot; Respiration in Plants</option><option value="13">Ch 13 &middot; Plant Growth and Development</option><option value="14">Ch 14 &middot; Breathing and Exchange of Gases</option><option value="15">Ch 15 &middot; Body Fluids and Circulation</option><option value="16">Ch 16 &middot; Excretory Products and their Elimination</option><option value="17">Ch 17 &middot; Locomotion and Movement</option><option value="18">Ch 18 &middot; Neural Control and Coordination</option><option value="19">Ch 19 &middot; Chemical Coordination and Integration</option></select>
+    <div class="ai-scope"><span>Chapter</span><button class="gpill" id="aiStatus" type="button" aria-label="Online ya offline model chuno"><i></i><span>Not set up</span></button>
+      <button class="chapbtn" id="aiChapBtn" type="button" aria-label="Chapter chuno"><span class="keep" id="aiChapTxt">All 28 chapters</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><select id="aiChapter" hidden aria-hidden="true"></select>
     </div>
     <div class="chat" id="chat" aria-live="polite"></div>
     <form class="composer" id="composer" autocomplete="off">
       <div class="aprev" id="aiPrev" hidden></div>
       <div class="composer-in">
-        <button class="attach" id="aiAttach" type="button" aria-label="Photo jodo"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button class="attach" id="aiAttach" type="button" aria-label="Camera, Gallery ya File jodo"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
         <input type="file" id="aiFile" accept="image/*" hidden>
-        <textarea id="aiInput" rows="1" placeholder="Apna sawal likho…" aria-label="Your question"></textarea>
-        <button class="send" id="aiSend" type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <input type="file" id="aiCam" accept="image/*" capture="environment" hidden>
+        <input type="file" id="aiDoc" accept=".pdf,.txt,application/pdf,text/plain,image/*" hidden>
+        <textarea id="aiInput" rows="1" placeholder="Type prompt…" aria-label="Your question"></textarea>
+        <button class="send" id="aiSend" type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M3.4 20.4l17.4-8.4L3.4 3.6 3.3 10l12.5 2-12.5 2z"/></svg></button>
       </div>
     </form>
   </section>
@@ -797,24 +950,37 @@
 </nav>
 
 
+<div class="sheet-bg" id="pick" hidden><div class="sheet pk" role="dialog" aria-modal="true"><h3 id="pkTitle"></h3><div id="pkList"></div></div></div>
+
 <div class="sheet-bg" id="sheet" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-label="AI settings">
     <h3>AI Settings</h3>
-    <p class="hint">Online mein Gemini use hoga, offline mein phone par chalne wala Gemma. Key sirf is phone mein save hoti hai, kisi file mein nahi.</p>
-    <div class="row"><label for="setMode">Mode</label>
-      <select class="select" id="setMode"><option value="auto">Auto (online &rarr; Gemini, offline &rarr; Gemma)</option><option value="gemini">Only Gemini (online)</option><option value="device">Only on-device Gemma</option></select></div>
-    <div class="row"><label for="setKey">Gemini API key</label>
-      <div class="pw"><input class="field" id="setKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza…">
-      <button class="btn2" id="showKey" type="button">Show</button></div></div>
-    <div class="box">
-      <h4>On-device Gemma 3 1B (offline)</h4>
-      <p class="hint" id="gemmaHint" style="margin:0">Model file (.task, ~528 MB) <b>models/gemma3-1b-it-int4.task</b> mein rakho, ya neeche se file chuno. Phone browser ko WebGPU support chahiye.</p>
-      <div class="btn-row">
-        <button class="btn2" id="loadGemma" type="button">Load from models/ folder</button>
-        <button class="btn2" id="pickGemma" type="button">Choose file&hellip;</button>
+    <div class="sec">
+      <h4>&#127760; Online AI model</h4>
+      <p class="hint" style="margin:2px 0 0">Internet ho to Google Gemini jawab dega (tez aur sahi). Key sirf is phone mein save hoti hai.</p>
+      <div class="row"><label>Mode</label>
+        <button class="chapbtn wide" id="setModeBtn" type="button"><span id="setModeTxt"></span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        <select id="setMode" hidden aria-hidden="true"><option value="auto">Auto (online &rarr; Gemini, offline &rarr; phone AI)</option><option value="gemini">Only Gemini (online)</option><option value="device">Only offline (phone AI)</option></select></div>
+      <div class="row"><label for="setKey">Gemini API key</label>
+        <div class="pw"><input class="field" id="setKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza…">
+        <button class="btn2" id="showKey" type="button">Show</button></div>
+        <a class="keylink" id="aiStudioLink" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">&#128273; Free Gemini API key yahan se lo (Google AI Studio) &rarr;</a></div>
+    </div>
+    <div class="sec">
+      <h4>&#128241; Offline AI model</h4>
+      <p class="hint" id="gemmaHint" style="margin:2px 0 0">Ek baar download karo, phir internet ke bina chalega. Apne phone ki RAM ke hisaab se model chuno.</p>
+      <div class="ramnote" id="ramNote"></div>
+      <div id="offList"></div>
+      <div class="gdl" id="gdl" hidden>
+        <div class="gdl-bar"><i id="gdlBar"></i></div>
+        <div class="gdl-txt" id="gdlTxt"></div>
+      </div>
+      <div class="status" id="gemmaStatus">Not loaded</div>
+      <div class="btn-row adv">
+        <button class="btn2" id="loadGemma" type="button" hidden>Load from models/ folder</button>
+        <button class="btn2" id="pickGemma" type="button">Ya model file chuno&hellip;</button>
       </div>
       <input type="file" id="gemmaFile" accept=".task,.bin,.litertlm" hidden>
-      <div class="status" id="gemmaStatus">Not loaded</div>
     </div>
     <div class="sheet-actions"><button class="btn ghost" id="sheetClose" type="button">Close</button><button class="btn" id="sheetSave" type="button">Save</button></div>
   </div>
@@ -832,7 +998,8 @@
   <div class="dr-sep"></div>
   <button class="dr-item" data-act="ai" type="button"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/></svg>Ask AI</button>
   <button class="dr-item" data-act="mentor" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg>Meet Your Mentor</button>
-  <button class="dr-item" data-act="contact" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" style="fill:currentColor"/></svg><span>Contact Us<small>Jald aa raha hai</small></span></button>
+  <button class="dr-item" data-act="update" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>Check for Update<small id="drVer">App version</small></span></button>
+  <button class="dr-item" data-act="contact" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" style="fill:currentColor"/></svg><span>Contact Us<small>Contact details</small></span></button>
 </aside>
 
 <div class="sheet-bg" id="libBg" hidden>
@@ -846,6 +1013,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="knowledge.js"></script>
+<script src="pyq-index.js"></script>
 <script src="figures.js"></script>
 <script>
   /* PDF files: put each chapter PDF inside a "pdfs" folder next to this file with exactly these names. */
@@ -876,31 +1044,59 @@
     toastEl.textContent = msg; toastEl.classList.add('show');
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
   }
-  window.__toast = toast; window.__CHAPTERS = CHAPTERS;
+  /* 12th chapters are stored as 101..110 so they never clash with 11th numbers */
+  function chLabel(n) { return n > 100 ? '12th Ch ' + (n - 100 < 10 ? '0' : '') + (n - 100) : 'Ch ' + (n < 10 ? '0' + n : n); }
+  window.__toast = toast; window.__CHAPTERS = CHAPTERS; window.__chLabel = chLabel;
 
   /* chapter buttons */
   document.getElementById('grid').addEventListener('click', function (e) {
     var b = e.target.closest('.chapter'); if (!b) return;
     var n = +b.dataset.n, item = CHAPTERS.filter(function (c) { return c.n === n; })[0];
     if (!item || !item.file) { toast('This chapter PDF is not added yet'); return; }
-    toast('Opening Chapter ' + (n < 10 ? '0' + n : n) + '…');
+    toast('Opening ' + chLabel(n) + '…');
     var ttl = (b.querySelector('.title') || {}).textContent || 'PDF';
-    window.location.href = 'pdf-viewer.html?f=' + encodeURIComponent(item.file) + '&t=' + encodeURIComponent('Ch ' + (n < 10 ? '0' + n : n) + ' \u00b7 ' + ttl);
+    window.location.href = 'pdf-viewer.html?f=' + encodeURIComponent(item.file) + '&t=' + encodeURIComponent(chLabel(n) + ' \u00b7 ' + ttl);
   });
 
   /* search */
   var q = document.getElementById('q'), box = document.getElementById('searchBox');
   var cards = [].slice.call(document.querySelectorAll('.chapter'));
+  var cls = '11';
+  try { if (localStorage.getItem('skc_cls') === '12') cls = '12'; } catch (e) {}
   function filter() {
     var t = q.value.trim().toLowerCase().replace(/&/g, 'and'), shown = 0;
     cards.forEach(function (c) {
-      var ok = !t || c.dataset.search.indexOf(t) > -1 || ('chapter ' + c.dataset.n).indexOf(t) > -1;
+      var num = +c.dataset.n; if (num > 100) num -= 100;
+      var ok = c.dataset.cls === cls && (!t || c.dataset.search.indexOf(t) > -1 || ('chapter ' + num).indexOf(t) > -1);
       c.hidden = !ok; if (ok) shown++;
     });
     box.classList.toggle('has-text', !!t);
     document.getElementById('count').textContent = shown + ' shown';
     document.getElementById('empty').classList.toggle('show', shown === 0);
   }
+  /* swipeable 11th / 12th cards */
+  var track = document.getElementById('heroTrack'), dots = [].slice.call(document.querySelectorAll('#heroDots button'));
+  function setCls(c, scroll) {
+    cls = c;
+    try { localStorage.setItem('skc_cls', c); } catch (e) {}
+    dots.forEach(function (d, i) { d.classList.toggle('on', (i === 1) === (c === '12')); });
+    document.getElementById('secT').textContent = c === '12' ? '12th Chapters' : '11th Chapters';
+    if (scroll) track.scrollTo({ left: c === '12' ? track.clientWidth + 12 : 0, behavior: 'smooth' });
+    filter();
+  }
+  var swT;
+  track.addEventListener('scroll', function () {
+    clearTimeout(swT);
+    swT = setTimeout(function () {
+      var c = track.scrollLeft > track.clientWidth / 2 ? '12' : '11';
+      if (c !== cls) setCls(c, false);
+    }, 60);
+  }, { passive: true });
+  dots.forEach(function (d) { d.addEventListener('click', function () { setCls(d.dataset.i === '1' ? '12' : '11', true); }); });
+  window.addEventListener('load', function () { if (cls === '12') track.scrollTo({ left: track.clientWidth + 12, behavior: 'auto' }); });
+  setCls(cls, false);
+  if (cls === '12') track.scrollLeft = track.clientWidth + 12;
+
   q.addEventListener('input', filter);
   document.getElementById('clearQ').addEventListener('click', function (e) { e.preventDefault(); q.value = ''; filter(); q.focus(); });
 
@@ -954,9 +1150,9 @@
 
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  var saved = load('bio_ai_settings', {});
+  var saved = load('skc_ai_settings', {});
   for (var k in saved) if (saved.hasOwnProperty(k)) S[k] = saved[k];
-  history = load('bio_ai_chat', []);
+  history = load('skc_ai_chat', []);
 
   /* ---------- retrieval (BM25) ---------- */
   var STOP = {}; ('the is are was and for with that this from what how why which when your you of in on to a an it as at by be or can do does ka ki ke hai hain kya kaise kyun ko se me mein par aur ya ye wo iska uska batao bataiye samjhao explain').split(' ').forEach(function (w) { STOP[w] = 1; });
@@ -999,13 +1195,11 @@
     return out.trim();
   }
   var CH_LIST = OUTLINE.map(function (c) { return c.n + ' ' + c.title; }).join(', ');
-  var RULES = 'You are "Biology AI", a friendly Class 11 Biology (NEET) tutor inside the Biology for NEET app. The book has ' + OUTLINE.length + ' chapters: ' + CH_LIST + '.\n' +
+  var RULES = 'You are "Bio Assistant", a friendly Class 11 Biology (NEET) tutor inside the Biology for NEET app. The book has ' + OUTLINE.length + ' chapters: ' + CH_LIST + '.\n' +
     'Rules:\n- Use the BOOK CONTEXT when it is relevant and mention the chapter it comes from (for example "Chapter 08 - Cell: The Unit of Life").\n' +
-    '- If the context does not cover the question, answer from standard Class 11 NCERT biology and clearly say it is general knowledge, not from the book.\n' +
-    '- Reply in the same language the student uses (Hindi, English or Hinglish). Keep it short and step by step. Give key terms, a tiny example and a NEET exam tip or mnemonic when useful.\n' +
-    '- Write any equation in simple LaTeX inside single dollar signs, e.g. $6CO_2 + 12H_2O \\rightarrow C_6H_{12}O_6 + 6O_2 + 6H_2O$, and put an important equation alone on a line as $$ ... $$. Never write math with curly braces in plain text.\n' +
-    '- For chemical reactions write every formula with subscripts (e.g. $C_6H_{12}O_6$) and put the conditions on the arrow, e.g. $$6CO_2 + 12H_2O \\xrightarrow[\\text{Chlorophyll}]{\\text{Light}} C_6H_{12}O_6 + 6H_2O + 6O_2$$. Always give the complete balanced equation with all products, never a partial one.\n' +
-    '- Use short bullet points, NCERT terms, and mention NEET-style traps (exceptions, similar-looking terms) when useful. If you are not sure, say so.';
+    '- If the context does not cover the question, answer from standard NCERT Class 11/12 biology and clearly say it is general knowledge, not from the book.\n' +
+    '- Reply in the same language the student uses (Hindi, English or Hinglish). Keep it short and step by step. Use bullet points, tables for comparisons, and NEET-style key points (exceptions, numbers, examples).\n' +
+    '- Scientific names in italics-style (e.g. Homo sapiens). If you are not sure, say so.';
 
   /* ---------- rendering ---------- */
   /* ---------- LaTeX -> HTML (offline, tiny) ---------- */
@@ -1261,13 +1455,14 @@
     el.appendChild(m);
   }
   function welcome() {
-    var el = addMsg('ai', 'Namaste! Main tumhara **Biology AI** hun. Kisi bhi chapter, topic, concept ya question ke bare mein pucho — main step by step samjhaunga.');
-    var wrap = document.createElement('div'); wrap.className = 'suggest'; wrap.id = 'suggest';
-    ['Cell organelles ke functions', 'Krebs cycle step by step samjhao', 'Mitosis aur Meiosis mein difference', 'Photosynthesis ki light reaction'].forEach(function (t) {
+    var w = document.createElement('div'); w.className = 'gempty'; w.id = 'suggest';
+    w.innerHTML = '<h2>Bio Assistant</h2><p>Biology for NEET ke kisi bhi chapter, topic ya question ke baare mein pucho. Main step by step samjhaunga.</p>';
+    var wrap = document.createElement('div'); wrap.className = 'suggest';
+    ['Mitosis ke phases samjhao', 'Photosynthesis mein light reaction kya hai?', 'Five kingdom classification short mein', 'Enzymes ke types aur example'].forEach(function (t) {
       var b = document.createElement('button'); b.type = 'button'; b.textContent = t;
       b.addEventListener('click', function () { input.value = t; ask(); }); wrap.appendChild(b);
     });
-    chatEl.appendChild(wrap);
+    w.appendChild(wrap); chatEl.appendChild(w);
   }
   function renderAll() {
     chatEl.innerHTML = '';
@@ -1278,12 +1473,12 @@
   /* ---------- status ---------- */
   function updateStatus() {
     var online = navigator.onLine !== false, txt, on = false;
-    if (S.mode === 'device') { txt = llm ? 'On-device Gemma · ready' : 'On-device Gemma · not loaded'; on = !!llm; }
+    if (S.mode === 'device') { txt = llm ? 'Offline AI · ready' : 'Offline AI · not loaded'; on = !!llm; }
     else if (S.mode === 'gemini') { txt = S.key ? (online ? 'Gemini · online' : 'Gemini · no internet') : 'Add your Gemini key in settings'; on = !!S.key && online; }
     else if (S.key && online) { txt = 'Gemini · online'; on = true; }
-    else if (llm) { txt = 'On-device Gemma · offline'; on = true; }
-    else { txt = S.key ? 'Offline · load Gemma in settings' : 'Not set up · open settings'; }
-    statusEl.innerHTML = '<i></i>'; statusEl.appendChild(document.createTextNode(txt));
+    else if (llm) { txt = 'Offline AI · ready'; on = true; }
+    else { txt = S.key ? 'Offline · download AI in settings' : 'Not set up · open settings'; }
+    statusEl.innerHTML = '<i></i><span></span>'; statusEl.lastChild.textContent = txt;
     statusEl.className = on ? 'on' : '';
   }
   window.addEventListener('online', updateStatus); window.addEventListener('offline', updateStatus);
@@ -1339,7 +1534,7 @@
     if (partial) t = t.replace(/\[\[[A-Z]*:?[A-Za-z0-9_.\-]*\]?\]?$/, '');
     return { text: t.replace(/^\s+/, ''), ids: ids.slice(0, 2), sims: sims.slice(0, 1) };
   }
-  function figImgPrompt(f) { return 'Clean, colourful, well-labelled educational textbook illustration of: ' + (f.cap || f.t) + ' (' + f.t + ', Class 11 NCERT, NEET). White background, large clear English labels, no watermark.'; }
+  function figImgPrompt(f) { return 'Clean, colourful, well-labelled educational textbook illustration of: ' + (f.cap || f.t) + ' (' + f.t + ', Class 11/12 NCERT, NEET). White background, large clear English labels, no watermark.'; }
   function figEsc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function figTitle(f) { if (f.ti) return f.ti; return f.n ? 'Figure ' + f.n + (f.cap ? ' · ' + f.cap : '') : 'Diagram · ' + f.t + ' · page ' + f.p; }
   function figDeck() { try { return JSON.parse(localStorage.getItem('fig_deck') || '[]').filter(function (i) { return FIG_BY[i]; }); } catch (e) { return []; } }
@@ -1527,182 +1722,202 @@
     scrollEnd();
   }
 
-  var SIM_EX = 'osmosis and diffusion, enzyme action, photosynthesis limiting factors, cardiac cycle and ECG, nerve impulse, Hardy-Weinberg, DNA structure';
+  var SIM_EX = 'projectile motion, SHM, pendulum, circular motion, waves, collisions, orbits and Kepler, vectors, rotation, fields';
   SIM_LIB.push({
-    key: 'osmosis', title: '2D · Osmosis and diffusion', re: /osmosis|diffusion|semi.?permeable|water potential|plasmolysis|turgid|flaccid|solute|endosmosis|exosmosis|passive transport/,
-    desc: 'osmosis through a semi-permeable membrane with solute sliders', note: 'Water (blue) crosses the semi-permeable membrane, solute (orange) cannot. Net movement of water is from lower solute concentration (higher water potential) to higher solute concentration (lower water potential).',
+    key: 'projectile', title: '2D · Projectile motion', re: /projectile|oblique|angle of projection|range of (a )?projectile|maximum height|time of flight|trajectory|parabol/,
+    desc: 'projectile motion with speed, angle and g sliders', note: 'x = u cosθ·t, y = u sinθ·t − ½gt². Range R = u² sin2θ / g, maximum height H = u² sin²θ / 2g. Try 45° and 30°/60° (same range).',
     fn: function () {
-      sl('L', 'Solute on LEFT', 0, 40, 5, 1); sl('R', 'Solute on RIGHT', 0, 40, 25, 1);
-      var wt = [], so = [];
-      function rnd(a, b) { return a + Math.random() * (b - a); }
-      function rst() {
-        wt = []; so = []; var i;
-        for (i = 0; i < 60; i++) wt.push({ x: rnd(10, 45) / 100 * (i % 2 ? 1 : 1), y: rnd(8, 92) / 100, vx: rnd(-1, 1), vy: rnd(-1, 1), s: i < 30 ? 0 : 1 });
-        wt.forEach(function (p, i) { p.s = i < 30 ? 0 : 1; p.x = p.s ? rnd(55, 95) / 100 : rnd(5, 45) / 100; });
-        for (i = 0; i < P.L; i++) so.push({ x: rnd(5, 45) / 100, y: rnd(8, 92) / 100, vx: rnd(-1, 1), vy: rnd(-1, 1), s: 0 });
-        for (i = 0; i < P.R; i++) so.push({ x: rnd(55, 95) / 100, y: rnd(8, 92) / 100, vx: rnd(-1, 1), vy: rnd(-1, 1), s: 1 });
-      }
+      sl('u', 'Speed u', 5, 50, 25, 1, ' m/s'); sl('a', 'Angle θ', 5, 85, 45, 1, '°'); sl('g', 'g', 1, 25, 9.8, 0.1, ' m/s²');
+      var tr = [];
+      play({
+        reset: function () { tr = []; }, change: function () { tr = []; T = 0; },
+        draw: function (t) {
+          var th = P.a * Math.PI / 180, vx = P.u * Math.cos(th), vy = P.u * Math.sin(th), tf = 2 * vy / P.g, R = vx * tf, Hm = vy * vy / (2 * P.g);
+          var s = Math.min((W - 70) / Math.max(R, 1), (H - 70) / Math.max(Hm, 1)), ox = 35, oy = H - 35, tt = t % (tf + 1.2); if (tt > tf) tt = tf;
+          g.strokeStyle = '#475569'; g.beginPath(); g.moveTo(10, oy); g.lineTo(W - 10, oy); g.stroke();
+          g.strokeStyle = '#38bdf8'; g.setLineDash([4, 4]); g.beginPath();
+          for (var i = 0; i <= 60; i++) { var q = tf * i / 60, X = ox + vx * q * s, Y = oy - (vy * q - 0.5 * P.g * q * q) * s; if (i) g.lineTo(X, Y); else g.moveTo(X, Y); } g.stroke(); g.setLineDash([]);
+          var x = vx * tt, y = vy * tt - 0.5 * P.g * tt * tt, X = ox + x * s, Y = oy - y * s;
+          g.fillStyle = '#f97316'; g.beginPath(); g.arc(X, Y, 7, 0, 7); g.fill();
+          arrow(X, Y, X + vx * s * 0.25, Y, '#22c55e', 2); arrow(X, Y, X, Y - (vy - P.g * tt) * s * 0.25, '#ef4444', 2);
+          txt('vx (constant)', X + 8, Y - 8, '#22c55e', 11); txt('vy', X + 6, Y + 18, '#ef4444', 11);
+          txt('R = ' + R.toFixed(1) + ' m   H = ' + Hm.toFixed(1) + ' m   T = ' + tf.toFixed(2) + ' s', 12, 20, '#e2e8f0', 13);
+          txt('t = ' + tt.toFixed(2) + ' s', 12, 38, '#94a3b8', 12);
+        }
+      });
+    }
+  });
+  SIM_LIB.push({
+    key: 'shm', title: '2D · Spring-mass SHM', re: /\bshm\b|simple harmonic|spring|oscillat|time period of (a )?(spring|block)|restoring force/,
+    desc: 'spring-mass simple harmonic motion with x-t graph', note: 'ω = √(k/m), T = 2π√(m/k), x = A cos ωt. Heavier mass → longer period; stiffer spring → shorter period. Period does not depend on A.',
+    fn: function () {
+      sl('m', 'Mass m', 0.2, 5, 1, 0.1, ' kg'); sl('k', 'Spring k', 5, 100, 40, 1, ' N/m'); sl('A', 'Amplitude A', 0.2, 1, 0.6, 0.05, ' m');
+      play({
+        draw: function (t) {
+          var w = Math.sqrt(P.k / P.m), x = P.A * Math.cos(w * t), v = -P.A * w * Math.sin(w * t), sc = (W * 0.32) / 1, cx = W * 0.5, y0 = 70;
+          g.fillStyle = '#334155'; g.fillRect(8, y0 - 30, 8, 60);
+          var bx = cx + x * sc - 28; g.strokeStyle = '#94a3b8'; g.lineWidth = 2; g.beginPath(); g.moveTo(16, y0);
+          var n = 12, sx = 16, ex = bx; for (var i = 1; i <= n; i++) { g.lineTo(sx + (ex - sx) * (i - 0.5) / n, y0 + (i % 2 ? -12 : 12)); } g.lineTo(ex, y0); g.stroke();
+          g.fillStyle = '#38bdf8'; g.fillRect(bx, y0 - 22, 56, 44); g.lineWidth = 1;
+          g.setLineDash([3, 4]); g.beginPath(); g.moveTo(cx, y0 - 40); g.lineTo(cx, y0 + 40); g.stroke(); g.setLineDash([]);
+          txt('mean position', cx, y0 + 56, '#94a3b8', 11, 'center');
+          arrow(bx + 28, y0 - 30, bx + 28 + v * 10, y0 - 30, '#22c55e', 2);
+          var gy = 120, gh = H - gy - 20; g.strokeStyle = '#475569'; g.beginPath(); g.moveTo(10, gy + gh / 2); g.lineTo(W - 10, gy + gh / 2); g.stroke();
+          g.strokeStyle = '#f97316'; g.beginPath(); var span = 4 * 2 * Math.PI / w;
+          for (var j = 0; j <= 200; j++) { var q = t - span + span * j / 200, X = 10 + (W - 20) * j / 200, Y = gy + gh / 2 - (P.A * Math.cos(w * q)) / 1 * gh * 0.45; if (j) g.lineTo(X, Y); else g.moveTo(X, Y); } g.stroke();
+          g.fillStyle = '#f97316'; g.beginPath(); g.arc(W - 10, gy + gh / 2 - x * gh * 0.45, 5, 0, 7); g.fill();
+          txt('x–t graph (cosine)', 12, gy + 12, '#94a3b8', 11);
+          txt('T = ' + (2 * Math.PI / w).toFixed(2) + ' s   f = ' + (w / 2 / Math.PI).toFixed(2) + ' Hz   v = ' + v.toFixed(2) + ' m/s', 12, 20, '#e2e8f0', 13);
+        }
+      });
+    }
+  });
+  SIM_LIB.push({
+    key: 'pendulum', title: '2D · Simple pendulum', re: /pendulum|bob\b|second'?s pendulum/,
+    desc: 'simple pendulum with length, angle and g sliders', note: 'T = 2π√(L/g) for small angles (independent of mass). For large angles the real period is longer. Try g = 1.6 (Moon).',
+    fn: function () {
+      sl('L', 'Length L', 0.3, 3, 1, 0.05, ' m'); sl('a', 'Start angle', 5, 80, 25, 1, '°'); sl('g', 'g', 1, 25, 9.8, 0.1, ' m/s²');
+      var th = 0, om = 0, ct = 0;
+      function rst() { th = P.a * Math.PI / 180; om = 0; }
+      play({
+        setup: rst, reset: rst, change: rst,
+        step: function (dt) { var n = 20, h = dt / n; for (var i = 0; i < n; i++) { om += -(P.g / P.L) * Math.sin(th) * h; th += om * h; } },
+        draw: function () {
+          var px = W / 2, py = 30, len = Math.min(H - 80, W * 0.6) * (0.35 + 0.65 * P.L / 3), bx = px + len * Math.sin(th), by = py + len * Math.cos(th);
+          g.strokeStyle = '#94a3b8'; g.lineWidth = 2; g.beginPath(); g.moveTo(px - 40, py); g.lineTo(px + 40, py); g.stroke();
+          g.strokeStyle = '#475569'; g.setLineDash([3, 4]); g.beginPath(); g.moveTo(px, py); g.lineTo(px, py + len + 20); g.stroke(); g.setLineDash([]);
+          g.strokeStyle = '#e2e8f0'; g.beginPath(); g.moveTo(px, py); g.lineTo(bx, by); g.stroke();
+          g.fillStyle = '#f97316'; g.beginPath(); g.arc(bx, by, 14, 0, 7); g.fill();
+          var vx = om * len * Math.cos(th), vy = -om * len * Math.sin(th); arrow(bx, by, bx + vx * 0.25, by + vy * 0.25, '#22c55e', 2);
+          txt('T (small angle) = ' + (2 * Math.PI * Math.sqrt(P.L / P.g)).toFixed(2) + ' s', 12, 20, '#e2e8f0', 13);
+          txt('θ = ' + (th * 180 / Math.PI).toFixed(1) + '°', 12, 38, '#94a3b8', 12);
+        }
+      });
+    }
+  });
+  SIM_LIB.push({
+    key: 'circular', title: '2D · Uniform circular motion', re: /circular motion|centripetal|angular velocity|angular speed|uniform circular|banking/,
+    desc: 'uniform circular motion with v and a vectors', note: 'v = ωr (tangent), a = ω²r = v²/r (always towards centre). Speed is constant but velocity changes direction, so acceleration is not zero.',
+    fn: function () {
+      sl('r', 'Radius r', 0.5, 5, 2, 0.1, ' m'); sl('w', 'ω', 0.5, 6, 2, 0.1, ' rad/s');
+      play({
+        draw: function (t) {
+          var cx = W / 2, cy = H / 2 + 10, R = Math.min(W, H) * 0.34 * (0.4 + 0.6 * P.r / 5), a = P.w * t, x = cx + R * Math.cos(a), y = cy - R * Math.sin(a);
+          g.strokeStyle = '#475569'; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke(); g.fillStyle = '#64748b'; g.beginPath(); g.arc(cx, cy, 3, 0, 7); g.fill();
+          g.strokeStyle = '#334155'; g.beginPath(); g.moveTo(cx, cy); g.lineTo(x, y); g.stroke();
+          var v = P.w * P.r, ac = P.w * P.w * P.r, k = 8;
+          arrow(x, y, x + (-Math.sin(a)) * v * k, y - Math.cos(a) * v * k, '#22c55e', 3); arrow(x, y, x - Math.cos(a) * ac * 3, y + Math.sin(a) * ac * 3, '#ef4444', 3);
+          g.fillStyle = '#f97316'; g.beginPath(); g.arc(x, y, 9, 0, 7); g.fill();
+          txt('green: velocity v (tangent)   red: centripetal a (to centre)', 12, 20, '#e2e8f0', 12);
+          txt('v = ' + v.toFixed(2) + ' m/s   a = ' + ac.toFixed(2) + ' m/s²   T = ' + (2 * Math.PI / P.w).toFixed(2) + ' s', 12, H - 14, '#94a3b8', 12);
+        }
+      });
+    }
+  });
+  SIM_LIB.push({
+    key: 'wave', title: '2D · Travelling wave', re: /\bwave|wavelength|frequency|transverse|crest|trough|sound wave|superposition/,
+    desc: 'transverse travelling wave with amplitude, wavelength and speed', note: 'y = A sin(kx − ωt), k = 2π/λ, ω = 2πf, v = fλ. Each particle only oscillates up-down (red dot) while the wave pattern moves right.',
+    fn: function () {
+      sl('A', 'Amplitude A', 0.2, 1, 0.6, 0.05, ' m'); sl('l', 'Wavelength λ', 0.5, 4, 2, 0.1, ' m'); sl('v', 'Wave speed v', 0.5, 4, 2, 0.1, ' m/s');
+      play({
+        draw: function (t) {
+          var k = 2 * Math.PI / P.l, w = k * P.v, sx = (W - 30) / 8, cy = H / 2, sa = H * 0.32;
+          g.strokeStyle = '#475569'; g.beginPath(); g.moveTo(10, cy); g.lineTo(W - 10, cy); g.stroke();
+          g.strokeStyle = '#38bdf8'; g.lineWidth = 3; g.beginPath(); for (var i = 0; i <= 240; i++) { var x = 8 * i / 240, X = 15 + x * sx, Y = cy - P.A * Math.sin(k * x - w * t) * sa; if (i) g.lineTo(X, Y); else g.moveTo(X, Y); } g.stroke(); g.lineWidth = 1;
+          var px = 2, X0 = 15 + px * sx; g.fillStyle = '#ef4444'; g.beginPath(); g.arc(X0, cy - P.A * Math.sin(k * px - w * t) * sa, 7, 0, 7); g.fill();
+          var l0 = 15 + 3 * sx; arrow(l0, cy + sa + 12, l0 + P.l * sx, cy + sa + 12, '#f59e0b', 2); arrow(l0 + P.l * sx, cy + sa + 12, l0, cy + sa + 12, '#f59e0b', 2); txt('λ', l0 + P.l * sx / 2, cy + sa + 28, '#f59e0b', 13, 'center');
+          txt('f = v/λ = ' + (P.v / P.l).toFixed(2) + ' Hz   T = ' + (P.l / P.v).toFixed(2) + ' s   ω = ' + w.toFixed(2) + ' rad/s', 12, 20, '#e2e8f0', 13);
+        }
+      });
+    }
+  });
+  SIM_LIB.push({
+    key: 'collision', title: '2D · 1-D collision (e slider)', re: /collision|elastic|inelastic|coefficient of restitution|momentum conserv|impulse|centre of mass|center of mass/,
+    desc: 'collision of two blocks with masses, speeds and coefficient of restitution', note: 'Momentum is always conserved. e = 1 elastic (KE conserved), e = 0 perfectly inelastic (blocks stick). v₁′ = [(m₁−e m₂)u₁ + (1+e)m₂u₂]/(m₁+m₂). The COM velocity never changes.',
+    fn: function () {
+      sl('m1', 'm₁', 1, 10, 3, 1, ' kg'); sl('m2', 'm₂', 1, 10, 2, 1, ' kg'); sl('u1', 'u₁', -6, 6, 4, 0.5, ' m/s'); sl('u2', 'u₂', -6, 6, -2, 0.5, ' m/s'); sl('e', 'e', 0, 1, 1, 0.05);
+      var x1, x2, v1, v2, hit, ke0;
+      function rst() { x1 = 20; x2 = 80; v1 = P.u1; v2 = P.u2; hit = false; T = 0; ke0 = 0.5 * P.m1 * P.u1 * P.u1 + 0.5 * P.m2 * P.u2 * P.u2; }
       play({
         setup: rst, reset: rst, change: rst,
         step: function (dt) {
-          var bias = (P.R - P.L) / 40;
-          wt.forEach(function (p) {
-            p.vx += rnd(-1, 1) * 0.3; p.vy += rnd(-1, 1) * 0.3; var sp = Math.hypot(p.vx, p.vy) || 1; p.vx = p.vx / sp * 0.12; p.vy = p.vy / sp * 0.12;
-            var nx = p.x + p.vx * dt * 3, ny = p.y + p.vy * dt * 3; if (ny < 0.03 || ny > 0.97) { p.vy *= -1; ny = p.y; }
-            var cross = (p.x < 0.5) !== (nx < 0.5);
-            if (cross) { var go = (p.x < 0.5) ? (bias > 0 ? 1 : Math.max(0.05, 0.5 + bias * 0.9)) : (bias < 0 ? 1 : Math.max(0.05, 0.5 - bias * 0.9)); if (Math.random() > go + 0.0) { p.vx *= -1; nx = p.x; } else { p.s = nx < 0.5 ? 0 : 1; } }
-            if (nx < 0.02 || nx > 0.98) { p.vx *= -1; nx = p.x; } p.x = nx; p.y = ny;
-          });
-          so.forEach(function (p) {
-            p.vx += rnd(-1, 1) * 0.2; p.vy += rnd(-1, 1) * 0.2; var sp = Math.hypot(p.vx, p.vy) || 1; p.vx = p.vx / sp * 0.08; p.vy = p.vy / sp * 0.08;
-            var nx = p.x + p.vx * dt * 3, ny = p.y + p.vy * dt * 3; if (ny < 0.03 || ny > 0.97) { p.vy *= -1; ny = p.y; }
-            var lo = p.s ? 0.52 : 0.02, hi = p.s ? 0.98 : 0.48; if (nx < lo || nx > hi) { p.vx *= -1; nx = p.x; } p.x = nx; p.y = ny;
-          });
+          x1 += v1 * dt * 6; x2 += v2 * dt * 6; var w1 = 4 + P.m1 * 1.5, w2 = 4 + P.m2 * 1.5;
+          if (!hit && x1 + w1 / 2 >= x2 - w2 / 2 && v1 > v2) { var m1 = P.m1, m2 = P.m2, e = P.e, a = v1, b = v2; v1 = ((m1 - e * m2) * a + (1 + e) * m2 * b) / (m1 + m2); v2 = ((m2 - e * m1) * b + (1 + e) * m1 * a) / (m1 + m2); hit = true; }
+          if (T > 14) rst();
         },
         draw: function () {
-          var l = 10, t = 50, w = W - 20, h = H - 100, i; g.strokeStyle = '#64748b'; g.strokeRect(l, t, w, h);
-          g.setLineDash([6, 5]); g.strokeStyle = '#a78bfa'; g.lineWidth = 3; g.beginPath(); g.moveTo(l + w / 2, t); g.lineTo(l + w / 2, t + h); g.stroke(); g.setLineDash([]); g.lineWidth = 1;
-          g.fillStyle = '#38bdf8'; wt.forEach(function (p) { g.beginPath(); g.arc(l + p.x * w, t + p.y * h, 3.2, 0, 7); g.fill(); });
-          g.fillStyle = '#f97316'; so.forEach(function (p) { g.beginPath(); g.arc(l + p.x * w, t + p.y * h, 5.5, 0, 7); g.fill(); });
-          var nl = wt.filter(function (p) { return p.x < 0.5; }).length, nr = wt.length - nl;
-          txt('Water molecules: left ' + nl + '  |  right ' + nr, 12, 20, '#e2e8f0', 13);
-          txt(P.R > P.L ? 'Water moves LEFT → RIGHT (towards higher solute concentration)' : (P.R < P.L ? 'Water moves RIGHT → LEFT (towards higher solute concentration)' : 'Equal solute: no net movement (isotonic)'), 12, 38, '#94a3b8', 12);
-          txt('semi-permeable membrane', l + w / 2, t + h + 18, '#a78bfa', 11, 'center'); txt('Solute left: ' + P.L + '   right: ' + P.R, 12, H - 8, '#94a3b8', 11);
+          var s = (W - 20) / 100, y = H / 2, w1 = 4 + P.m1 * 1.5, w2 = 4 + P.m2 * 1.5;
+          g.strokeStyle = '#475569'; g.beginPath(); g.moveTo(10, y + 28); g.lineTo(W - 10, y + 28); g.stroke();
+          g.fillStyle = '#38bdf8'; g.fillRect(10 + (x1 - w1 / 2) * s, y - 28 + 56 - w1 * 4, w1 * s, w1 * 4 - 0); g.fillStyle = '#f97316'; g.fillRect(10 + (x2 - w2 / 2) * s, y + 28 - w2 * 4, w2 * s, w2 * 4);
+          arrow(10 + x1 * s, y - 50, 10 + x1 * s + v1 * 14, y - 50, '#22c55e', 2); arrow(10 + x2 * s, y - 70, 10 + x2 * s + v2 * 14, y - 70, '#ef4444', 2);
+          var p = P.m1 * v1 + P.m2 * v2, ke = 0.5 * P.m1 * v1 * v1 + 0.5 * P.m2 * v2 * v2, vc = (P.m1 * P.u1 + P.m2 * P.u2) / (P.m1 + P.m2);
+          txt('p = ' + p.toFixed(1) + ' kg·m/s (conserved)   KE = ' + ke.toFixed(1) + ' J (start ' + ke0.toFixed(1) + ' J)', 12, 20, '#e2e8f0', 12);
+          txt('v₁ = ' + v1.toFixed(2) + '   v₂ = ' + v2.toFixed(2) + '   v_COM = ' + vc.toFixed(2) + ' m/s', 12, 38, '#94a3b8', 12);
         }
       });
     }
   });
   SIM_LIB.push({
-    key: 'enzyme', title: '2D · Enzyme action (rate graph)', re: /enzyme|michaelis|\bkm\b|vmax|substrate|inhibit|competitive|optimum (temperature|ph)|active site|denatur/,
-    desc: 'enzyme rate vs substrate, with inhibitor, temperature and pH', note: 'v = Vmax[S]/(Km+[S]). A competitive inhibitor raises the apparent Km but leaves Vmax unchanged (more substrate overcomes it). Rate is highest at the optimum temperature (~37 °C) and pH; away from it the enzyme denatures.',
+    key: 'orbit3d', title: '3D · Satellite orbit (Kepler)', d3: true, re: /orbit|kepler|satellite|planet|gravitation|escape velocity|areal velocity|perigee|apogee/,
+    desc: '3D planet and satellite orbit with eccentricity (drag to rotate)', note: 'Kepler: orbit is an ellipse with the Sun/planet at one focus; the satellite moves faster near perigee (areal velocity constant). T² ∝ a³. Drag the picture to rotate.',
     fn: function () {
-      sl('Km', 'Km', 1, 20, 5, 1); sl('I', 'Competitive inhibitor', 0, 20, 0, 1); sl('T', 'Temperature', 0, 70, 37, 1, ' °C'); sl('pH', 'pH', 1, 13, 7, 0.1);
-      function fac() { var ft = P.T <= 37 ? Math.exp(-Math.pow((37 - P.T) / 22, 2)) : Math.exp(-Math.pow((P.T - 37) / 9, 2)), fp = Math.exp(-Math.pow((P.pH - 7) / 2.2, 2)); return ft * fp; }
-      function rate(S) { var Vm = 100 * fac(), Ka = P.Km * (1 + P.I / 5); return Vm * S / (Ka + S); }
+      sl('e', 'Eccentricity e', 0, 0.85, 0.5, 0.01); sl('sp', 'Time speed', 0.3, 3, 1, 0.1, '×'); sl('i', 'Orbit tilt', 0, 80, 30, 1, '°');
+      var Mn = 0;
+      function kep(M, e) { var E = M; for (var i = 0; i < 8; i++) E = E - (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E)); return E; }
+      function pt(E, e, ti) { var a = 1, x = a * (Math.cos(E) - e), y = a * Math.sqrt(1 - e * e) * Math.sin(E); return [x, y * Math.sin(ti), y * Math.cos(ti)]; }
       play({
-        draw: function (t) {
-          var l = 46, b = H - 40, w = W - l - 14, h = b - 36, i; g.strokeStyle = '#64748b'; g.beginPath(); g.moveTo(l, 30); g.lineTo(l, b); g.lineTo(l + w, b); g.stroke();
-          txt('[S] →', l + w - 34, b + 16, '#94a3b8', 11); txt('Rate v', 4, 28, '#94a3b8', 11); txt('Vmax', 8, 48, '#475569', 10);
-          g.strokeStyle = '#475569'; g.setLineDash([3, 4]); g.beginPath(); g.moveTo(l, 36); g.lineTo(l + w, 36); g.stroke(); g.setLineDash([]);
-          g.strokeStyle = '#22c55e'; g.lineWidth = 3; g.beginPath(); for (i = 0; i <= 100; i++) { var S = i / 100 * 100, X = l + w * i / 100, Y = b - rate(S) / 100 * h; if (i) g.lineTo(X, Y); else g.moveTo(X, Y); } g.stroke(); g.lineWidth = 1;
-          var S0 = 50 + 50 * Math.sin(t * 0.8), X0 = l + w * S0 / 100, Y0 = b - rate(S0) / 100 * h; g.fillStyle = '#f97316'; g.beginPath(); g.arc(X0, Y0, 7, 0, 7); g.fill();
-          g.strokeStyle = '#f97316'; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(X0, b); g.lineTo(X0, Y0); g.lineTo(l, Y0); g.stroke(); g.setLineDash([]);
-          txt('[S] = ' + S0.toFixed(0) + '   v = ' + rate(S0).toFixed(1) + '   activity factor = ' + (fac() * 100).toFixed(0) + '%', 12, 18, '#e2e8f0', 12);
-          if (fac() < 0.15) txt('Enzyme mostly denatured / inactive here', l + 10, 70, '#ef4444', 13);
-          g.fillStyle = '#1e293b'; g.fillRect(l + w - 150, 50, 140, 52); g.fillStyle = '#38bdf8'; g.beginPath(); g.arc(l + w - 120, 78, 14, 0.5, 5.8); g.lineTo(l + w - 120, 78); g.fill(); g.fillStyle = '#f97316'; g.fillRect(l + w - 98 + (Math.sin(t * 3) + 1) * 4, 70, 16, 16); txt('enzyme + substrate', l + w - 140, 96, '#94a3b8', 10);
-        }
-      });
-    }
-  });
-  SIM_LIB.push({
-    key: 'photosyn', title: '2D · Photosynthesis limiting factors', re: /photosynthes|limiting factor|blackman|light intensity|co2 concentration|light saturation|compensation point|c3|c4/,
-    desc: 'rate of photosynthesis vs light, CO2 and temperature', note: "Blackman's law of limiting factors: the rate is controlled by the factor that is in shortest supply. Raising light helps only until CO₂ or temperature becomes limiting. C₃ plants saturate at ~25–30 °C and low CO₂.",
-    fn: function () {
-      sl('L', 'Light intensity', 0, 100, 40, 1, '%'); sl('CO', 'CO₂ level', 0.02, 0.15, 0.04, 0.01, '%'); sl('Tm', 'Temperature', 5, 45, 25, 1, ' °C');
-      function pm() { var tf = Math.exp(-Math.pow((P.Tm - 28) / 11, 2)); return 100 * (P.CO / (P.CO + 0.04)) * tf * 1.3; }
-      function rate(L) { var pmax = pm(); return Math.min(pmax, 100 * L / 100 * 1.2 * (L > 0 ? 1 : 0)); }
-      var bub = [];
-      play({
-        draw: function (t, dt) {
-          var l = 46, b = H - 36, w = W - l - 14, h = b - 80, i; g.strokeStyle = '#64748b'; g.beginPath(); g.moveTo(l, 60); g.lineTo(l, b); g.lineTo(l + w, b); g.stroke();
-          txt('Light intensity →', l + w - 96, b + 16, '#94a3b8', 11); txt('Rate', 8, 70, '#94a3b8', 11);
-          g.strokeStyle = '#22c55e'; g.lineWidth = 3; g.beginPath(); for (i = 0; i <= 100; i++) { var X = l + w * i / 100, Y = b - rate(i) / 120 * h; if (i) g.lineTo(X, Y); else g.moveTo(X, Y); } g.stroke(); g.lineWidth = 1;
-          var r = rate(P.L), X0 = l + w * P.L / 100, Y0 = b - r / 120 * h; g.fillStyle = '#f97316'; g.beginPath(); g.arc(X0, Y0, 7, 0, 7); g.fill();
-          var lim = r >= pm() - 0.01 ? (P.CO / (P.CO + 0.04) < Math.exp(-Math.pow((P.Tm - 28) / 11, 2)) ? 'CO₂' : 'temperature') : 'light';
-          txt('Rate = ' + r.toFixed(0) + '   limiting factor now: ' + lim, 12, 18, '#e2e8f0', 13);
-          txt(lim === 'light' ? 'Increase light → rate rises' : 'More light will NOT help — raise ' + lim, 12, 38, '#94a3b8', 12);
-          if (Math.random() < r / 120 * 0.6) bub.push({ x: 80 + Math.random() * 60, y: 0, v: 0.6 + Math.random() }); bub = bub.filter(function (q) { q.y += q.v; return q.y < 50; });
-          g.fillStyle = '#16a34a'; g.fillRect(l + w - 110, 62, 8, 56); g.beginPath(); g.ellipse(l + w - 84, 70, 26, 12, -0.5, 0, 7); g.fill(); g.beginPath(); g.ellipse(l + w - 128, 86, 22, 10, 0.5, 0, 7); g.fill();
-          g.fillStyle = 'rgba(147,197,253,.8)'; bub.forEach(function (q) { g.beginPath(); g.arc(l + w - 110 + q.x % 30 - 15, 120 - q.y, 2.5, 0, 7); g.fill(); }); txt('O₂ bubbles', l + w - 150, 134, '#94a3b8', 10);
-        }
-      });
-    }
-  });
-  SIM_LIB.push({
-    key: 'ecg', title: '2D · Cardiac cycle and ECG', re: /ecg|cardiac|heart ?beat|heart rate|cardiac output|stroke volume|pulse|systole|diastole|double circulation|heart\b/,
-    desc: 'beating heart with ECG trace and heart-rate slider', note: 'P wave = atrial depolarisation, QRS = ventricular depolarisation (ventricular systole begins), T wave = ventricular repolarisation. One cardiac cycle ≈ 0.8 s at 72 beats/min. Cardiac output = stroke volume × heart rate.',
-    fn: function () {
-      sl('hr', 'Heart rate', 40, 160, 72, 1, ' bpm'); sl('sv', 'Stroke volume', 40, 100, 70, 1, ' mL');
-      function g2(x, m, s, a) { return a * Math.exp(-Math.pow((x - m) / s, 2)); }
-      function ecg(ph) { return g2(ph, 0.12, 0.035, 0.15) + g2(ph, 0.27, 0.012, -0.12) + g2(ph, 0.3, 0.014, 1) + g2(ph, 0.33, 0.012, -0.25) + g2(ph, 0.55, 0.05, 0.3); }
-      var ph = 0;
-      play({
-        step: function (dt) { ph += dt * P.hr / 60; },
-        draw: function (t) {
-          var cy = 72, cx = W / 2, f = ph % 1, sys = f > 0.3 && f < 0.62, atr = f > 0.1 && f < 0.3, k = sys ? 0.86 : 1, ka = atr ? 0.88 : 1;
-          g.fillStyle = '#7f1d1d'; g.beginPath(); g.ellipse(cx - 28, cy - 18, 24 * ka, 20 * ka, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(cx + 28, cy - 18, 24 * ka, 20 * ka, 0, 0, 7); g.fill();
-          g.fillStyle = '#dc2626'; g.beginPath(); g.ellipse(cx - 28, cy + 24, 26 * k, 34 * k, 0.1, 0, 7); g.fill(); g.beginPath(); g.ellipse(cx + 28, cy + 24, 26 * k, 34 * k, -0.1, 0, 7); g.fill();
-          txt('RA', cx - 38, cy - 14, '#fff', 11); txt('LA', cx + 20, cy - 14, '#fff', 11); txt('RV', cx - 38, cy + 28, '#fff', 11); txt('LV', cx + 20, cy + 28, '#fff', 11);
-          var gy = 150, gh = H - gy - 28; g.strokeStyle = '#334155'; for (var i = 0; i < 6; i++) { g.beginPath(); g.moveTo(10, gy + gh * i / 5); g.lineTo(W - 10, gy + gh * i / 5); g.stroke(); }
-          g.strokeStyle = '#22c55e'; g.lineWidth = 2; g.beginPath(); var span = 3;
-          for (var j = 0; j <= 300; j++) { var q = ph - span + span * j / 300, pf = q - Math.floor(q), X = 10 + (W - 20) * j / 300, Y = gy + gh * 0.75 - ecg(pf) * gh * 0.65; if (j) g.lineTo(X, Y); else g.moveTo(X, Y); } g.stroke(); g.lineWidth = 1;
-          txt(sys ? 'Ventricular systole (QRS → T)' : (atr ? 'Atrial systole (P wave)' : 'Joint diastole'), 12, 18, '#e2e8f0', 13);
-          txt('Cycle = ' + (60 / P.hr).toFixed(2) + ' s   Cardiac output = ' + (P.hr * P.sv / 1000).toFixed(2) + ' L/min', 12, 36, '#94a3b8', 12); txt('P', W - 70, gy + gh + 14, '#94a3b8', 10); txt('QRS', W - 50, gy + gh + 14, '#94a3b8', 10); txt('T', W - 20, gy + gh + 14, '#94a3b8', 10);
-        }
-      });
-    }
-  });
-  SIM_LIB.push({
-    key: 'neuron', title: '2D · Nerve impulse (action potential)', re: /action potential|nerve impulse|neuron|resting potential|depolari[sz]|repolari[sz]|threshold|synapse|sodium.?potassium pump|membrane potential/,
-    desc: 'action potential with stimulus strength slider', note: 'Resting potential ≈ −70 mV (more Na⁺ outside, K⁺ inside). A stimulus reaching threshold (≈ −55 mV) opens Na⁺ channels → depolarisation (+30 mV), then K⁺ channels → repolarisation, then a brief hyperpolarisation. Below threshold: no impulse (all-or-none law).',
-    fn: function () {
-      sl('s', 'Stimulus strength', 5, 40, 25, 1, ' mV'); sl('per', 'Stimulus every', 2, 6, 3, 0.5, ' s');
-      function ap(t) { if (t < 0) return -70; if (P.s < 15) return -70 + (t < 0.3 ? P.s * Math.exp(-t * 9) : P.s * Math.exp(-t * 9)); if (t < 0.15) return -70 + 15 * t / 0.15; if (t < 0.45) return -55 + 85 * Math.pow((t - 0.15) / 0.3, 0.9); if (t < 0.9) return 30 - 110 * Math.pow((t - 0.45) / 0.45, 0.8); if (t < 1.5) return -80 + 10 * (t - 0.9) / 0.6; return -70; }
-      play({
-        draw: function (t) {
-          var l = 50, b = H - 30, w = W - l - 12, top = 40, h = b - top, span = 6, i; function Y(v) { return top + (30 - v) / 110 * h; }
-          g.strokeStyle = '#64748b'; g.beginPath(); g.moveTo(l, top); g.lineTo(l, b); g.stroke();
-          [30, 0, -55, -70, -80].forEach(function (v) { g.strokeStyle = v === -55 ? '#ef4444' : '#334155'; g.setLineDash(v === -55 ? [5, 4] : []); g.beginPath(); g.moveTo(l, Y(v)); g.lineTo(l + w, Y(v)); g.stroke(); g.setLineDash([]); txt(v + '', 4, Y(v) + 4, v === -55 ? '#ef4444' : '#94a3b8', 10); });
-          txt('threshold', l + w - 54, Y(-55) - 4, '#ef4444', 10);
-          g.strokeStyle = '#22c55e'; g.lineWidth = 3; g.beginPath(); for (i = 0; i <= 300; i++) { var q = t - span + span * i / 300, ph = ((q % P.per) + P.per) % P.per, v = q < 0 ? -70 : ap(ph), X = l + w * i / 300; if (i) g.lineTo(X, Y(v)); else g.moveTo(X, Y(v)); } g.stroke(); g.lineWidth = 1;
-          var ph2 = t % P.per, v0 = ap(ph2); txt('Membrane potential = ' + v0.toFixed(0) + ' mV', 12, 18, '#e2e8f0', 13);
-          txt(P.s < 15 ? 'Sub-threshold stimulus → NO action potential' : (ph2 < 0.15 ? 'Stimulus reached threshold' : ph2 < 0.45 ? 'Depolarisation: Na⁺ rushes IN' : ph2 < 0.9 ? 'Repolarisation: K⁺ moves OUT' : ph2 < 1.5 ? 'Hyperpolarisation, then Na⁺/K⁺ pump restores −70 mV' : 'Resting state (−70 mV)'), 12, 36, '#94a3b8', 12);
-        }
-      });
-    }
-  });
-  SIM_LIB.push({
-    key: 'hardy', title: '2D · Hardy–Weinberg equilibrium', re: /hardy|weinberg|allele frequenc|gene pool|genetic equilibrium|p\s*\+\s*q|p2|genotype frequenc/,
-    desc: 'Hardy-Weinberg p, q and genotype frequencies', note: 'p + q = 1 and p² + 2pq + q² = 1. Allele frequencies stay constant from generation to generation if there is no selection, mutation, migration, drift, and mating is random.',
-    fn: function () {
-      sl('p', 'Frequency of A (p)', 0, 1, 0.6, 0.01);
-      var pop = [];
-      function mk() { pop = []; var p = P.p, q = 1 - p; for (var i = 0; i < 100; i++) { var r = Math.random(); pop.push(r < p * p ? 0 : (r < p * p + 2 * p * q ? 1 : 2)); } pop.sort(); }
-      play({
-        setup: mk, change: mk, reset: mk,
+        reset: function () { Mn = 0; },
+        step: function (dt) { Mn += dt * P.sp * 1.2; },
         draw: function () {
-          var p = P.p, q = 1 - p, vals = [p * p, 2 * p * q, q * q], nm = ['AA  p²', 'Aa  2pq', 'aa  q²'], col = ['#38bdf8', '#a78bfa', '#f97316'], bw = (W - 40) / 3, bh = H * 0.35, i;
-          for (i = 0; i < 3; i++) { var x = 20 + i * bw + 8, hh = vals[i] * bh; g.fillStyle = col[i]; g.fillRect(x, 70 + bh - hh, bw - 16, hh); txt((vals[i] * 100).toFixed(0) + '%', x + (bw - 16) / 2, 66 + bh - hh, '#e2e8f0', 13, 'center'); txt(nm[i], x + (bw - 16) / 2, 90 + bh, '#e2e8f0', 12, 'center'); }
-          txt('p = ' + p.toFixed(2) + '  q = ' + q.toFixed(2) + '   p² + 2pq + q² = ' + (vals[0] + vals[1] + vals[2]).toFixed(2), 12, 20, '#e2e8f0', 13);
-          txt('A population of 100 random-mating individuals:', 12, 112 + bh, '#94a3b8', 11);
-          for (i = 0; i < 100; i++) { var cx = 20 + (i % 25) * ((W - 40) / 25) + 6, cy = 130 + bh + Math.floor(i / 25) * 22; g.fillStyle = col[pop[i]]; g.beginPath(); g.arc(cx, cy, 6, 0, 7); g.fill(); }
+          var e = P.e, ti = P.i * Math.PI / 180, i, p, q;
+          g.strokeStyle = '#334155'; g.beginPath(); for (i = 0; i <= 64; i++) { p = pr(Math.cos(i / 64 * 6.2832) * 1.1, 0, Math.sin(i / 64 * 6.2832) * 1.1); if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); } g.stroke();
+          var pc = pr(0, 0, 0), rad = 16 * pc[3] + 4; var gr = g.createRadialGradient(pc[0] - 4, pc[1] - 4, 2, pc[0], pc[1], rad); gr.addColorStop(0, '#93c5fd'); gr.addColorStop(1, '#1d4ed8');
+          g.strokeStyle = '#f59e0b'; g.lineWidth = 2; g.beginPath(); for (i = 0; i <= 120; i++) { var E = i / 120 * 6.2832; q = pt(E, e, ti); p = pr(q[0], q[1], q[2]); if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); } g.stroke(); g.lineWidth = 1;
+          g.fillStyle = gr; g.beginPath(); g.arc(pc[0], pc[1], rad, 0, 7); g.fill();
+          var E2 = kep(Mn % 6.2832, e), s = pt(E2, e, ti), ps = pr(s[0], s[1], s[2]); var r = Math.sqrt(1 + 0 - 0) ; var dist = 1 - e * Math.cos(E2), speed = Math.sqrt((1 + e) / (1 - e) * 0 + (2 / dist - 1));
+          g.fillStyle = '#f97316'; g.beginPath(); g.arc(ps[0], ps[1], 7 * ps[3], 0, 7); g.fill();
+          arrow(pc[0], pc[1], ps[0], ps[1], 'rgba(148,163,184,.6)', 1);
+          txt('distance r = ' + dist.toFixed(2) + ' a   relative speed = ' + speed.toFixed(2) + ' (fast near perigee r = ' + (1 - e).toFixed(2) + ' a)', 12, 20, '#e2e8f0', 12);
+          txt('drag to rotate 3D view', 12, H - 12, '#94a3b8', 11);
         }
       });
     }
   });
   SIM_LIB.push({
-    key: 'dna3d', title: '3D · DNA double helix', d3: true, re: /\bdna\b|double helix|base pair|watson|nucleotide|chargaff|helix|nucleic acid/,
-    desc: 'rotating 3D DNA double helix with base pairs (drag to rotate)', note: 'Two antiparallel polynucleotide strands wound as a right-handed helix. A pairs with T (2 hydrogen bonds), G pairs with C (3 hydrogen bonds). One turn = 10 base pairs = 34 Å; distance between base pairs = 3.4 Å.',
+    key: 'vectors', title: '2D · Vector addition', re: /vector|resultant|parallelogram|triangle law|components? of|resolution/,
+    desc: 'vector addition with magnitude and angle sliders', note: 'R = √(A² + B² + 2AB cosθ), tanα = B sinθ / (A + B cosθ). Parallelogram law: the diagonal from the common tail is the resultant.',
     fn: function () {
-      sl('turns', 'Number of turns', 1, 4, 2, 0.5); sl('spin', 'Auto-rotate', 0, 2, 0.6, 0.1);
-      var seq = []; for (var k = 0; k < 40; k++) seq.push(Math.random() < 0.5 ? (Math.random() < 0.5 ? 0 : 1) : (Math.random() < 0.5 ? 2 : 3));
-      var pairs = [['A', 'T', '#f97316', '#38bdf8'], ['T', 'A', '#38bdf8', '#f97316'], ['G', 'C', '#22c55e', '#e879f9'], ['C', 'G', '#e879f9', '#22c55e']];
+      sl('A', 'Magnitude A', 1, 10, 6, 0.5); sl('B', 'Magnitude B', 1, 10, 4, 0.5); sl('th', 'Angle between θ', 0, 180, 60, 1, '°');
       play({
-        step: function (dt) { yaw += dt * P.spin; },
         draw: function () {
-          var n = Math.round(P.turns * 10), i, H3 = 2.2, items = [], R = 0.55;
-          for (i = 0; i <= n; i++) {
-            var a = i / 10 * 2 * Math.PI, y = (i / n - 0.5) * H3, p1 = pr(R * Math.cos(a), y, R * Math.sin(a)), p2 = pr(R * Math.cos(a + Math.PI), y, R * Math.sin(a + Math.PI)), pm = pairs[seq[i % seq.length]];
-            items.push({ z: p1[2], t: 'b', a: p1, b: p2, pm: pm, i: i });
-          }
-          var pts = [[], []]; for (i = 0; i <= n * 4; i++) { var a2 = i / 40 * 2 * Math.PI, y2 = (i / (n * 4) - 0.5) * H3; pts[0].push(pr(R * Math.cos(a2), y2, R * Math.sin(a2))); pts[1].push(pr(R * Math.cos(a2 + Math.PI), y2, R * Math.sin(a2 + Math.PI))); }
-          [0, 1].forEach(function (s) { g.strokeStyle = s ? '#fbbf24' : '#94a3b8'; g.lineWidth = 4; g.beginPath(); pts[s].forEach(function (p, j) { if (j) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.stroke(); });
-          g.lineWidth = 1;
-          items.forEach(function (it) {
-            var m = [(it.a[0] + it.b[0]) / 2, (it.a[1] + it.b[1]) / 2]; g.lineWidth = 5; g.strokeStyle = it.pm[2]; g.beginPath(); g.moveTo(it.a[0], it.a[1]); g.lineTo(m[0], m[1]); g.stroke(); g.strokeStyle = it.pm[3]; g.beginPath(); g.moveTo(m[0], m[1]); g.lineTo(it.b[0], it.b[1]); g.stroke();
-            if (n <= 25) { txt(it.pm[0], it.a[0] - 4, it.a[1] - 6, '#fff', 10); txt(it.pm[1], it.b[0] - 4, it.b[1] - 6, '#fff', 10); }
-          }); g.lineWidth = 1;
-          txt('A–T: 2 H-bonds   G–C: 3 H-bonds   |   ' + n + ' bp = ' + (n * 3.4).toFixed(0) + ' Å', 12, 20, '#e2e8f0', 12); txt('drag to rotate 3D view', 12, H - 12, '#94a3b8', 11);
+          var s = Math.min(W, H) / 22, ox = W * 0.28, oy = H * 0.68, th = P.th * Math.PI / 180, ax = P.A * s, ay = 0, bx = P.B * s * Math.cos(th), by = -P.B * s * Math.sin(th);
+          g.strokeStyle = '#475569'; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(ox + ax, oy); g.lineTo(ox + ax + bx, oy + by); g.moveTo(ox + bx, oy + by); g.lineTo(ox + ax + bx, oy + by); g.stroke(); g.setLineDash([]);
+          arrow(ox, oy, ox + ax, oy, '#38bdf8', 3); arrow(ox, oy, ox + bx, oy + by, '#22c55e', 3); arrow(ox, oy, ox + ax + bx, oy + by, '#ef4444', 3);
+          txt('A', ox + ax / 2, oy + 18, '#38bdf8', 14, 'center'); txt('B', ox + bx / 2 - 12, oy + by / 2, '#22c55e', 14); txt('R', ox + (ax + bx) / 2 + 6, oy + (by) / 2 - 8, '#ef4444', 14);
+          var R = Math.sqrt(P.A * P.A + P.B * P.B + 2 * P.A * P.B * Math.cos(th)), al = Math.atan2(P.B * Math.sin(th), P.A + P.B * Math.cos(th)) * 180 / Math.PI;
+          txt('R = ' + R.toFixed(2) + '   angle of R with A = ' + al.toFixed(1) + '°', 12, 20, '#e2e8f0', 13);
+          txt('θ = 0° → R = A + B,  θ = 180° → R = |A − B|', 12, 38, '#94a3b8', 12);
+        }
+      });
+    }
+  });
+  SIM_LIB.push({
+    key: 'rotation', title: '2D · Torque and rotation', re: /torque|moment of inertia|rotation|angular momentum|rolling|angular acceleration|rigid body/,
+    desc: 'rigid disc rotating under a torque (moment of inertia, force, radius)', note: 'τ = F·r, α = τ/I, ω = αt, θ = ½αt². For a disc I = ½MR². A bigger moment of inertia gives a smaller angular acceleration.',
+    fn: function () {
+      sl('M', 'Mass M', 1, 10, 4, 0.5, ' kg'); sl('R', 'Radius R', 0.2, 1, 0.5, 0.05, ' m'); sl('F', 'Force F', 1, 30, 10, 1, ' N');
+      var w = 0, th = 0;
+      function rst() { w = 0; th = 0; }
+      play({
+        setup: rst, reset: rst, change: rst,
+        step: function (dt) { var I = 0.5 * P.M * P.R * P.R, al = P.F * P.R / I; w += al * dt; th += w * dt; if (w > 30) rst(); },
+        draw: function () {
+          var cx = W / 2, cy = H / 2 + 5, R = Math.min(W, H) * 0.3 * (0.5 + 0.5 * P.R); g.save(); g.translate(cx, cy); g.rotate(-th);
+          g.fillStyle = '#1e3a8a'; g.beginPath(); g.arc(0, 0, R, 0, 7); g.fill(); g.strokeStyle = '#93c5fd'; g.lineWidth = 2; g.stroke();
+          for (var i = 0; i < 4; i++) { g.rotate(Math.PI / 2); g.beginPath(); g.moveTo(0, 0); g.lineTo(R, 0); g.stroke(); } g.fillStyle = '#f97316'; g.beginPath(); g.arc(R * 0.8, 0, 6, 0, 7); g.fill(); g.restore();
+          arrow(cx + R + 25, cy + R * 0.9, cx + R + 25, cy + R * 0.9 - P.F * 3, '#22c55e', 4); txt('F', cx + R + 32, cy + R * 0.9 - P.F * 1.5, '#22c55e', 13);
+          var I = 0.5 * P.M * P.R * P.R; txt('I = ½MR² = ' + I.toFixed(3) + ' kg·m²   τ = ' + (P.F * P.R).toFixed(2) + ' N·m   α = ' + (P.F * P.R / I).toFixed(1) + ' rad/s²', 12, 20, '#e2e8f0', 12);
+          txt('ω = ' + w.toFixed(2) + ' rad/s   KE = ' + (0.5 * I * w * w).toFixed(2) + ' J', 12, 38, '#94a3b8', 12);
         }
       });
     }
@@ -1713,7 +1928,19 @@
   var pend = null;
   function attReset() { pend = null; var p = $('aiPrev'); if (p) { p.hidden = true; p.innerHTML = ''; } var fi = $('aiFile'); if (fi) fi.value = ''; }
   function attLoad(file) {
-    if (!file || !/^image\//.test(file.type)) return;
+    if (!file) return;
+    var isPdf = /pdf$/i.test(file.type) || /\.pdf$/i.test(file.name || ''), isTxt = /^text\//.test(file.type) || /\.txt$/i.test(file.name || '');
+    if (isPdf || isTxt) {
+      if (file.size > 12 * 1048576) { toast('File 12 MB se badi hai'); return; }
+      var r2 = new FileReader();
+      r2.onload = function () {
+        var d = String(r2.result).split(',')[1] || ''; pend = { mime: isPdf ? 'application/pdf' : 'text/plain', data: d, url: '', name: file.name };
+        var p = $('aiPrev'); p.innerHTML = '<span style="font-size:22px">\ud83d\udcc4</span><span></span><button type="button" aria-label="Hatao">\u2715</button>'; p.children[1].textContent = (file.name || 'File') + ' ready. Ab sawal likho.'; p.hidden = false;
+        p.querySelector('button').onclick = attReset; input.focus();
+      };
+      r2.readAsDataURL(file); return;
+    }
+    if (!/^image\//.test(file.type)) { toast('Sirf image, PDF ya text file'); return; }
     var rd = new FileReader();
     rd.onload = function () {
       var im = new Image();
@@ -1747,7 +1974,7 @@
   async function modelChain() {
     if (isVertexKey()) return VERTEX_MODELS;
     if (chainMem && Date.now() - chainMem.t < 6 * 3600e3) return chainMem.list;
-    var list = [], cached = load('bio_ai_models', null);
+    var list = [], cached = load('skc_ai_models', null);
     if (cached && cached.list && Date.now() - cached.t < 24 * 3600e3) list = cached.list;
     else {
       var res = null;
@@ -1760,7 +1987,7 @@
         });
         found.sort(function (x, y) { return y.k.v - x.k.v || x.k.lite - y.k.lite || x.k.pre - y.k.pre; });
         list = found.slice(0, 3).map(function (x) { return x.n; });
-        if (list.length) save('bio_ai_models', { t: Date.now(), list: list });
+        if (list.length) save('skc_ai_models', { t: Date.now(), list: list });
       } else if (res) {
         var msg = ''; try { var jj = await res.json(); msg = jj.error && jj.error.message || ''; } catch (e) {}
         if (res.status === 400 || res.status === 401 || res.status === 403) throw new GErr(res.status, msg);
@@ -1782,14 +2009,14 @@
       if (kind === 'vertex') return ['https://aiplatform.googleapis.com/v1/publishers/google/models/' + enc(model) + (gen ? ':generateContent?key=' : ':streamGenerateContent?alt=sse&key=') + enc(S.key), json];
       return [gl, { 'Content-Type': 'application/json', 'x-goog-api-key': S.key }];
     }
-    var aq = isVertexKey(), kinds = aq ? ['bearer', 'query', 'vertex'] : ['header'], mem = load('bio_ai_auth', null);
+    var aq = isVertexKey(), kinds = aq ? ['bearer', 'query', 'vertex'] : ['header'], mem = load('skc_ai_auth', null);
     if (aq && mem && kinds.indexOf(mem) > -1) kinds = [mem].concat(kinds.filter(function (k) { return k !== mem; }));
     var lastRes = null, lastErr = null;
     for (var i = 0; i < kinds.length; i++) {
       try {
         var r = req(kinds[i]), res = await fetch(r[0], { method: 'POST', headers: r[1], body: body });
         if (res.status === 401 || res.status === 403) { lastRes = res; continue; }
-        if (aq && res.ok) save('bio_ai_auth', kinds[i]);
+        if (aq && res.ok) save('skc_ai_auth', kinds[i]);
         return res;
       } catch (e) { lastErr = e; }
     }
@@ -1809,7 +2036,7 @@
     var long = wantsFig(q) || wantsSim(q) || wantsImgGen(q) || /diagram|table|column|flowchart|draw|banao|sketch/.test(t);
     var live = /latest|today|aaj|current|news|result|cutoff|cut off|kab hai|date|exam date|admit card|notification|202[5-9]|syllabus|rank|price|live|abhi|recent/.test(t);
     var lvl = heavy ? 'deep' : (quick ? 'quick' : 'mid');
-    return { lvl: lvl, level: lvl === 'deep' ? 'medium' : (lvl === 'quick' ? 'minimal' : 'low'), budget: lvl === 'deep' ? 6000 : (lvl === 'quick' ? 0 : 1024), maxTok: (long ? 8192 : 3072) + (lvl === 'deep' ? 6000 : (lvl === 'quick' ? 0 : 1024)), search: live, to: lvl === 'deep' ? 70000 : 30000 };
+    return { lvl: lvl, level: lvl === 'deep' ? 'medium' : (lvl === 'quick' ? 'minimal' : 'low'), budget: lvl === 'deep' ? 6000 : (lvl === 'quick' ? 0 : 1024), maxTok: (long ? 8192 : 3072) + (lvl === 'deep' ? 6000 : (lvl === 'quick' ? 0 : 1024)), search: live, to: lvl === 'deep' ? 45000 : (lvl === 'quick' ? 8000 : 14000) };
   }
   function withTimeout(p, ms) {
     return new Promise(function (ok, no) {
@@ -1854,11 +2081,17 @@
   async function askGemini(sys, msgs, onText, opt) {
     var models = await modelChain(), avail = models.filter(function (m) { return !(cool[m] > Date.now()); }), lastErr = null, tmo = 0;
     if (!avail.length) { cool = {}; avail = models; }
+    var lvl = opt && opt.lvl || 'mid';
+    function rank(m) { var lite = /lite/.test(m), pre = /preview|exp/.test(m), lat = /latest/.test(m);
+      if (lvl === 'deep') return (pre ? 3 : 0) + (lite ? 2 : 0) + (lat ? 0 : 0);
+      return (lite ? 0 : 1) + (pre ? 4 : 0) + (lat ? 0.5 : 0); }
+    avail = avail.slice().sort(function (a, b) { return rank(a) - rank(b); });
     for (var i = 0; i < avail.length; i++) {
       try { return { text: await callModel(avail[i], sys, msgs, onText, opt), model: avail[i] }; }
       catch (e) {
         lastErr = e;
         if (!(e instanceof GErr) || isKeyErr(e)) throw e;
+        if (e.timeout) cool[avail[i]] = Date.now() + 90000;
         if (e.timeout && ++tmo >= 2) throw e;          // network or key problem: other models will not help
         if (e.status === 429 || e.status === 503) cool[avail[i]] = Date.now() + 60000;
         chainMem = (e.status === 404 || e.status === 400) ? null : chainMem;
@@ -1872,16 +2105,18 @@
   function gSay(t, cls) { gStatus.textContent = t; gStatus.className = 'status' + (cls ? ' ' + cls : ''); }
   var G = null;
   try { if (window.Capacitor && window.Capacitor.isPluginAvailable && window.Capacitor.isPluginAvailable('Gemma')) G = window.Capacitor.Plugins.Gemma; } catch (e) { G = null; }
-  async function nativeLoad(pick) {
+  async function nativeLoad(pick, mid) {
+    mid = pick ? 'gemma' : (mid || activeId());
     if (pick) {
       gSay('File copy ho rahi hai… 0%');
       var h = await G.addListener('progress', function (p) { gSay('Model app mein copy ho raha hai… ' + p.pct + '% (sirf ek baar)'); });
       try { await G.pickModel(); } finally { h.remove(); }
     }
-    gSay('Gemma load ho raha hai… (kuch seconds)');
-    await G.load();
-    llm = { native: true };
-    gSay('Gemma ready ✓ (model app mein saved hai, dobara choose karne ki zarurat nahi)', 'ok'); updateStatus();
+    gSay(modelOf(mid).name + ' load ho raha hai… (kuch seconds)');
+    if (pick) lss2('skc_off_model', 'gemma');
+    await G.load({ id: mid });
+    llm = { native: true, id: mid };
+    gSay(modelOf(mid).name + ' ready ✓ (model app mein saved hai)', 'ok'); updateStatus(); if (window.__offRender) window.__offRender();
   }
   async function loadGemma(source) {
     if (G) return nativeLoad(source === 'pick');
@@ -1898,13 +2133,13 @@
     llm = await mod.LlmInference.createFromOptions(fileset, { baseOptions: base, maxTokens: 2048, topK: 40, temperature: 0.5, randomSeed: 101 });
     gSay('Gemma ready ✓', 'ok'); updateStatus();
   }
-  var G_RULES = 'You are Biology AI, a Class 11 NCERT Biology (NEET) tutor. Answer in simple English, short and correct. Use only standard NCERT facts; never invent names, numbers or examples. Write chemical formulas in plain text using the letter O, never zero (C6H12O6, H2O, CO2), and give the full balanced equation with conditions on the arrow: 6CO2 + 12H2O ->[Light][Chlorophyll] C6H12O6 + 6H2O + 6O2. For other equations use dollar signs like $RQ = \\frac{CO_2}{O_2}$. Use bullet points starting with "- ". If the answer is not in the context, use your biology knowledge.';
+  var G_RULES = 'You are Bio Assistant, a Class 11 NEET Biology tutor. Answer in simple English, short and correct, following NCERT. Never invent numbers, names or facts. Use bullet points starting with "- ". If the answer is not in the context, use your biology knowledge and say so.';
   G_RULES += ' If asked for a diagram, do not draw it: give a short numbered flow such as 1. A -> 2. B -> 3. C instead.';
   var BR = '(?:\\{(?:[^{}]|\\{(?:[^{}]|\\{[^{}]*\\})*\\})*\\})';
   var ATOM = '(?:\\\\[a-zA-Z]+' + BR + '*|[A-Za-z0-9]+(?:[_^](?:' + BR + '|\\w))+|[_^](?:' + BR + '|\\w))';
   var RUN_RE = new RegExp(ATOM + '(?:[ \\t]?(?:' + ATOM + '|[=+\\-*/()|<>]|(?:[A-Za-z]|\\d+(?:\\.\\d+)?)(?![A-Za-z])))*', 'g');
   function fixMath(t) {
-    t = String(t || '').replace(/<\/?(?:start|end)_of_turn>/g, '').replace(/^\s*model\s*\n/, '');
+    t = String(t || '').replace(/<\/?(?:start|end)_of_turn>|<\|im_(?:start|end)\|>/g, '').replace(/^\s*model\s*\n/, '');
     var parts = [], last = 0, m, re = new RegExp(MATH_RE.source, 'g');
     while ((m = re.exec(t))) { parts.push([t.slice(last, m.index), 0]); parts.push([m[0], 1]); last = m.index + m[0].length; }
     parts.push([t.slice(last), 0]);
@@ -1914,11 +2149,13 @@
     }).join('').replace(/\\\\(?![a-zA-Z])/g, '\n');
   }
   async function askGemma(q, ctx, onText) {
-    var prompt = '<start_of_turn>user\n' + G_RULES + '\n\nCONTEXT:\n' + (ctx || '(none)') + '\n\nQuestion: ' + q + '<end_of_turn>\n<start_of_turn>model\n';
+    var body = '\n\nCONTEXT:\n' + (ctx || '(none)') + '\n\nQuestion: ' + q, chat = modelOf(activeId()).tpl === 'chatml';
+    var prompt = chat ? '<|im_start|>system\n' + G_RULES + '<|im_end|>\n<|im_start|>user\n' + body.trim() + '<|im_end|>\n<|im_start|>assistant\n'
+      : '<start_of_turn>user\n' + G_RULES + body + '<end_of_turn>\n<start_of_turn>model\n';
     var full = '';
-    if (llm.native) { var r = await G.generate({ prompt: prompt }); full = fixMath(String(r.text || '').replace(/<end_of_turn>[\s\S]*$/, '').trim()); onText(full); return full; }
-    await llm.generateResponse(prompt, function (part, done) { full += part; onText(fixMath(full.replace(/<end_of_turn>[\s\S]*$/, ''))); });
-    return fixMath(full.replace(/<end_of_turn>[\s\S]*$/, '').trim());
+    if (llm.native) { var r = await G.generate({ prompt: prompt }); full = fixMath(String(r.text || '').replace(/<(?:end_of_turn|\|im_end\|)>[\s\S]*$/, '').trim()); onText(full); return full; }
+    await llm.generateResponse(prompt, function (part, done) { full += part; onText(fixMath(full.replace(/<(?:end_of_turn|\|im_end\|)>[\s\S]*$/, ''))); });
+    return fixMath(full.replace(/<(?:end_of_turn|\|im_end\|)>[\s\S]*$/, '').trim());
   }
 
   /* ---------- main flow ---------- */
@@ -1939,22 +2176,134 @@
       try { console.error(e); } catch (x) {}
     }
   }
+  /* ===== NEET PYQ (biology): chapter / year se purane sawal, offline ===== */
+  var PQ = window.PYQ_IDX || null, PQIMG = null, PQLOAD = null;
+  var PQ_OF = { 3: ['units'], 4: ['units'], 5: ['kinematics'], 6: ['laws_motion'], 7: ['laws_motion'], 8: ['wpe'], 10: ['rotation'], 11: ['gravitation'], 12: ['solids_fluids'], 13: ['solids_fluids'], 15: ['ktg', 'thermo'], 14: ['ktg'], 16: ['thermal'], 17: ['waves'], 18: ['shm'],
+    101: ['capacitors', 'electrostatics'], 102: ['current'], 103: ['moving_charges'], 104: ['emi'], 105: ['ac'], 106: ['emw'], 107: ['ray_optics'], 108: ['wave_optics'], 109: ['dual', 'atoms', 'nuclei'], 110: ['semiconductor'] };
+  var PQ_STOP = new Set('the and for with this that kya hai hain mein se ka ki ke ko ne par aur jo konsa konse kaun kaise sawal sawaal question questions paper neet pyq batao bata dikhao dikha bhejo bhej aaya aaye aayi wala wale wali which what from are was chapter topic liye list sabhi saare sare all show give physics gaya gaye tha thi the pucha puchha puche kitne kitna ab tak abhi pehle pichle previous year years'.split(' '));
+  function pqTok(t) { return (String(t).toLowerCase().match(/[a-z0-9]+/g) || []).filter(function (w) { return w.length > 2 && !PQ_STOP.has(w) && !/^20\d\d$/.test(w); }); }
+  function pqNorm(t) { return String(t).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function pqChapters(text) {
+    var q = pqTok(text); if (!q.length) return []; var x = pqNorm(text), out = [];
+    Object.keys(PQ.chapters).forEach(function (id) {
+      var c = PQ.chapters[id], nmn = pqNorm(c[0]), nw = nmn.split(' '), as = new Set(pqTok(c[0] + ' ' + c[1])), sc = 0;
+      q.forEach(function (w) { if (as.has(w)) sc += nw.indexOf(w) >= 0 ? 2 : 1; });
+      if (sc && x.indexOf(nmn) >= 0) sc += 4;
+      if (sc) out.push({ id: id, sc: sc });
+    });
+    out.sort(function (a, b) { return b.sc - a.sc; });
+    if (!out.length) return [];
+    var top = out[0].sc; return out.filter(function (o) { return o.sc >= Math.max(2, top * 0.7); }).slice(0, 4).map(function (o) { return o.id; });
+  }
+  function pqPapers(t) {
+    var x = t.toLowerCase(), y = (x.match(/\b(20(?:1[1-9]|2[0-6]))\b/) || [])[1];
+    if (!y) { var m2 = x.match(/\b(?:neet|aipmt|pyq)\s?'?(1[1-9]|2[0-6])\b/); if (m2) y = '20' + m2[1]; }
+    if (!y) { if (/re-?\s?neet/.test(x)) return [0]; return null; }
+    var r = [];
+    PQ.papers.forEach(function (p, i) { if (p.t.indexOf(y) >= 0) r.push(i); });
+    if (!r.length) return null;
+    function pick(re) { var f = r.filter(function (i) { return re.test(PQ.papers[i].t.toLowerCase()); }); return f.length ? f : null; }
+    var f;
+    if (y === '2026') { if (/\bjune?\b|\bjun\b|re-?\s?neet/.test(x)) return [0]; if (/\bmay\b/.test(x)) return [1]; return r; }
+    if (/re-?\s?aipmt|re\s?-?\s?neet/.test(x) && (f = pick(/re-/))) return f;
+    if (/manipur/.test(x) && (f = pick(/manipur/))) return f;
+    if (/corona|covid/.test(x) && (f = pick(/corona/))) return f;
+    if (/odisha|orissa|karnataka/.test(x) && (f = pick(/odisha/))) return f;
+    if (/phase\s?-?\s?1|phase\s?-?\s?i\b|first phase/.test(x) && (f = pick(/phase 1/))) return f;
+    if (/phase\s?-?\s?2|phase\s?-?\s?ii\b|second phase/.test(x) && (f = pick(/phase 2/))) return f;
+    if (/prelim/.test(x) && (f = pick(/prelim/))) return f;
+    if (/\bmains?\b/.test(x) && (f = pick(/mains/))) return f;
+    return r;
+  }
+  function pqIntent(q) {
+    if (!PQ) return false;
+    var strong = /\b(pyq|pyqs|neet|aipmt|previous|pichh?le|puch+a|puch+e|pooch+a|pooch+e|kitne|20(1|2)\d)\b|\bq\s?\d+/i.test(q);
+    var qw = /\b(question|questions|sawal|sawaal|prashn|paper)\b/i.test(q);
+    var qn = /\bq\s?\d+/i.test(q) && /20(1|2)\d/.test(q);
+    if (!qn && !(strong && (qw || /\b(pyq|neet|aipmt|puch+a|puch+e|kitne)\b/i.test(q)))) return false;
+    if (/samjh|explain|derive|formula|proof|kyun|kaise|\bwhy\b|\bhow\b|solve|hal kar/i.test(q) && !/\b(pyq|neet|aipmt|pichh?le|previous|puch+a|puch+e|kitne|20(1|2)\d)\b/i.test(q)) return false;
+    return true;
+  }
+  function pqLoad() {
+    if (PQIMG) return Promise.resolve(PQIMG);
+    return PQLOAD || (PQLOAD = fetch('pyq-img.json').then(function (r) { if (!r.ok) throw new Error('pyq-img.json nahi mili'); return r.json(); }).then(function (j) { return PQIMG = j; }).catch(function (e) { PQLOAD = null; throw e; }));
+  }
+  var PQLOAD2 = null;
+  function pqLoad2() {
+    if (PQLOAD2) return PQLOAD2;
+    return PQLOAD2 = pqLoad().then(function (d) { return fetch('pyq-img2.json').then(function (r) { if (!r.ok) throw new Error('pyq-img2.json nahi mili'); return r.json(); }).then(function (j) { for (var k in j) d[k] = j[k]; return d; }); }).catch(function (e) { PQLOAD2 = null; throw e; });
+  }
+  function pqBot(html) { var el = addMsg('ai', ''); el.innerHTML = html; scrollEnd(); return el; }
+  function pqHits(ids, papers) {
+    var res = []; (papers || PQ.papers.map(function (_, i) { return i; })).forEach(function (pi) { var m = PQ.papers[pi].q; Object.keys(m).forEach(function (n) { if (!ids || m[n].some(function (c) { return ids.indexOf(c) >= 0; })) res.push({ pi: pi, n: +n }); }); });
+    return res.sort(function (a, b) { return b.pi === a.pi ? a.n - b.n : a.pi - b.pi; });
+  }
+  async function pqShow(hits, off) {
+    var data = await pqLoad(), sl = hits.slice(off);
+    if (sl.some(function (h) { return h.pi >= 4; })) data = await pqLoad2();
+    sl.forEach(function (h) {
+      var d = data[h.pi + ':' + h.n]; if (!d) return;
+      var cn = PQ.papers[h.pi].q[h.n].map(function (c) { return PQ.chapters[c][0]; }).join(', ');
+      var el = pqBot('<div class="pyqh"><b>' + esc2(PQ.papers[h.pi].t) + '</b> · Q' + h.n + ' · ' + esc2(cn) + '</div><img class="qimg" alt="Q' + h.n + '" src="data:image/webp;base64,' + d.i + '"><div class="pyqb"><button data-a>✅ Answer</button><button data-e>💡 Samjhao</button></div>');
+      var a = el.querySelector('[data-a]'), e = el.querySelector('[data-e]');
+      a.onclick = function () { a.remove(); var t = !d.a ? 'Is sawal ki answer key yahan available nahi hai (bonus/dropped ya unclear).' : d.a === 'drop' ? 'Ye sawal NTA ne <b>drop</b> kiya tha (sabko marks mile).' : 'Sahi answer: <b>Option ' + d.a + '</b>' + (d.b ? ' (Option ' + d.b + ' bhi sahi maana gaya)' : ''); el.insertAdjacentHTML('beforeend', '<div class="pyqa">' + t + '</div>'); scrollEnd(); };
+      e.onclick = async function () {
+        if (!S.key) { el.insertAdjacentHTML('beforeend', '<div class="pyqa">Samjhane ke liye internet aur ⚙ Settings mein Gemini key chahiye.</div>'); return; }
+        e.remove(); var x = document.createElement('div'); x.className = 'pyqa'; x.textContent = 'Samjha raha hoon…'; el.appendChild(x);
+        try {
+          var g = await askGemini(RULES, [{ role: 'user', text: 'Photo mein NEET ka ek biology sawal hai.' + ((d.a === 'drop' || !d.a) ? '' : ' NTA answer key ke mutabik sahi option: ' + d.a + '.') + ' Simple Hinglish mein step-by-step samjhao ki ye option kyun sahi hai, zaroori formula likho. Sahi option badalna mat.', img: { mime: 'image/webp', data: d.i } }], function (t) { x.innerHTML = md(t); }, thinkPlan('samjhao', true));
+          x.innerHTML = md(g.text);
+        } catch (er) { x.textContent = '⚠ ' + (er && er.message || 'Jawab nahi aaya'); }
+        scrollEnd();
+      };
+    });
+    var left = hits.length - off - sl.length;
+    if (left > 0) { var more = pqBot('<div class="pyqb"><button>➕ Aur dikhao (' + left + ' baaki)</button></div>'); more.querySelector('button').onclick = function () { more.remove(); pqShow(hits, off + 5); }; }
+  }
+  async function pqAsk(q, ch) {
+    if (!pqIntent(q)) return false;
+    var papers = pqPapers(q), ids = pqChapters(q), nums = [];
+    var m = q.match(/\bq\s?(\d{1,3})\b/ig); if (m) m.forEach(function (x) { nums.push(+x.replace(/\D/g, '')); });
+    if (!ids.length && ch && PQ_OF[ch]) ids = PQ_OF[ch];
+    var pn = papers ? papers.map(function (p) { return PQ.papers[p].t; }).join(' + ') : 'sab papers (2011–2026)';
+    if (!ids.length && nums.length && papers) {
+      var hs = []; papers.forEach(function (pi) { nums.forEach(function (n) { if (PQ.papers[pi].q[n]) hs.push({ pi: pi, n: n }); }); });
+      if (!hs.length) { pqBot('Physics ke sawal paper ke hisaab se Q1 se Q45–50 tak hain (kuch purane papers mein alag numbering). Doosre subject abhi is app mein nahi hain.'); return true; }
+      await pqShow(hs, 0); return true;
+    }
+    if (!ids.length) {
+      var all = pqHits(null, papers), cnt = {}; all.forEach(function (h) { PQ.papers[h.pi].q[h.n].forEach(function (c) { cnt[c] = (cnt[c] || 0) + 1; }); });
+      var el = pqBot('<b>' + esc2(pn) + '</b>: physics ke ' + all.length + ' sawal. Chapter chuno 👇<div class="pyqb">' + Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).map(function (c) { return '<button data-c="' + c + '">' + esc2(PQ.chapters[c][0]) + ' (' + cnt[c] + ')</button>'; }).join('') + '</div>');
+      el.querySelectorAll('button').forEach(function (b) { b.onclick = function () { var c = b.dataset.c; pqChapterOut([c], papers); }; });
+      return true;
+    }
+    await pqChapterOut(ids, papers); return true;
+  }
+  async function pqChapterOut(ids, papers) {
+    var hits = pqHits(ids, papers), nm = ids.map(function (c) { return PQ.chapters[c][0]; }).join(' / ');
+    if (!hits.length) { pqBot('<b>' + esc2(nm) + '</b> ka koi sawal nahi mila' + (papers ? ' (' + esc2(papers.map(function (p) { return PQ.papers[p].t; }).join(' + ')) + ' mein).' : '.')); return; }
+    var per = {}; hits.forEach(function (h) { per[h.pi] = (per[h.pi] || 0) + 1; });
+    pqBot('<b>' + esc2(nm) + '</b>: ' + hits.length + ' sawal mile — ' + Object.keys(per).map(function (p) { return esc2(PQ.papers[p].t) + ': ' + per[p]; }).join(', ') + ' <small>(offline)</small><div class="pyqh" style="margin-top:4px">2011 se 2026 tak ke papers ka index hai.</div>');
+    await pqShow(hits, 0);
+  }
+
   async function ask0() {
     var q = input.value.trim(); if ((!q && !pend) || busy) return;
-    var im = pend; if (!q) q = 'Is photo mein jo question/diagram/notes hain unhe padh kar step by step samjhao ya solve karo.'; attReset();
+    var im = pend; if (!q) q = 'Is file/photo mein jo question/diagram/notes hain unhe padh kar step by step samjhao ya solve karo.'; attReset();
     var sg = $('suggest'); if (sg) sg.remove();
     input.value = ''; input.style.height = 'auto';
     var ch = +$('aiChapter').value || 0;
     history.push({ role: 'user', text: q, img: im ? 1 : 0 }); var ub = addMsg('user', q);
-    if (im) { var ti = new Image(); ti.src = im.url; ti.className = 'uimg'; ub.insertBefore(ti, ub.firstChild); }
+    if (im && im.url) { var ti = new Image(); ti.src = im.url; ti.className = 'uimg'; ub.insertBefore(ti, ub.firstChild); }
+    if (!im) { try { if (await pqAsk(q, ch)) { history.push({ role: 'ai', text: '(NEET PYQ ke sawal chat mein dikhaye gaye.)' }); save('skc_ai_chat', history.slice(-40)); scrollEnd(); return; } } catch (pe) { addMsg('ai', '\u26a0 PYQ sawal nahi nikal paaya: ' + (pe && pe.message || pe), { err: true }); return; } }
     var engine = pickEngine();
     if (im) {
       if (S.key) engine = 'gemini';
-      else { var m1 = { role: 'ai', err: true, text: 'Photo samajhne ke liye Gemini chahiye. ⚙ Settings mein Gemini API key daalo. Gemma 1B (offline) sirf text padh sakta hai, photo nahi.' }; history.push(m1); addMsg('ai', m1.text, m1); save('bio_ai_chat', history.slice(-40)); scrollEnd(); openSheet(); return; }
+      else { var m1 = { role: 'ai', err: true, text: 'Photo samajhne ke liye Gemini chahiye. ⚙ Settings mein Gemini API key daalo. Gemma 1B (offline) sirf text padh sakta hai, photo nahi.' }; history.push(m1); addMsg('ai', m1.text, m1); save('skc_ai_chat', history.slice(-40)); scrollEnd(); openSheet(); return; }
     }
     if (engine === 'none') {
       var m0 = { role: 'ai', err: true, text: 'AI abhi set up nahi hai. ⚙ Settings mein Gemini API key daalo (online ke liye) ya Gemma model load karo (offline ke liye).' };
-      history.push(m0); addMsg('ai', m0.text, m0); save('bio_ai_chat', history.slice(-40)); scrollEnd(); openSheet(); return;
+      history.push(m0); addMsg('ai', m0.text, m0); save('skc_ai_chat', history.slice(-40)); scrollEnd(); openSheet(); return;
     }
     busy = true; sendBtn.disabled = true;
     var bubble = addMsg('ai', ''); bubble.innerHTML = '<span class="dots"><i></i><i></i><i></i></span> <small class="wt" style="opacity:.6;margin-left:6px"></small>'; scrollEnd();
@@ -1984,7 +2333,7 @@
         else if (!sm && engine === 'device' && wantsSim(q)) answer += '\n\n' + simMissing();
       }
       var fsp = figSplit(answer); bubble.innerHTML = md(fsp.text, true); figAttach(bubble, fsp.ids, wantsFlash(q)); simAttach(bubble, fsp.sims);
-      if (imgReq && engine === 'gemini') aiImageInto(bubble, q + '. Clean, colourful, well-labelled educational illustration for a Class 11 NCERT / NEET student. English labels, white background.');
+      if (imgReq && engine === 'gemini') aiImageInto(bubble, q + '. Clean, colourful, well-labelled educational illustration for a Class 11/12 NCERT / NEET student. English labels, white background.');
       addMeta(bubble, label, docs);
       history.push({ role: 'ai', text: answer, engine: label, docs: docs.slice(0, 3).map(function (d) { return { ch: d.ch, title: d.title }; }) });
     } catch (e) {
@@ -1992,7 +2341,7 @@
       history.push({ role: 'ai', text: err, err: true });
     }
     if (waitTimer) { clearInterval(waitTimer); waitTimer = null; }
-    save('bio_ai_chat', history.slice(-40));
+    save('skc_ai_chat', history.slice(-40));
     busy = false; sendBtn.disabled = false; scrollEnd();
   }
 
@@ -2000,10 +2349,10 @@
   $('composer').addEventListener('submit', function (e) { e.preventDefault(); ask(); });
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(); } });
   input.addEventListener('input', function () { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; });
-  $('aiClear').addEventListener('click', function () { if (busy) return; history = []; save('bio_ai_chat', []); renderAll(); toast('Chat cleared'); });
+  $('aiClear').addEventListener('click', function () { if (busy) return; history = []; save('skc_ai_chat', []); renderAll(); toast('Chat cleared'); });
 
   var sheet = $('sheet');
-  function openSheet() { $('setMode').value = S.mode; $('setKey').value = S.key; sheet.hidden = false; }
+  var openSheet = function () { $('setMode').value = S.mode; $('setKey').value = S.key; sheet.hidden = false; };
   function closeSheet() { sheet.hidden = true; }
   $('aiSettings').addEventListener('click', openSheet);
   $('sheetClose').addEventListener('click', closeSheet);
@@ -2011,7 +2360,7 @@
   $('showKey').addEventListener('click', function () { var f = $('setKey'), s = f.type === 'password'; f.type = s ? 'text' : 'password'; this.textContent = s ? 'Hide' : 'Show'; });
   $('sheetSave').addEventListener('click', function () {
     S.mode = $('setMode').value; S.key = $('setKey').value.replace(/[\s"']/g, ''); delete S.model;
-    save('bio_ai_settings', S); updateStatus(); closeSheet(); toast('Settings saved');
+    save('skc_ai_settings', S); updateStatus(); closeSheet(); toast('Settings saved');
   });
   function runLoad(src) {
     $('loadGemma').disabled = $('pickGemma').disabled = true;
@@ -2021,15 +2370,165 @@
   $('pickGemma').addEventListener('click', function () { if (G) runLoad('pick'); else $('gemmaFile').click(); });
   $('gemmaFile').addEventListener('change', function () { if (this.files && this.files[0]) runLoad(this.files[0]); });
 
-  if (G) {
-    $('loadGemma').textContent = 'Load saved model';
-    $('gemmaHint').innerHTML = 'Gemma 3 1B <b>.task</b> file (~528 MB) <b>Choose file</b> se ek baar chuno. App use apne andar copy karke hamesha yaad rakhegi, phir offline chalega.';
-    G.status().then(function (st) {
-      if (st && st.hasModel) { gSay('Saved model mila. Load ho raha hai…'); nativeLoad(false).catch(function (e) { gSay(e && e.message ? e.message : 'Gemma load nahi hua.', 'bad'); }); }
-    }).catch(function () {});
+  /* ---- in-app model download (like Google AI Edge Gallery) ---- */
+  var HF_BUILTIN = ''; /* build workflow GitHub Secret HF_TOKEN se yahan bharta hai */
+  function lsg2(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function lss2(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var MODELS = [
+    { id: 'gemma', name: 'Gemma 3 1B', size: '529 MB', ram: 4, tpl: 'gemma', gated: true, repo: 'litert-community/Gemma3-1B-IT', url: 'https://huggingface.co/litert-community/Gemma3-1B-IT/resolve/main/gemma3-1b-it-int4.task', note: 'Sabse halka aur tez. Is app mein test ho chuka hai.' },
+    { id: 'qwen15', name: 'Qwen 2.5 1.5B', size: '1.6 GB', ram: 6, tpl: 'chatml', gated: false, repo: 'litert-community/Qwen2.5-1.5B-Instruct', url: 'https://huggingface.co/litert-community/Qwen2.5-1.5B-Instruct/resolve/main/Qwen2.5-1.5B-Instruct_multi-prefill-seq_q8_ekv1280.task', note: 'Behtar jawab, thoda dheema. Naya option, abhi test nahi hua.' },
+    { id: 'g3n2', name: 'Gemma 3n E2B', size: '3.1 GB', ram: 8, tpl: 'gemma', gated: true, repo: 'google/gemma-3n-E2B-it-litert-preview', url: 'https://huggingface.co/google/gemma-3n-E2B-it-litert-preview/resolve/main/gemma-3n-E2B-it-int4.task', note: 'Zyada smart. Naya option, abhi test nahi hua.' },
+    { id: 'g3n4', name: 'Gemma 3n E4B', size: '4.4 GB', ram: 12, tpl: 'gemma', gated: true, repo: 'google/gemma-3n-E4B-it-litert-preview', url: 'https://huggingface.co/google/gemma-3n-E4B-it-litert-preview/resolve/main/gemma-3n-E4B-it-int4.task', note: 'Sabse smart, bhaari. Naya option, abhi test nahi hua.' }
+  ];
+  function modelOf(id) { return MODELS.filter(function (m) { return m.id === id; })[0] || MODELS[0]; }
+  function activeId() { return modelOf(lsg2('skc_off_model') || 'gemma').id; }
+  var dlBusy = null, phoneMb = 0, mState = {};
+  function mb(n) { return (n / 1048576).toFixed(n > 1e8 ? 0 : 1); }
+  function showDl(on, pct, txt) { $('gdl').hidden = !on; if (pct != null) $('gdlBar').style.width = Math.max(0, pct) + '%'; if (txt != null) $('gdlTxt').textContent = txt; }
+  function bestId() { var b = null; MODELS.forEach(function (m) { if (phoneMb && phoneMb >= m.ram * 1024 * 0.8) b = m.id; }); return b; }
+  function renderOff() {
+    var L = $('offList'); if (!L) return; L.innerHTML = '';
+    var best = bestId(), act = activeId();
+    $('ramNote').textContent = phoneMb ? 'Aapke phone mein ~' + Math.round(phoneMb / 1024) + ' GB RAM hai.' + (best ? ' Aapke liye best: ' + modelOf(best).name + '.' : '') : 'Apni phone ki RAM ke hisaab se model chuno.';
+    MODELS.forEach(function (m) {
+      var st = mState[m.id] || {}, row = document.createElement('div'), has = !!st.hasModel, inUse = has && act === m.id && llm && llm.id === m.id;
+      row.className = 'mrow' + (inUse ? ' act' : '');
+      var heavy = phoneMb && phoneMb < m.ram * 1024 * 0.8;
+      var badge = '<span class="ramb' + (m.id === best ? ' best' : heavy ? ' heavy' : '') + '">' + m.ram + ' GB RAM' + (m.id === best ? ' ✓' : '') + '</span>';
+      row.innerHTML = '<div class="mt"><b>' + esc2(m.name) + '</b><span class="sz">' + m.size + '</span>' + badge + '</div><p>' + esc2(m.note) + (heavy ? ' (Aapke phone ke liye bhaari ho sakta hai.)' : '') + '</p><div class="btn-row"></div>';
+      var br = row.querySelector('.btn-row');
+      function btn(t, cls, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = 'btn2' + (cls ? ' ' + cls : ''); b.textContent = t; b.addEventListener('click', fn); br.appendChild(b); return b; }
+      if (dlBusy === m.id) btn('Pause / Cancel', '', function () { G.cancelDownload().catch(function () {}); });
+      else if (!has) { var b = btn(st.partial > 0 ? '⬇ Resume (' + mb(st.partial) + ' MB ho chuka)' : '⬇ Download', 'prim', function () { startDownload(m); }); if (dlBusy) b.disabled = true; }
+      else {
+        if (inUse) { var u = btn('In use ✓', '', function () {}); u.disabled = true; }
+        else btn('Use this', 'prim', function () { lss2('skc_off_model', m.id); gSay(m.name + ' load ho raha hai…'); nativeLoad(false, m.id).catch(function (e) { gSay(e && e.message ? e.message : 'Load nahi hua.', 'bad'); }); });
+        btn('Delete', '', function () {
+          if (!confirm(m.name + ' delete karna hai? Dobara ' + m.size + ' download karna padega.')) return;
+          G.deleteModel({ id: m.id }).then(function () { if (llm && llm.id === m.id) { llm = null; updateStatus(); } gSay(m.name + ' delete ho gaya.'); return refreshModelUi(); }).catch(function () {});
+        });
+      }
+      L.appendChild(row);
+    });
   }
-  $('aiAttach').addEventListener('click', function () { $('aiFile').click(); });
-  $('aiFile').addEventListener('change', function () { if (this.files && this.files[0]) attLoad(this.files[0]); });
+  window.__offRender = renderOff;
+  function refreshModelUi() {
+    return Promise.all(MODELS.map(function (m) { return G.status({ id: m.id }).then(function (st) { mState[m.id] = st || {}; }).catch(function () {}); })).then(renderOff);
+  }
+  async function startDownload(m) {
+    if (dlBusy) return;
+    var tok = m.gated ? HF_BUILTIN : '';
+    if (m.gated && !tok) { gSay('Is build mein Hugging Face token nahi hai. GitHub mein HF_TOKEN secret daalkar app dobara build karo, ya "Ya model file chuno" se file chuno.', 'bad'); return; }
+    dlBusy = m.id; renderOff(); $('pickGemma').disabled = true;
+    var t0 = Date.now(), b0 = null, h = null;
+    showDl(true, 0, 'Download shuru ho raha hai…'); gSay(m.name + ' download ho raha hai. Wi-Fi par rakho aur app khuli rakho.');
+    try {
+      h = await G.addListener('dlProgress', function (e) {
+        if (b0 == null) b0 = e.done;
+        var sp = (e.done - b0) / Math.max(1, (Date.now() - t0) / 1000);
+        var eta = e.total > 0 && sp > 1 ? Math.round((e.total - e.done) / sp) : 0;
+        showDl(true, e.pct, m.name + '  ·  ' + e.pct + '%  ·  ' + mb(e.done) + ' / ' + mb(e.total) + ' MB' + (sp > 1 ? '  ·  ' + (sp / 1048576).toFixed(1) + ' MB/s' : '') + (eta ? '  ·  ~' + Math.ceil(eta / 60) + ' min' : ''));
+      });
+      await G.download({ url: m.url, token: tok, id: m.id });
+      showDl(true, 100, 'Download complete ✓');
+      lss2('skc_off_model', m.id);
+      await nativeLoad(false, m.id);
+    } catch (e) {
+      var msg = String(e && (e.message || e) || '');
+      if (/cancel/i.test(msg)) gSay('Download ruk gaya. "Resume" se wahin se aage badhega.');
+      else if (/auth_401|auth_403/.test(msg)) gSay('Token galat hai ya license accept nahi hua. huggingface.co/' + m.repo + ' par "Acknowledge license" dabao aur GitHub ka HF_TOKEN secret check karo.', 'bad');
+      else if (/space/i.test(msg)) gSay('Phone mein jagah kam hai (' + m.size + ' chahiye).', 'bad');
+      else gSay('Download fail: ' + msg.slice(0, 80) + '. Dobara dabao, wahin se aage badhega.', 'bad');
+    } finally {
+      if (h && h.remove) h.remove();
+      dlBusy = null; $('pickGemma').disabled = false;
+      refreshModelUi().then(function () { setTimeout(function () { if (!dlBusy) showDl(false); }, 2500); }).catch(function () {});
+    }
+  }
+
+  if (G) {
+    $('pickGemma').textContent = 'Ya model file chuno…';
+    try { G.ramInfo().then(function (r) { phoneMb = (r && r.totalMb) || 0; renderOff(); }).catch(function () {}); } catch (e) {}
+    refreshModelUi().catch(function () {});
+    G.status({ id: activeId() }).then(function (st) {
+      if (st && st.hasModel) { gSay('Saved model mila. Load ho raha hai…'); nativeLoad(false).catch(function (e) { gSay(e && e.message ? e.message : 'Load nahi hua.', 'bad'); }); }
+    }).catch(function () {});
+  } else {
+    $('offList').innerHTML = '<p class="hint">Model download sirf Android app mein hota hai. Browser mein "Ya model file chuno" se file do.</p>'; $('loadGemma').hidden = false;
+  }
+  /* ---- in-app picker (replaces the phone's native list) ---- */
+  var pickEl = $('pick');
+  function pickOne(o) {
+    $('pkTitle').textContent = o.title || '';
+    var L = $('pkList'); L.innerHTML = ''; var lastG = null;
+    o.items.forEach(function (it) {
+      if (it.group && it.group !== lastG) { var g = document.createElement('div'); g.className = 'pk-g'; g.textContent = it.group; L.appendChild(g); lastG = it.group; }
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'pk-i' + (String(it.v) === String(o.cur) ? ' on' : '');
+      b.innerHTML = (it.icon || '') + '<span><b>' + esc2(it.label) + '</b>' + (it.sub ? '<small>' + esc2(it.sub) + '</small>' : '') + '</span>';
+      b.addEventListener('click', function () { pickEl.hidden = true; o.onPick(it.v); });
+      L.appendChild(b);
+    });
+    pickEl.hidden = false;
+    var on = L.querySelector('.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'center' });
+  }
+  function esc2(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  pickEl.addEventListener('click', function (e) { if (e.target === pickEl) pickEl.hidden = true; });
+
+  /* chapter list: 18 (11th) + 10 (12th) = 28 */
+  var chSel = $('aiChapter');
+  function chLab(n) { return window.__chLabel ? window.__chLabel(n) : 'Ch ' + n; }
+  (function () {
+    var o = document.createElement('option'); o.value = ''; o.textContent = 'All ' + OUTLINE.length + ' chapters'; chSel.appendChild(o);
+    OUTLINE.forEach(function (c) { var op = document.createElement('option'); op.value = c.n; op.textContent = chLab(c.n) + ' \u00b7 ' + c.title; chSel.appendChild(op); });
+  })();
+  function chapSync() { var n = +chSel.value || 0, c = OUTLINE.filter(function (x) { return x.n === n; })[0]; $('aiChapTxt').textContent = c ? chLab(c.n) + ' \u00b7 ' + c.title : 'All ' + OUTLINE.length + ' chapters'; }
+  $('aiChapBtn').addEventListener('click', function () {
+    var items = [{ v: '', label: 'All ' + OUTLINE.length + ' chapters', sub: 'Poori book mein se jawab' }];
+    OUTLINE.forEach(function (c) { items.push({ v: c.n, label: chLab(c.n) + ' \u00b7 ' + c.title, group: c.n > 100 ? 'Class 12th \u00b7 ' + OUTLINE.filter(function (x) { return x.n > 100; }).length + ' chapters' : 'Class 11th \u00b7 ' + OUTLINE.filter(function (x) { return x.n < 100; }).length + ' chapters' }); });
+    pickOne({ title: 'Chapter chuno', items: items, cur: chSel.value, onPick: function (v) { chSel.value = String(v); chapSync(); chSel.dispatchEvent(new Event('change')); } });
+  });
+  chapSync();
+
+  /* status pill: online / offline model switcher */
+  statusEl.addEventListener('click', function () {
+    var items = [{ v: 'auto', label: 'Auto', sub: 'Online ho to Gemini, warna offline model', group: 'Mode' },
+      { v: 'gemini', label: 'Online \u00b7 Gemini', sub: S.key ? 'Internet se, tez aur sahi' : 'Pehle Gemini key daalo (Settings)', group: 'Online' }];
+    MODELS.forEach(function (m) { var has = mState[m.id] && mState[m.id].hasModel; items.push({ v: 'off:' + m.id, label: m.name + ' \u00b7 ' + m.ram + ' GB RAM', sub: has ? 'Downloaded \u00b7 ' + m.size : 'Download nahi hua \u00b7 ' + m.size + ' (Settings mein download)', group: 'Offline model' }); });
+    items.push({ v: 'settings', label: 'AI Settings kholo', sub: 'Key aur model download', group: 'Aur' });
+    pickOne({ title: 'AI model chuno', items: items, cur: S.mode === 'device' ? 'off:' + activeId() : S.mode, onPick: function (v) {
+      if (v === 'settings') { openSheet(); return; }
+      if (v.indexOf('off:') === 0) {
+        var id = v.slice(4), m = modelOf(id);
+        if (!G) { toast('Offline model sirf Android app mein chalta hai'); return; }
+        if (!(mState[id] && mState[id].hasModel)) { toast(m.name + ' pehle download karo'); openSheet(); return; }
+        lss2('skc_off_model', id); S.mode = 'device'; save('skc_ai_settings', S); updateStatus();
+        gSay(m.name + ' load ho raha hai\u2026'); toast(m.name + ' load ho raha hai\u2026');
+        nativeLoad(false, id).then(function () { toast(m.name + ' ready'); }).catch(function (e) { toast(e && e.message ? e.message : 'Load nahi hua'); });
+        return;
+      }
+      S.mode = v; save('skc_ai_settings', S); updateStatus(); toast(v === 'gemini' ? 'Online Gemini' : 'Auto mode');
+    } });
+  });
+
+  /* mode list */
+  var modeSel = $('setMode');
+  function modeSync() { $('setModeTxt').textContent = { auto: 'Auto (online \u2192 Gemini, offline \u2192 phone AI)', gemini: 'Only Gemini (online)', device: 'Only offline (phone AI)' }[modeSel.value] || 'Auto'; }
+  $('setModeBtn').addEventListener('click', function () {
+    pickOne({ title: 'Mode', cur: modeSel.value, onPick: function (v) { modeSel.value = v; modeSync(); },
+      items: [{ v: 'auto', label: 'Auto', sub: 'Online ho to Gemini, warna offline phone AI' }, { v: 'gemini', label: 'Only Gemini (online)', sub: 'Hamesha internet se' }, { v: 'device', label: 'Only offline (phone AI)', sub: 'Internet ke bina, sirf download kiya model' }] });
+  });
+  var _os = openSheet; openSheet = function () { _os(); modeSync(); };
+  $('aiSettings').removeEventListener('click', _os); $('aiSettings').addEventListener('click', openSheet);
+
+  /* + menu: Camera / Gallery / File */
+  var IC = { cam: '<svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>', gal: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.7"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>', doc: '<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>' };
+  $('aiAttach').addEventListener('click', function () {
+    pickOne({ title: 'Jodo', cur: '', onPick: function (v) { $(v === 'cam' ? 'aiCam' : v === 'gal' ? 'aiFile' : 'aiDoc').click(); },
+      items: [{ v: 'cam', label: 'Camera', sub: 'Abhi photo kheencho', icon: IC.cam }, { v: 'gal', label: 'Gallery', sub: 'Phone se photo chuno', icon: IC.gal }, { v: 'doc', label: 'File', sub: 'PDF, text ya image file', icon: IC.doc }] });
+  });
+  ['aiFile', 'aiCam', 'aiDoc'].forEach(function (id) {
+    $(id).addEventListener('change', function () { if (this.files && this.files[0]) attLoad(this.files[0]); this.value = ''; });
+  });
   chatEl.addEventListener('click', dgClick);
   chatEl.addEventListener('click', simClick);
   renderAll(); updateStatus();
@@ -2053,13 +2552,13 @@
     CH.push({ n: n, title: t, file: it ? it.file : '', el: b });
   });
   function chOf(n) { return CH.filter(function (c) { return c.n === n; })[0]; }
-  function label(c) { return 'Ch ' + pad(c.n) + ' · ' + c.title; }
+  function label(c) { return window.__chLabel(c.n) + ' · ' + c.title; }
   function openCh(c, extra) { window.location.href = 'pdf-viewer.html?f=' + encodeURIComponent(c.file) + '&t=' + encodeURIComponent(label(c)) + (extra || ''); }
   function show(v) { var t = document.querySelector('.tab[data-view="' + v + '"]'); if (t) t.click(); }
-  function openIG() { if (!IG) { if (window.__toast) window.__toast('Contact details jald add hongi'); return; } try { window.location.href = IG; } catch (e) { window.open(IG, '_blank'); } }
+  function openIG() { if (!IG) { var t = document.querySelector('.tab[data-view="contact"]'); if (t) t.click(); return; } try { window.location.href = IG; } catch (e) { window.open(IG, '_blank'); } }
 
   /* ---- data ---- */
-  function favs() { return lsj('bio_fav', []); }
+  function favs() { return lsj('skc_fav', []); }
   function recents() {
     var pr = lsj('zl_prog', {}), out = [];
     CH.forEach(function (c) { var e = pr[c.file]; if (e && e.ts) out.push({ c: c, n: e.n || 1, N: e.N || 0, ts: e.ts }); });
@@ -2077,8 +2576,7 @@
   function fcData() {
     var out = [], total = 0;
     CH.forEach(function (c) {
-      var a = lsj('vpair_ann_' + encodeURIComponent(c.file), null), cnt = 0;
-      if (a && a.pages) Object.keys(a.pages).forEach(function (k) { (a.pages[k] || []).forEach(function (s) { if (s.k === 'h') cnt++; }); });
+      var cnt = lsj('skc_cards', []).filter(function (x) { return x && x.f === c.file; }).length;
       if (cnt) { out.push({ c: c, cnt: cnt }); total += cnt; }
     });
     return { items: out, total: total };
@@ -2140,7 +2638,7 @@
     e.stopPropagation(); e.preventDefault();
     var c = CH.filter(function (x) { return x.el === s.closest('.chapter'); })[0], f = favs(), i = f.indexOf(c.n);
     if (i > -1) f.splice(i, 1); else f.push(c.n);
-    lss('bio_fav', f); refresh();
+    lss('skc_fav', f); refresh();
     toastMsg(i > -1 ? 'Favourite se hataya' : 'Favourite mein joda gaya');
   }, true);
 
@@ -2177,8 +2675,8 @@
   }
   function showFc() {
     var d = fcData(); current = [];
-    if (!d.total) { lib('Flashcards', '<div class="lib-empty">Abhi koi highlight nahi.<br>PDF mein pencil dabakar highlighter se text par line khicho, phir flashcards ban jayenge.</div>'); return; }
-    lib('Flashcards', d.items.map(function (it) { current.push(function () { openCh(it.c, '&cards=1'); }); return rowHtml(current.length - 1, label(it.c), it.cnt + ' highlight' + (it.cnt > 1 ? 's' : ''), 'Practice'); }).join('')); wire();
+    if (!d.total) { lib('Flashcards', '<div class="lib-empty">Abhi koi flashcard nahi.<br>PDF mein pencil dabao, highlighter se line khicho, phir Save ke bagal wala flashcard icon dabao.</div>'); return; }
+    lib('Flashcards', d.items.map(function (it) { current.push(function () { openCh(it.c, '&cards=1'); }); return rowHtml(current.length - 1, label(it.c), it.cnt + ' flashcard' + (it.cnt > 1 ? 's' : ''), 'Practice'); }).join('')); wire();
   }
 
   /* ---- drawer ---- */
@@ -2187,14 +2685,14 @@
   function closeDr() { dr.classList.remove('open'); bg.classList.remove('open'); }
   $('menuOpen').addEventListener('click', openDr);
   bg.addEventListener('click', closeDr);
-  var ACT = { home: function () { show('chapters'); window.scrollTo(0, 0); }, recent: showRecent, fav: showFav, bm: showBm, fc: showFc, ai: function () { show('ai'); }, mentor: function () { show('mentor'); }, contact: openIG };
+  var ACT = { home: function () { show('chapters'); window.scrollTo(0, 0); }, recent: showRecent, fav: showFav, bm: showBm, fc: showFc, ai: function () { show('ai'); }, mentor: function () { show('mentor'); }, update: function () { if (window.__checkUpdate) window.__checkUpdate(true); }, contact: openIG };
   [].slice.call(dr.querySelectorAll('[data-act]')).forEach(function (b) { b.addEventListener('click', function () { closeDr(); var f = ACT[b.dataset.act]; if (f) setTimeout(f, 120); }); });
   $('dRecent').addEventListener('click', function () { var r = recents()[0]; if (r) openCh(r.c); else toastMsg('Pehle koi chapter kholo'); });
   $('dFav').addEventListener('click', showFav); $('dBm').addEventListener('click', showBm); $('dFc').addEventListener('click', showFc);
   function toastMsg(m) { if (window.__toast) window.__toast(m); }
 
   /* Contact tab -> straight to Instagram */
-  document.querySelector('.tab[data-view="contact"]').addEventListener('click', function (e) { e.stopImmediatePropagation(); openIG(); }, true);
+  document.querySelector('.tab[data-view="contact"]').addEventListener('click', function (e) { if (!IG) return; e.stopImmediatePropagation(); openIG(); }, true);
 
   window.addEventListener('pageshow', refresh);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
@@ -2250,5 +2748,116 @@
 })();
 </script>
 
+
+<div class="upd-bg" id="updBg" role="dialog" aria-modal="true" aria-labelledby="updT">
+  <div class="upd-card">
+    <div class="upd-ic"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></div>
+    <h3 id="updT">Naya update aaya hai!</h3>
+    <span class="upd-v" id="updV"></span>
+    <p id="updP">App ka naya version ready hai. Update karke naye chapters aur features paao.</p>
+    <div class="upd-notes" id="updN" hidden></div>
+    <div class="upd-prog" id="updProg"><div class="pb"><i id="updBar"></i></div><div class="pt" id="updPt">Download shuru ho raha hai…</div></div>
+    <div class="upd-actions">
+      <button type="button" class="upd-go" id="updGo">Abhi Update Karo</button>
+      <button type="button" class="upd-later" id="updLater">Baad mein</button>
+    </div>
+    <div class="upd-hint">Download app ke andar hi hoga. Phir Android ka Install screen aayega, wahan Install / Update dabao.</div>
+  </div>
+</div>
+<script>
+/* ============ auto update check (GitHub Releases) ============ */
+(function () {
+  'use strict';
+  var REPO = 'mdamirhamza01234/Biology-for-NEET';
+  var APP_BUILD = 0; /* build workflow yahan apna build number likhta hai */
+  var $ = function (id) { return document.getElementById(id); };
+  var bg = $('updBg'), cur = null, busy = false;
+  function lsg(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function toast(m) { if (window.__toast) window.__toast(m); }
+  var ver = $('drVer'); if (ver) ver.textContent = APP_BUILD ? 'Installed: build ' + APP_BUILD : 'Development version';
+
+  function buildOf(rel) { var m = /(\d+)/.exec(rel && rel.tag_name || ''); return m ? +m[1] : 0; }
+  function apkUrl(rel) {
+    var a = (rel.assets || []).filter(function (x) { return /\.apk$/i.test(x.name || ''); })[0];
+    return a ? a.browser_download_url : rel.html_url;
+  }
+  function clean(t) { return String(t || '').replace(/<[^>]+>/g, '').replace(/[#*`>_]/g, '').replace(/\r/g, '').trim().slice(0, 500); }
+
+  function show(rel, b) {
+    cur = { rel: rel, b: b };
+    $('updV').textContent = 'Build ' + APP_BUILD + ' \u2192 Build ' + b;
+    var notes = clean(rel.body), n = $('updN');
+    n.textContent = notes; n.hidden = !notes;
+    bg.classList.add('show');
+  }
+  function hide() { bg.classList.remove('show'); }
+  var UP = null;
+  try { if (window.Capacitor && window.Capacitor.isPluginAvailable && window.Capacitor.isPluginAvailable('AppUpdater')) UP = window.Capacitor.Plugins.AppUpdater; } catch (e) { UP = null; }
+  var downloading = false;
+  function setProg(on, pct, txt) {
+    $('updProg').classList.toggle('on', on);
+    if (pct != null) $('updBar').style.width = pct + '%';
+    if (txt) $('updPt').textContent = txt;
+  }
+  function browserFallback(u) { try { window.location.href = u; } catch (e) { window.open(u, '_blank'); } }
+  $('updGo').addEventListener('click', function () {
+    if (!cur || downloading) return; var u = apkUrl(cur.rel);
+    if (!UP) { hide(); toast('Download shuru ho raha hai\u2026'); browserFallback(u); return; }
+    downloading = true; $('updGo').disabled = true; $('updLater').disabled = true;
+    $('updGo').textContent = 'Download ho raha hai\u2026';
+    setProg(true, 0, 'Download shuru ho raha hai\u2026');
+    var h = null;
+    function end() { downloading = false; $('updGo').disabled = false; $('updLater').disabled = false; $('updGo').textContent = 'Abhi Update Karo'; if (h && h.remove) h.remove(); }
+    try {
+      UP.addListener('progress', function (e) {
+        if (e.pct >= 0) setProg(true, e.pct, 'Download: ' + e.pct + '% (' + Math.round(e.done / 1048576) + ' / ' + Math.round(e.total / 1048576) + ' MB)');
+        else setProg(true, 50, 'Download: ' + Math.round(e.done / 1048576) + ' MB');
+      }).then(function (hh) { h = hh; });
+    } catch (e) {}
+    UP.install({ url: u }).then(function () {
+      setProg(true, 100, 'Ho gaya! Install screen mein Update dabao.'); end(); setTimeout(hide, 1500);
+    }).catch(function (err) {
+      var m = String(err && (err.message || err) || '');
+      end();
+      if (/needs_permission/.test(m)) { setProg(true, 0, 'Settings mein "Is source se install allow karo" ON karo, phir wapas aakar dobara dabao.'); return; }
+      setProg(true, 0, 'Download fail hua (' + m.slice(0, 40) + '). Dobara try karo.');
+    });
+  });
+  $('updLater').addEventListener('click', function () { if (cur) lss('skc_upd_skip', String(cur.b)); hide(); });
+  bg.addEventListener('click', function (e) { if (e.target === bg) { if (cur) lss('skc_upd_skip', String(cur.b)); hide(); } });
+
+  function check(manual) {
+    if (busy) return; busy = true;
+    if (manual) toast('Update check ho raha hai\u2026');
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var to = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
+    fetch('https://api.github.com/repos/' + REPO + '/releases/latest', { headers: { 'Accept': 'application/vnd.github+json' }, signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (rel) {
+        var b = buildOf(rel);
+        if (!APP_BUILD) { if (manual) toast('Ye development version hai'); return; }
+        if (b > APP_BUILD) {
+          if (manual || lsg('skc_upd_skip') !== String(b)) show(rel, b);
+        } else if (manual) toast('App up to date hai \u2713 (build ' + APP_BUILD + ')');
+      })
+      .catch(function () { if (manual) toast('Update check nahi ho paya. Internet check karo.'); })
+      .then(function () { clearTimeout(to); busy = false; });
+  }
+  window.__checkUpdate = check;
+
+  /* app khulte hi (thoda ruk kar) aur wapas aane par check */
+  var last = 0;
+  function auto() { var now = Date.now(); if (now - last < 30 * 60 * 1000) return; last = now; check(false); }
+  window.addEventListener('load', function () { setTimeout(auto, 2500); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) auto(); });
+})();
+</script>
+<script>
+(function () {
+  var d = document, b = d.getElementById('aiBack'), pill = d.getElementById('aiStatus'), st = d.getElementById('aiSettings');
+  if (b) b.addEventListener('click', function () { var t = d.querySelector('.tab[data-view="chapters"]'); if (t) t.click(); });
+})();
+</script>
 </body>
 </html>
