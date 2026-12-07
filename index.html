@@ -2177,9 +2177,8 @@
     }
   }
   /* ===== NEET PYQ (biology): chapter / year se purane sawal, offline ===== */
-  var PQ = window.PYQ_IDX || null, PQIMG = null, PQLOAD = null;
-  var PQ_OF = { 3: ['units'], 4: ['units'], 5: ['kinematics'], 6: ['laws_motion'], 7: ['laws_motion'], 8: ['wpe'], 10: ['rotation'], 11: ['gravitation'], 12: ['solids_fluids'], 13: ['solids_fluids'], 15: ['ktg', 'thermo'], 14: ['ktg'], 16: ['thermal'], 17: ['waves'], 18: ['shm'],
-    101: ['capacitors', 'electrostatics'], 102: ['current'], 103: ['moving_charges'], 104: ['emi'], 105: ['ac'], 106: ['emw'], 107: ['ray_optics'], 108: ['wave_optics'], 109: ['dual', 'atoms', 'nuclei'], 110: ['semiconductor'] };
+  var PQ = window.PYQ_IDX || null, PQIMG = null;
+  var PQ_OF = { 1: ['living_world'], 2: ['classification'], 3: ['plant_kingdom'], 4: ['animal_kingdom'], 5: ['morphology_plants'], 6: ['anatomy_plants'], 7: ['structural_animals'], 8: ['cell'], 9: ['biomolecules'], 10: ['cell_cycle'], 11: ['photosynthesis'], 12: ['respiration_plants'], 13: ['plant_growth'], 14: ['breathing'], 15: ['body_fluids'], 16: ['excretion'], 17: ['locomotion'], 18: ['neural_control'], 19: ['chemical_coordination'] };
   var PQ_STOP = new Set('the and for with this that kya hai hain mein se ka ki ke ko ne par aur jo konsa konse kaun kaise sawal sawaal question questions paper neet pyq batao bata dikhao dikha bhejo bhej aaya aaye aayi wala wale wali which what from are was chapter topic liye list sabhi saare sare all show give physics gaya gaye tha thi the pucha puchha puche kitne kitna ab tak abhi pehle pichle previous year years'.split(' '));
   function pqTok(t) { return (String(t).toLowerCase().match(/[a-z0-9]+/g) || []).filter(function (w) { return w.length > 2 && !PQ_STOP.has(w) && !/^20\d\d$/.test(w); }); }
   function pqNorm(t) { return String(t).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
@@ -2187,7 +2186,7 @@
     var q = pqTok(text); if (!q.length) return []; var x = pqNorm(text), out = [];
     Object.keys(PQ.chapters).forEach(function (id) {
       var c = PQ.chapters[id], nmn = pqNorm(c[0]), nw = nmn.split(' '), as = new Set(pqTok(c[0] + ' ' + c[1])), sc = 0;
-      q.forEach(function (w) { if (as.has(w)) sc += nw.indexOf(w) >= 0 ? 2 : 1; });
+      q.forEach(function (w) { if (as.has(w)) sc += (nw.indexOf(w) >= 0 || w.length >= 5) ? 2 : 1; });
       if (sc && x.indexOf(nmn) >= 0) sc += 4;
       if (sc) out.push({ id: id, sc: sc });
     });
@@ -2224,14 +2223,14 @@
     if (/samjh|explain|derive|formula|proof|kyun|kaise|\bwhy\b|\bhow\b|solve|hal kar/i.test(q) && !/\b(pyq|neet|aipmt|pichh?le|previous|puch+a|puch+e|kitne|20(1|2)\d)\b/i.test(q)) return false;
     return true;
   }
-  function pqLoad() {
-    if (PQIMG) return Promise.resolve(PQIMG);
-    return PQLOAD || (PQLOAD = fetch('pyq-img.json').then(function (r) { if (!r.ok) throw new Error('pyq-img.json nahi mili'); return r.json(); }).then(function (j) { return PQIMG = j; }).catch(function (e) { PQLOAD = null; throw e; }));
+  var PQPAPER = {};
+  function pqLoadPaper(pi) {
+    if (!PQPAPER[pi]) PQPAPER[pi] = fetch('pyq/p' + pi + '.json').then(function (r) { if (!r.ok) throw new Error('pyq/p' + pi + '.json nahi mili'); return r.json(); }).then(function (j) { PQIMG = PQIMG || {}; for (var k in j) PQIMG[k] = j[k]; return j; }).catch(function (e) { PQPAPER[pi] = null; throw e; });
+    return PQPAPER[pi];
   }
-  var PQLOAD2 = null;
-  function pqLoad2() {
-    if (PQLOAD2) return PQLOAD2;
-    return PQLOAD2 = pqLoad().then(function (d) { return fetch('pyq-img2.json').then(function (r) { if (!r.ok) throw new Error('pyq-img2.json nahi mili'); return r.json(); }).then(function (j) { for (var k in j) d[k] = j[k]; return d; }); }).catch(function (e) { PQLOAD2 = null; throw e; });
+  function pqLoadFor(list) {
+    var seen = {}, ps = []; list.forEach(function (pi) { if (!seen[pi]) { seen[pi] = 1; ps.push(pqLoadPaper(pi)); } });
+    return Promise.all(ps).then(function () { return PQIMG || {}; });
   }
   function pqBot(html) { var el = addMsg('ai', ''); el.innerHTML = html; scrollEnd(); return el; }
   function pqHits(ids, papers) {
@@ -2239,8 +2238,7 @@
     return res.sort(function (a, b) { return b.pi === a.pi ? a.n - b.n : a.pi - b.pi; });
   }
   async function pqShow(hits, off) {
-    var data = await pqLoad(), sl = hits.slice(off);
-    if (sl.some(function (h) { return h.pi >= 4; })) data = await pqLoad2();
+    var sl = hits.slice(off), data = await pqLoadFor(sl.map(function (h) { return h.pi; }));
     sl.forEach(function (h) {
       var d = data[h.pi + ':' + h.n]; if (!d) return;
       var cn = PQ.papers[h.pi].q[h.n].map(function (c) { return PQ.chapters[c][0]; }).join(', ');
@@ -2268,12 +2266,12 @@
     var pn = papers ? papers.map(function (p) { return PQ.papers[p].t; }).join(' + ') : 'sab papers (2011–2026)';
     if (!ids.length && nums.length && papers) {
       var hs = []; papers.forEach(function (pi) { nums.forEach(function (n) { if (PQ.papers[pi].q[n]) hs.push({ pi: pi, n: n }); }); });
-      if (!hs.length) { pqBot('Physics ke sawal paper ke hisaab se Q1 se Q45–50 tak hain (kuch purane papers mein alag numbering). Doosre subject abhi is app mein nahi hain.'); return true; }
+      if (!hs.length) { pqBot('Biology ke sawal paper ke hisaab se Q1/Q46/Q91 se Q180/200 tak alag-alag numbering mein hain. Q number ke saath saal bhi likho (jaise NEET 2024 Q150). Physics/Chemistry yahan nahi hain.'); return true; }
       await pqShow(hs, 0); return true;
     }
     if (!ids.length) {
       var all = pqHits(null, papers), cnt = {}; all.forEach(function (h) { PQ.papers[h.pi].q[h.n].forEach(function (c) { cnt[c] = (cnt[c] || 0) + 1; }); });
-      var el = pqBot('<b>' + esc2(pn) + '</b>: physics ke ' + all.length + ' sawal. Chapter chuno 👇<div class="pyqb">' + Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).map(function (c) { return '<button data-c="' + c + '">' + esc2(PQ.chapters[c][0]) + ' (' + cnt[c] + ')</button>'; }).join('') + '</div>');
+      var el = pqBot('<b>' + esc2(pn) + '</b>: biology ke ' + all.length + ' sawal. Chapter chuno 👇<div class="pyqb">' + Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).map(function (c) { return '<button data-c="' + c + '">' + esc2(PQ.chapters[c][0]) + ' (' + cnt[c] + ')</button>'; }).join('') + '</div>');
       el.querySelectorAll('button').forEach(function (b) { b.onclick = function () { var c = b.dataset.c; pqChapterOut([c], papers); }; });
       return true;
     }
