@@ -46,3 +46,9 @@ for n, name in CHAPTERS:
         print(f"::warning::Chapter {n:02d}: no matching PDF found")
 if missing:
     print("Chapters without a PDF:", missing)
+
+# 12th class: lebo103_*.pdf ... lebo113_*.pdf -> www/pdfs/lebo103.pdf ... (lebo101/102 are downloaded inside the app from Google Drive)
+for p in sorted(glob.glob("lebo*.pdf")):
+    m = re.match(r"lebo(\d+)", p)
+    if m:
+        shutil.copyfile(p, f"www/pdfs/lebo{int(m.group(1))}.pdf"); print("12th:", p)

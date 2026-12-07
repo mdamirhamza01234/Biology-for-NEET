@@ -30,7 +30,7 @@ jobs:
           mkdir -p www/pdfs www/libs/wasm
           cp index.html pdf-viewer.html knowledge.js figures.js www/
           cp -r pdfjs-wasm www/pdfjs-wasm
-          cp pyq-index.js www/ 2>/dev/null || true
+          cp pyq-index.js remote-pdfs.js www/
           [ -d pyq ] && cp -r pyq www/pyq || true
           sed -i "s/var APP_BUILD = 0;/var APP_BUILD = ${{ github.run_number }};/" www/index.html
           grep -c "var APP_BUILD = ${{ github.run_number }};" www/index.html
@@ -71,7 +71,7 @@ jobs:
         run: |
           D=android/app/src/main/java/com/neet/biology11
           mkdir -p "$D"
-          cp UpdateChecker.java AppUpdaterPlugin.java "$D/"
+          cp UpdateChecker.java AppUpdaterPlugin.java PdfFetchPlugin.java "$D/"
           sed -i '0,/^dependencies {/s//dependencies {\n    implementation "androidx.work:work-runtime:2.9.1"/' android/app/build.gradle
           M=android/app/src/main/AndroidManifest.xml
           grep -q POST_NOTIFICATIONS "$M" || sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n    <application#' "$M"

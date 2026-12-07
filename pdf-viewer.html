@@ -47,6 +47,7 @@
   .fcsave{flex:none; width:40px; height:40px; border:none; border-radius:12px; background:rgba(169,184,255,.18); color:#C9D3FF; display:flex; align-items:center; justify-content:center; cursor:pointer; margin-right:6px;}
   .fcsave svg{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
   .fcsave:active{transform:scale(.92);}
+  .aiarea{background:rgba(255,196,87,.20); color:#FFD27A;}
   .fcNav{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px;}
   .fcNav button{flex:none; width:44px; height:40px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.06); color:inherit; font-size:18px; font-weight:700; cursor:pointer;}
   .fcNav button:disabled{opacity:.35;}
@@ -270,6 +271,7 @@
   <header class="bar">
     <button class="ib" id="backBtn" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
     <div class="ttl" id="ttl">PDF</div>
+    <button class="fcsave aiarea" id="aiAreaBtn" hidden aria-label="Gher kar AI se pucho"><svg viewBox="0 0 24 24"><path d="M12 2.5l1.7 4.8L18.5 9l-4.8 1.7L12 15.5l-1.7-4.8L5.5 9l4.8-1.7z"/><path d="M18.5 14.5l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/></svg></button>
     <button class="fcsave" id="fcSaveBtn" hidden aria-label="Highlight ko flashcard banao"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h14v12"/></svg></button>
     <button class="savebtn" id="saveBtn" hidden>Save</button>
     <button class="pg" id="pgInd" aria-label="Go to page">&ndash; / &ndash;</button>
@@ -437,6 +439,7 @@
   import(toUrl(LIB)).then(function(m){ window.pdfjsLib = m; }).catch(function(e){ window.__pdfErr = String(e && e.message || e); });
 })();
 </script>
+<script src="remote-pdfs.js"></script>
 <script>
 (function(){
 'use strict';
@@ -464,7 +467,7 @@ var COLORS = {
 };
 var cfg = { pen: { c: COLORS.pen[0], s: 3 }, hl: { c: COLORS.hl[0], s: 18 } };
 var ann = {};                       // page number -> [stroke]
-var undoSt = [], redoSt = [], hlNew = [];
+var undoSt = [], redoSt = [], hlNew = [], areaNew = [];
 var searchToken = 0, matches = [], curMatch = -1, query = '';
 var bookmarks = lsGet(K_BM, []);
 
@@ -498,6 +501,22 @@ try {
 } catch(e){}
 
 /* ---------------- loading ---------------- */
+/* Badi PDF (Google Drive) pehli baar app ke andar download hoti hai aur hamesha ke liye save rehti hai */
+function resolveFile(cb){
+  if(!/^remote:/.test(file || '')) return cb(file);
+  var R = (window.REMOTE_PDFS || {})[file.slice(7)];
+  var P = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.PdfFetch;
+  if(!R || !R.url){ $('msg').textContent = 'Is chapter ka Drive download link abhi set nahi hai.'; return; }
+  if(!P){ return cb(R.url); }
+  $('msg').textContent = 'Chapter download ho raha hai (sirf pehli baar)\u2026';
+  try { P.addListener('progress', function(e){ if(e && e.pct >= 0) $('msg').textContent = 'Download ho raha hai\u2026 ' + e.pct + '% (' + Math.round(e.done / 1048576) + ' MB) \u2013 sirf pehli baar'; else if(e) $('msg').textContent = 'Download ho raha hai\u2026 ' + Math.round(e.done / 1048576) + ' MB'; }); } catch(e){}
+  P.get({ name: R.name, url: R.url }).then(function(r){
+    cb(window.Capacitor.convertFileSrc ? window.Capacitor.convertFileSrc(r.path) : 'file://' + r.path);
+  }).catch(function(e){
+    var m = (e && (e.message || e.code)) || String(e);
+    $('msg').textContent = /not_public/.test(m) ? 'Drive file public nahi hai (Anyone with the link) ya PDF nahi hai.' : /net_|http_/.test(m) ? 'Internet nahi hai ya download fail hua. Net chalu karke dobara kholo.' : 'Download fail hua: ' + m;
+  });
+}
 function boot(tries){
   if(!file){ $('msg').textContent = 'Could not open this file.'; return; }
   if(!window.pdfjsLib){
@@ -505,7 +524,8 @@ function boot(tries){
     return setTimeout(function(){ boot(tries + 1); }, 100);
   }
   pdfjsLib.GlobalWorkerOptions.workerSrc = window.__pdfWorkerUrl;
-  var task = pdfjsLib.getDocument({ url: file, isEvalSupported: false, disableRange: true });
+  if(!boot.src){ resolveFile(function(s){ boot.src = s; boot(0); }); return; }
+  var task = pdfjsLib.getDocument({ url: boot.src, isEvalSupported: false, disableRange: true });
   task.onProgress = function(p){ if(p && p.total) $('msg').textContent = 'Loading… ' + Math.round(p.loaded / p.total * 100) + '%'; };
   task.promise.then(async function(doc){
     pdf = doc; N = doc.numPages;
@@ -1055,6 +1075,7 @@ function finishStroke(){
   s.w = Math.round(s.w * 100000) / 100000;
   listFor(c.p.n).push(s);
   if(s.k === 'h') hlNew.push({ n: c.p.n, s: s });
+  areaNew.push({ n: c.p.n, s: s }); if(areaNew.length > 40) areaNew.shift();
   pushUndo({ t: 'add', n: c.p.n, s: s });
   saveAnnSoon();
   if(s.k === 'h') attachHlText(c.p, s);
@@ -1131,14 +1152,14 @@ function enterAnnotate(){
   if(annotating) return;
   annotating = true; document.body.classList.add('annotating');
   if(!annVisible) setAnnVisible(true);
-  $('fab').hidden = true; $('pgnav').hidden = true; $('tools').hidden = false; $('saveBtn').hidden = false; $('fcSaveBtn').hidden = false; $('pgInd').hidden = true; $('searchBtn').hidden = true; $('fullBtn').hidden = true;
+  $('fab').hidden = true; $('pgnav').hidden = true; $('tools').hidden = false; $('saveBtn').hidden = false; $('fcSaveBtn').hidden = false; $('aiAreaBtn').hidden = false; $('pgInd').hidden = true; $('searchBtn').hidden = true; $('fullBtn').hidden = true;
   syncTools();
   pushLayer('annotate', exitAnnotate);
 }
 function exitAnnotate(){
   annotating = false; document.body.classList.remove('annotating'); cancelStroke(); multi = 0;
   hidePop(); saveAnn();
-  $('fab').hidden = false; $('pgnav').hidden = false; $('tools').hidden = true; $('saveBtn').hidden = true; $('fcSaveBtn').hidden = true; $('pgInd').hidden = false; $('searchBtn').hidden = false; $('fullBtn').hidden = false;
+  $('fab').hidden = false; $('pgnav').hidden = false; $('tools').hidden = true; $('saveBtn').hidden = true; $('fcSaveBtn').hidden = true; $('aiAreaBtn').hidden = true; $('pgInd').hidden = false; $('searchBtn').hidden = false; $('fullBtn').hidden = false;
 }
 $('fab').onclick = enterAnnotate;
 $('saveBtn').onclick = function(){ saveAnn(); toast('Annotations saved'); closeLayer('annotate'); };
@@ -1666,6 +1687,38 @@ async function saveFlashcards(){
   fcBusy = false;
 }
 $('fcSaveBtn').onclick = saveFlashcards;
+/* ---- gher kar AI se pucho (pen / highlighter se gheri hui jagah ki tasveer AI ko jaati hai) ---- */
+var areaBusy = false;
+function areaText(p, x0, y0, x1, y1){
+  return ensureText(p).then(function(items){
+    var vp = p.page.getViewport({ scale: 1 }), out = '';
+    items.forEach(function(it, i){
+      var t = mult(vp.transform, it.transform), fh = Math.hypot(t[2], t[3]) || 10, cx = t[4] + (it.width || 0) / 2, cy = t[5] - fh * 0.3;
+      if(cx >= x0 && cx <= x1 && cy >= y0 && cy <= y1) out += it.str + gapSep(it, items[i + 1], t, fh, vp);
+    });
+    return out.replace(/\s+/g, ' ').trim();
+  });
+}
+async function askArea(){
+  if(areaBusy) return;
+  var live = areaNew.filter(function(x){ var l = ann[x.n]; return l && l.indexOf(x.s) >= 0; });
+  if(!live.length){ toast('Pen ya highlighter se jis hisse ke bare mein puchna hai use gher lo, phir ye icon dabao'); return; }
+  var n = live[live.length - 1].n; live = live.filter(function(x){ return x.n === n; });
+  areaBusy = true; toast('Ghera hua hissa AI ko bhej raha hoon…');
+  try {
+    var pts = [], w = 0; live.forEach(function(x){ pts = pts.concat(x.s.p); w = Math.max(w, x.s.w || 0); });
+    var c = { n: n, s: { k: 'h', p: pts, w: Math.min(w, 0.01) }, save: true };
+    var img = await cropOf(c);
+    var p = pages[n - 1], vp1 = p.page.getViewport({ scale: 1 }), X = vp1.width, Y = vp1.height, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for(var i = 0; i + 1 < pts.length; i += 2){ x0 = Math.min(x0, pts[i]); x1 = Math.max(x1, pts[i]); y0 = Math.min(y0, pts[i + 1]); y1 = Math.max(y1, pts[i + 1]); }
+    var txt = ''; try { txt = await areaText(p, x0 * X, y0 * Y, x1 * X, y1 * Y); } catch(e){}
+    areaNew = areaNew.filter(function(x){ return live.indexOf(x) < 0; });
+    if(!img){ toast('Hissa nahi ban paya, dobara gher kar dekho'); areaBusy = false; return; }
+    if(window.skcAskArea) window.skcAskArea({ n: n, img: img, t: txt });
+  } catch(e){ toast('Hissa AI ko nahi bhej paya'); }
+  areaBusy = false;
+}
+$('aiAreaBtn').onclick = askArea;
 var deck = [], di = 0;
 function openCards(){
   deck = cardsAll().filter(function(c){ return c.f === file; }); di = 0; renderCard();
@@ -2000,7 +2053,14 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
   ta.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); ask(); } });
   ta.addEventListener('input', function(){ ta.style.height = '46px'; ta.style.height = Math.min(ta.scrollHeight, 110) + 'px'; });
   go.onclick = function(){ ask(); };
+  var askLbl = '';
+  window.skcAskArea = function(c){
+    openAI(); askLbl = 'Ghera hua hissa (page ' + c.n + ') \u2014 Ask AI';
+    var q = 'Maine PDF mein ye hissa gher kar select kiya hai. Isko step by step simple bhasha mein samjhao.' + (c.t ? ' Is hisse ka text: "' + c.t.slice(0, 800) + '"' : '');
+    setTimeout(function(){ ask(q, String(c.img).split(',')[1], c.n); }, 250);
+  };
   window.skcAskCard = function(c){
+    askLbl = '';
     openAI();
     var q = 'Ye flashcard (highlight kiya hua hissa) step by step samjhao.' + (c.t ? ' Text: "' + c.t.slice(0, 700) + '"' : '');
     setTimeout(function(){ ask(q, c.img ? String(c.img).split(',')[1] : '', c.n); }, 250);
@@ -2009,7 +2069,7 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
   async function ask(qq, img, pn){
     var q = (typeof qq === 'string' ? qq : ta.value).trim(); if(!q || busy) return;
     ta.value = ''; ta.style.height = '46px'; head();
-    add('u', typeof qq === 'string' && img ? 'Flashcard (page ' + pn + ') — Ask AI' : q); st = lsGet(SK, {}); busy = true; go.disabled = true;
+    add('u', typeof qq === 'string' && img ? (askLbl || 'Flashcard (page ' + pn + ') \u2014 Ask AI') : q); st = lsGet(SK, {}); busy = true; go.disabled = true;
     var bub = add('a', ''); bub.innerHTML = '<span style="color:var(--soft)">Soch raha hun…</span>';
     var on = function(t){ bub.innerHTML = md(t); msgs.scrollTop = msgs.scrollHeight; };
     var mode = st.mode || 'auto', online = navigator.onLine !== false, eng = 'none';
