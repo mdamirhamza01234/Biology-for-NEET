@@ -1985,7 +1985,7 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
     if(res.status === 400){ var r2 = await wto(postAuth(model, mk(false)), 12000); if(r2.ok) res = r2; }
     if(!res.ok){ var msg = ''; try { msg = (await res.json()).error.message; } catch(e){} throw new GE(res.status, msg); }
     var full = '';
-    if(!res.body || !res.body.getReader){ try { JSON.parse(await res.text()).forEach(function(x){ full += gtxt(x); }); } catch(e){} if(full) on(full); }
+    if(!res.body || !res.body.getReader){ try { JSON.parse(await res.text()).forEach(function(x){ full += gtxt(x); }); } catch(e){} if(full){ on(full); fin = 'STOP'; } }
     else {
       var rd = res.body.getReader(), dec = new TextDecoder(), buf = '';
       for(;;){
@@ -2000,13 +2000,15 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
     if(!full) throw new GE(0, 'Khaali jawab aaya.');
     return { t: full, fin: fin };
   }
+  function looksCut(t){ var L = String(t).trim().split('\n').pop().trim(); if(!L) return false; return (/^(#{1,4}\s|\*\*|\d+\.\s)/.test(L) && L.length < 90 && !/[.!?\u0964)]\s*$/.test(L.replace(/\([^)]*\)\s*$/, ''))) || /[:=,(\-\u2013\u2014]$/.test(L) || /^-{3,}$/.test(L) || /\(Total\s*=\s*\d+\)\**$/.test(L); }
   async function callG(model, sys, msgs, on){
     var r = await callG1(model, sys, msgs, on), full = r.t, n = 0;
-    while((r.fin === 'MAX_TOKENS' || r.fin === 'CUT') && n++ < 3){
+    while((r.fin !== 'STOP' || looksCut(full)) && n++ < 3){
       var base = full;
       try {
-        r = await callG1(model, sys, msgs.concat([{ r: 'a', t: base }, { r: 'u', t: 'Tumhara pichla jawab beech mein ruk gaya. Bilkul wahin se aage likho jahan ruke the. Pehle ka hissa dobara mat likho.' }]), function(t){ on(base + (/\s$/.test(base) ? '' : ' ') + t); });
+        r = await callG1(model, sys, msgs.concat([{ r: 'a', t: base }, { r: 'u', t: 'Tumhara pichla jawab beech mein ruk gaya. Bilkul wahin se aage likho jahan ruke the. Pehle ka hissa dobara mat likho. Agar jawab pehle hi poora ho chuka hai to sirf DONE likho.' }]), function(t){ on(base + (/\s$/.test(base) ? '' : ' ') + t); });
       } catch(e){ break; }
+      if(/^\s*DONE\W*$/.test(r.t)) break;
       full = base + (/\s$/.test(base) ? '' : ' ') + r.t;
     }
     return full;

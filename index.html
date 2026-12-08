@@ -2198,7 +2198,7 @@
     if (!res.ok && (res.status === 400 || res.status === 403 || res.status === 429)) { try { var res2 = res.status === 400 ? await withTimeout(postAuth(model, mk(opt.search, false)), opt.to) : await withTimeout(postAuth(model, mk(false, true)), opt.to); if (!res2.ok) res2 = await withTimeout(postAuth(model, mk(false, false)), opt.to); if (res2.ok) res = res2; } catch (e) {} }
     if (!res.ok) { var msg = ''; try { var j = await res.json(); msg = j.error && j.error.message || ''; } catch (e) {} throw new GErr(res.status, msg); }
     var full = '';
-    if (!res.body || !res.body.getReader) { var jj = await res.text(); try { JSON.parse(jj).forEach(function (x) { full += gemParts(x); }); } catch (e) {} if (full) onText(full); }
+    if (!res.body || !res.body.getReader) { var jj = await res.text(); try { JSON.parse(jj).forEach(function (x) { full += gemParts(x); }); } catch (e) {} if (full) { onText(full); fin = 'STOP'; } }
     else {
       var reader = res.body.getReader(), dec = new TextDecoder(), buf = '';
       for (;;) {
@@ -2216,12 +2216,14 @@
     if (!full) throw new GErr(0, 'Khaali jawab aaya.');
     return { t: full, fin: fin };
   }
+  function looksCut(t){ var L = String(t).trim().split('\n').pop().trim(); if(!L) return false; return (/^(#{1,4}\s|\*\*|\d+\.\s)/.test(L) && L.length < 90 && !/[.!?\u0964)]\s*$/.test(L.replace(/\([^)]*\)\s*$/, ''))) || /[:=,(\-\u2013\u2014]$/.test(L) || /^-{3,}$/.test(L) || /\(Total\s*=\s*\d+\)\**$/.test(L); }
   async function callModel(model, sys, msgs, onText, opt) {
     var r = await callModel1(model, sys, msgs, onText, opt), full = r.t, n = 0;
-    while ((r.fin === 'MAX_TOKENS' || r.fin === 'CUT') && n++ < 3) {
+    while ((r.fin !== 'STOP' || looksCut(full)) && n++ < 3) {
       var base = full, sp = /\s$/.test(base) ? '' : ' ';
-      try { r = await callModel1(model, sys, msgs.concat([{ role: 'ai', text: base }, { role: 'user', text: 'Tumhara pichla jawab beech mein ruk gaya. Bilkul wahin se aage likho jahan ruke the. Pehle ka hissa dobara mat likho.' }]), function (t) { onText(base + sp + t); }, opt); }
+      try { r = await callModel1(model, sys, msgs.concat([{ role: 'ai', text: base }, { role: 'user', text: 'Tumhara pichla jawab beech mein ruk gaya. Bilkul wahin se aage likho jahan ruke the. Pehle ka hissa dobara mat likho. Agar jawab pehle hi poora ho chuka hai to sirf DONE likho.' }]), function (t) { onText(base + sp + t); }, opt); }
       catch (e) { break; }
+      if (/^\s*DONE\W*$/.test(r.t)) break;
       full = base + sp + r.t;
     }
     return full;
