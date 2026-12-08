@@ -1662,7 +1662,19 @@ var fcBusy = false;
 async function saveFlashcards(){
   if(fcBusy) return;
   var live = hlNew.filter(function(x){ var l = ann[x.n]; return l && l.indexOf(x.s) >= 0; });
-  if(!live.length){ toast('Pehle text par highlighter chalao, phir ye icon dabao'); return; }
+  if(!live.length){
+    var al = areaNew.filter(function(x){ var l = ann[x.n]; return l && l.indexOf(x.s) >= 0; });
+    if(!al.length){ toast('Text par highlighter chalao ya pen/highlighter se hissa gher lo, phir ye icon dabao'); return; }
+    fcBusy = true; toast('Flashcard ban raha hai…');
+    try {
+      var an = al[al.length - 1].n; al = al.filter(function(x){ return x.n === an; });
+      var g = await areaGrab(al);
+      areaNew = areaNew.filter(function(x){ return al.indexOf(x) < 0; });
+      if(!g.img) toast('Flashcard nahi ban paya');
+      else { var all0 = cardsAll(); all0.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), f: file, ti: title, n: an, img: g.img, t: (g.t || '').slice(0, 900), ts: Date.now() }); toast(cardsPut(all0) ? 'Flashcard save ho gaya ✓' : 'Phone ki storage bhar gayi, purane flashcards delete karo'); }
+    } catch(e){ toast('Flashcard nahi ban paya'); }
+    fcBusy = false; return;
+  }
   fcBusy = true; toast('Flashcard ban raha hai…');
   try {
     var by = {}; live.forEach(function(x){ (by[x.n] = by[x.n] || []).push(x.s); });
@@ -1699,6 +1711,14 @@ function areaText(p, x0, y0, x1, y1){
     return out.replace(/\s+/g, ' ').trim();
   });
 }
+async function areaGrab(live){
+  var n = live[live.length - 1].n, pts = [], w = 0; live.forEach(function(x){ pts = pts.concat(x.s.p); w = Math.max(w, x.s.w || 0); });
+  var img = await cropOf({ n: n, s: { k: 'h', p: pts, w: Math.min(w, 0.01) }, save: true });
+  var p = pages[n - 1], vp1 = p.page.getViewport({ scale: 1 }), X = vp1.width, Y = vp1.height, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for(var i = 0; i + 1 < pts.length; i += 2){ x0 = Math.min(x0, pts[i]); x1 = Math.max(x1, pts[i]); y0 = Math.min(y0, pts[i + 1]); y1 = Math.max(y1, pts[i + 1]); }
+  var t = ''; try { t = await areaText(p, x0 * X, y0 * Y, x1 * X, y1 * Y); } catch(e){}
+  return { n: n, img: img, t: t };
+}
 async function askArea(){
   if(areaBusy) return;
   var live = areaNew.filter(function(x){ var l = ann[x.n]; return l && l.indexOf(x.s) >= 0; });
@@ -1720,6 +1740,73 @@ async function askArea(){
 }
 $('aiAreaBtn').onclick = askArea;
 var deck = [], di = 0;
+var fz = { i: 0, s: 1, x: 0, y: 0, bw: 0, bh: 0, ptr: {}, d0: 0, s0: 1, sx: 0, sy: 0, lx: 0, ly: 0, mv: false, pinch: false, tap: 0 };
+function fcFull(start){
+  var ov = document.getElementById('fcFull');
+  if(!ov){
+    ov = document.createElement('div'); ov.id = 'fcFull';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:80;background:#000;touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none';
+    var bs = 'position:absolute;z-index:2;border:none;background:rgba(30,35,60,.78);color:#fff;font-size:26px;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;';
+    ov.innerHTML = '<img id="fcFImg" draggable="false" style="position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;max-width:none;-webkit-user-drag:none">' +
+      '<button id="fcFX" style="' + bs + 'top:calc(12px + env(safe-area-inset-top));right:12px">&#10005;</button>' +
+      '<button id="fcFP" style="' + bs + 'left:10px;top:50%;margin-top:-23px">&#8249;</button><button id="fcFN" style="' + bs + 'right:10px;top:50%;margin-top:-23px">&#8250;</button>' +
+      '<div id="fcFC" style="position:absolute;z-index:2;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));text-align:center;color:#fff;font:600 13px sans-serif;text-shadow:0 1px 3px #000"></div>';
+    document.body.appendChild(ov);
+    var im = $('fcFImg');
+    im.onload = fzFit;
+    $('fcFX').onclick = function(){ closeLayer('cfull'); };
+    $('fcFP').onclick = function(e){ e.stopPropagation(); fzGo(-1); };
+    $('fcFN').onclick = function(e){ e.stopPropagation(); fzGo(1); };
+    ['fcFX', 'fcFP', 'fcFN'].forEach(function(id){ $(id).addEventListener('pointerdown', function(e){ e.stopPropagation(); }); });
+    ov.addEventListener('pointerdown', function(e){
+      try { ov.setPointerCapture(e.pointerId); } catch(_){}
+      fz.ptr[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var ids = Object.keys(fz.ptr);
+      if(ids.length === 2){ var a = fz.ptr[ids[0]], b = fz.ptr[ids[1]]; fz.d0 = Math.hypot(a.x - b.x, a.y - b.y) || 1; fz.s0 = fz.s; fz.pinch = true; }
+      else { fz.sx = fz.lx = e.clientX; fz.sy = fz.ly = e.clientY; fz.mv = false; fz.pinch = false; }
+    });
+    ov.addEventListener('pointermove', function(e){
+      if(!fz.ptr[e.pointerId]) return; fz.ptr[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var ids = Object.keys(fz.ptr);
+      if(ids.length >= 2){
+        var a = fz.ptr[ids[0]], b = fz.ptr[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        fzZoom(Math.max(1, Math.min(6, fz.s0 * d / fz.d0)), (a.x + b.x) / 2, (a.y + b.y) / 2); fz.mv = true;
+      } else if(!fz.pinch){
+        if(Math.abs(e.clientX - fz.sx) + Math.abs(e.clientY - fz.sy) > 8) fz.mv = true;
+        if(fz.s > 1.02){ fz.x += e.clientX - fz.lx; fz.y += e.clientY - fz.ly; fzApply(); }
+        fz.lx = e.clientX; fz.ly = e.clientY;
+      }
+    });
+    function up(e){
+      if(!fz.ptr[e.pointerId]) return; delete fz.ptr[e.pointerId];
+      if(Object.keys(fz.ptr).length) return;
+      if(fz.pinch){ fz.pinch = false; fzClamp(); return; }
+      var dx = e.clientX - fz.sx, dy = e.clientY - fz.sy;
+      if(fz.s <= 1.02 && Math.abs(dx) > 60 && Math.abs(dy) < Math.abs(dx)){ fzGo(dx < 0 ? 1 : -1); return; }
+      if(!fz.mv){
+        var now = Date.now();
+        if(now - fz.tap < 320){ fz.tap = 0; if(fz.s > 1.05) fzZoom(1, e.clientX, e.clientY); else fzZoom(2.8, e.clientX, e.clientY); fzClamp(); }
+        else fz.tap = now;
+      } else fzClamp();
+    }
+    ov.addEventListener('pointerup', up); ov.addEventListener('pointercancel', up);
+  }
+  fz.i = start; ov.hidden = false; ov.style.display = 'block';
+  pushLayer('cfull', function(){ ov.style.display = 'none'; di = fz.i; renderCard(); });
+  fzShow();
+}
+function fzShow(){ var c = deck[fz.i]; if(!c) return; $('fcFImg').src = c.img; $('fcFC').textContent = 'Card ' + (fz.i + 1) + ' / ' + deck.length + ' \u00b7 do ungli se zoom, double-tap, left/right swipe'; $('fcFP').style.display = fz.i ? 'flex' : 'none'; $('fcFN').style.display = fz.i < deck.length - 1 ? 'flex' : 'none'; }
+function fzGo(d){ var n = fz.i + d; if(n < 0 || n >= deck.length) return; fz.i = n; fzShow(); }
+function fzFit(){
+  var im = $('fcFImg'), W = innerWidth, H = innerHeight, nw = im.naturalWidth || 1, nh = im.naturalHeight || 1, k = Math.min(W / nw, H / nh);
+  fz.bw = nw * k; fz.bh = nh * k; im.style.width = fz.bw + 'px'; im.style.height = fz.bh + 'px'; fz.s = 1; fz.x = (W - fz.bw) / 2; fz.y = (H - fz.bh) / 2; fzApply();
+}
+function fzApply(){ $('fcFImg').style.transform = 'translate(' + fz.x + 'px,' + fz.y + 'px) scale(' + fz.s + ')'; }
+function fzZoom(ns, cx, cy){ var r = ns / fz.s; fz.x = cx - (cx - fz.x) * r; fz.y = cy - (cy - fz.y) * r; fz.s = ns; fzApply(); }
+function fzClamp(){
+  var W = innerWidth, H = innerHeight, w = fz.bw * fz.s, h = fz.bh * fz.s;
+  fz.x = w <= W ? (W - w) / 2 : Math.min(0, Math.max(W - w, fz.x)); fz.y = h <= H ? (H - h) / 2 : Math.min(0, Math.max(H - h, fz.y)); fzApply();
+}
 function openCards(){
   deck = cardsAll().filter(function(c){ return c.f === file; }); di = 0; renderCard();
   openSheet('cardSheet', 'cards', plainClose('cardSheet'));
@@ -1733,6 +1820,10 @@ function renderCard(){
     '<div class="fc"><div class="fcImg"><img src="' + c.img + '" alt=""></div></div></div><div class="fcFoot">' +
     '<div class="fcNav"><button id="fcPrev" aria-label="Pichla"' + (di ? '' : ' disabled') + '>&#8249;</button><span class="mid"><a id="fcDel" style="text-decoration:underline;cursor:pointer">Delete</a></span><button id="fcNext" aria-label="Agla"' + (di < deck.length - 1 ? '' : ' disabled') + '>&#8250;</button></div>' +
     '<div class="fcAct"><button id="fcAsk"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Ask AI</button><button class="go" id="fcOpen"><svg viewBox="0 0 24 24"><path d="M4 5h6a3 3 0 013 3v12a2 2 0 00-2-2H4zM20 5h-6a3 3 0 00-3 3v12a2 2 0 012-2h7z"/></svg>Open book</button></div></div>';
+  var fim = box.querySelector('.fcImg img'); if(fim) fim.onclick = function(){ fcFull(di); };
+  var sc = box.querySelector('.fcScroll'), tx = 0, ty = 0;
+  sc.ontouchstart = function(e){ tx = e.touches[0].clientX; ty = e.touches[0].clientY; };
+  sc.ontouchend = function(e){ var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty; if(Math.abs(dx) > 70 && Math.abs(dy) < 60){ if(dx < 0 && di < deck.length - 1){ di++; renderCard(); } else if(dx > 0 && di > 0){ di--; renderCard(); } } };
   $('fcPrev').onclick = function(){ di--; renderCard(); };
   $('fcNext').onclick = function(){ di++; renderCard(); };
   $('fcPg').onclick = $('fcOpen').onclick = function(){ closeLayer('cards'); setTimeout(function(){ goPage(c.n); }, 80); };
@@ -1883,9 +1974,10 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
     throw lastErr;
   }
   function wto(p, ms){ return new Promise(function(ok, no){ var t = setTimeout(function(){ var e = new GE(0, 'Gemini ne der tak jawab nahi diya'); e.timeout = true; no(e); }, ms); p.then(function(v){ clearTimeout(t); ok(v); }, function(e){ clearTimeout(t); no(e); }); }); }
-  async function callG(model, sys, msgs, on){
+  async function callG1(model, sys, msgs, on){
+    var fin = '';
     function mk(think){
-      var gc = { temperature: 0.4, maxOutputTokens: 1800 };
+      var gc = { temperature: 0.4, maxOutputTokens: 4096 };
       if(think) gc.thinkingConfig = /gemini-3/.test(model) ? { thinkingLevel: 'minimal' } : { thinkingBudget: 0 };
       return JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: msgs.map(function(m){ var pt = [{ text: m.t }]; if(m.i) pt.push({ inlineData: { mimeType: 'image/jpeg', data: m.i } }); return { role: m.r === 'u' ? 'user' : 'model', parts: pt }; }), generationConfig: gc });
     }
@@ -1897,18 +1989,33 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
     else {
       var rd = res.body.getReader(), dec = new TextDecoder(), buf = '';
       for(;;){
-        var x; try { x = await wto(rd.read(), 20000); } catch(te){ try { rd.cancel(); } catch(_){} if(full) break; throw te; } if(x.done) break; buf += dec.decode(x.value, { stream: true }); var i;
+        var x; try { x = await wto(rd.read(), 20000); } catch(te){ try { rd.cancel(); } catch(_){} if(full){ fin = 'CUT'; break; } throw te; } if(x.done) break; buf += dec.decode(x.value, { stream: true }); var i;
         while((i = buf.indexOf('\n')) > -1){
           var line = buf.slice(0, i).replace(/\r$/, '').trim(); buf = buf.slice(i + 1);
           if(line.indexOf('data:') !== 0) continue; var d = line.slice(5).trim(); if(!d || d === '[DONE]') continue;
-          try { var t = gtxt(JSON.parse(d)); if(t){ full += t; on(full); } } catch(e){}
+          try { var jj = JSON.parse(d), t = gtxt(jj), c0 = jj && jj.candidates && jj.candidates[0]; if(c0 && c0.finishReason) fin = c0.finishReason; if(t){ full += t; on(full); } } catch(e){}
         }
       }
     }
     if(!full) throw new GE(0, 'Khaali jawab aaya.');
+    return { t: full, fin: fin };
+  }
+  async function callG(model, sys, msgs, on){
+    var r = await callG1(model, sys, msgs, on), full = r.t, n = 0;
+    while((r.fin === 'MAX_TOKENS' || r.fin === 'CUT') && n++ < 3){
+      var base = full;
+      try {
+        r = await callG1(model, sys, msgs.concat([{ r: 'a', t: base }, { r: 'u', t: 'Tumhara pichla jawab beech mein ruk gaya. Bilkul wahin se aage likho jahan ruke the. Pehle ka hissa dobara mat likho.' }]), function(t){ on(base + (/\s$/.test(base) ? '' : ' ') + t); });
+      } catch(e){ break; }
+      full = base + (/\s$/.test(base) ? '' : ' ') + r.t;
+    }
     return full;
   }
   async function gemini(sys, msgs, on){
+    try { return await gemini1(sys, msgs, on); }
+    catch(e){ if(e instanceof GE && (e.status === 503 || e.status === 500 || e.status === 429)){ await new Promise(function(ok){ setTimeout(ok, 2500); }); return await gemini1(sys, msgs, on); } throw e; }
+  }
+  async function gemini1(sys, msgs, on){
     var ms = await models(), av = ms.filter(function(m){ return !(cool[m] > Date.now()); }), last = null, tmo = 0;
     if(!av.length){ cool = {}; av = ms; }
     function rk(m){ return (/lite/.test(m) ? 0 : 1) + (/preview|exp/.test(m) ? 4 : 0) + (/latest/.test(m) ? 0.5 : 0); }
@@ -1923,6 +2030,7 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
     if(e instanceof GE){
       if(keyErr(e)) return (e.status === 400 ? 'Gemini API key galat lag rahi hai. Home page ke Ask AI > Settings mein check karo.' : 'Gemini ne key allow nahi ki (' + e.status + '). Naya key aistudio.google.com/apikey se banao.') + (e.msg ? '\n\nGoogle ka message: ' + e.msg.slice(0, 220) : '');
       if(e.status === 429) return 'Gemini ki free limit abhi poori ho gayi hai. Thodi der baad try karo.';
+      if(e.status === 503 || e.status === 500) return 'Gemini ke server par abhi bahut load hai (error ' + e.status + '). Isme app ya aapki key ki galti nahi hai. App ne apne aap 2 baar try kar liya; 1-2 minute baad dobara bhejo, ya Settings mein Gemma (offline) chuno.';
       return 'Gemini se jawab nahi aaya' + (e.status ? ' (' + e.status + ')' : '') + '.';
     }
     return e && e.message ? e.message : 'Internet ya Gemini se connect nahi ho paya.';
@@ -2053,23 +2161,27 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
   ta.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); ask(); } });
   ta.addEventListener('input', function(){ ta.style.height = '46px'; ta.style.height = Math.min(ta.scrollHeight, 110) + 'px'; });
   go.onclick = function(){ ask(); };
-  var askLbl = '';
-  window.skcAskArea = function(c){
-    openAI(); askLbl = 'Ghera hua hissa (page ' + c.n + ') \u2014 Ask AI';
-    var q = 'Maine PDF mein ye hissa gher kar select kiya hai. Isko step by step simple bhasha mein samjhao.' + (c.t ? ' Is hisse ka text: "' + c.t.slice(0, 800) + '"' : '');
-    setTimeout(function(){ ask(q, String(c.img).split(',')[1], c.n); }, 250);
-  };
-  window.skcAskCard = function(c){
-    askLbl = '';
-    openAI();
-    var q = 'Ye flashcard (highlight kiya hua hissa) step by step samjhao.' + (c.t ? ' Text: "' + c.t.slice(0, 700) + '"' : '');
-    setTimeout(function(){ ask(q, c.img ? String(c.img).split(',')[1] : '', c.n); }, 250);
-  };
-
+  var askLbl = '', pend = null;
+  function pendShow(){
+    var b = $('aiPend');
+    if(!b){ b = document.createElement('div'); b.id = 'aiPend'; b.style.cssText = 'flex:none;align-items:center;gap:8px;padding:6px 8px;margin-top:6px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.06)'; ta.parentNode.parentNode.insertBefore(b, ta.parentNode); }
+    if(!pend){ b.style.display = 'none'; ta.placeholder = 'Is page ke bare mein pucho…'; return; }
+    b.style.display = 'flex'; ta.placeholder = 'Is image ke bare mein kya puchna hai? (khali chhodo to samjha dunga)';
+    b.innerHTML = '<img alt="" src="' + pend.img + '" style="height:56px;max-width:96px;object-fit:contain;background:#fff;border-radius:8px"><span style="flex:1;font-size:12.5px;color:var(--soft)">' + esc(pend.lbl) + ' — neeche apna sawal likho aur bhejo</span><button type="button" id="aiPendX" style="width:30px;height:30px;border-radius:50%;border:none;background:rgba(255,255,255,.12);color:#fff;font-size:16px">&#10005;</button>';
+    $('aiPendX').onclick = function(){ pend = null; pendShow(); };
+  }
+  function setPend(p){ pend = p; openAI(); pendShow(); setTimeout(function(){ try { ta.focus(); } catch(e){} }, 350); }
+  window.skcAskArea = function(c){ setPend({ img: c.img, n: c.n, t: c.t, lbl: 'Ghera hua hissa (page ' + c.n + ')', def: 'Maine PDF mein ye hissa gher kar select kiya hai.' }); };
+  window.skcAskCard = function(c){ setPend({ img: c.img, n: c.n, t: c.t, lbl: 'Flashcard (page ' + c.n + ')', def: 'Ye flashcard (PDF ka save kiya hua hissa) hai.' }); };
   async function ask(qq, img, pn){
+    if(busy) return;
+    var fromP = false, uq = '';
+    if(typeof qq !== 'string' && pend){ fromP = true; uq = ta.value.trim(); img = String(pend.img).split(',')[1]; pn = pend.n; askLbl = pend.lbl; qq = pend.def + (uq ? '\n\nStudent ka sawal: ' + uq : ' Step by step simple Hinglish mein samjhao.') + (pend.t ? '\nHisse ka text: "' + pend.t.slice(0, 700) + '"' : ''); pend = null; pendShow(); }
     var q = (typeof qq === 'string' ? qq : ta.value).trim(); if(!q || busy) return;
     ta.value = ''; ta.style.height = '46px'; head();
-    add('u', typeof qq === 'string' && img ? (askLbl || 'Flashcard (page ' + pn + ') \u2014 Ask AI') : q); st = lsGet(SK, {}); busy = true; go.disabled = true;
+    var ubb = add('u', fromP ? (askLbl + (uq ? ' \u2014 ' + uq : '')) : (typeof qq === 'string' && img ? (askLbl || 'Flashcard (page ' + pn + ') \u2014 Ask AI') : q));
+    if(img && ubb){ var ti = document.createElement('img'); ti.src = 'data:image/jpeg;base64,' + img; ti.style.cssText = 'display:block;max-width:100%;max-height:150px;margin-bottom:6px;border-radius:8px;background:#fff'; ubb.insertBefore(ti, ubb.firstChild); }
+    st = lsGet(SK, {}); busy = true; go.disabled = true;
     var bub = add('a', ''); bub.innerHTML = '<span style="color:var(--soft)">Soch raha hun…</span>';
     var on = function(t){ bub.innerHTML = md(t); msgs.scrollTop = msgs.scrollHeight; };
     var mode = st.mode || 'auto', online = navigator.onLine !== false, eng = 'none';

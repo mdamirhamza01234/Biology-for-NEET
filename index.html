@@ -2099,7 +2099,7 @@
     if (e instanceof GErr) {
       if (isKeyErr(e)) return (e.status === 400 ? 'Gemini API key galat lag rahi hai. Settings mein dobara check karo.' : 'Gemini ne is key ko allow nahi kiya (' + e.status + '). Key sahi hai? Naya key aistudio.google.com/apikey se banao (AIza... se shuru hota hai).') + (e.msg ? '\n\nGoogle ka message: ' + e.msg.slice(0, 220) : '');
       if (e.status === 429) return 'Gemini ki free limit abhi poori ho gayi hai. Thodi der baad try karo.';
-      if (e.status === 503 || e.status === 500) return 'Gemini abhi busy hai. Thodi der baad try karo.';
+      if (e.status === 503 || e.status === 500) return 'Gemini ke server par abhi bahut load hai (error ' + e.status + '). Isme app ya aapki key ki galti nahi hai. App ne apne aap 2 baar try kar liya; 1-2 minute baad dobara bhejo, ya Settings mein Gemma (offline) chuno.';
       return 'Gemini se jawab nahi aaya' + (e.status ? ' (' + e.status + ')' : '') + (e.msg ? ': ' + e.msg : '') + '.';
     }
     return 'Internet ya Gemini se connect nahi ho paya.';
@@ -2181,7 +2181,8 @@
       p.then(function (v) { clearTimeout(t); ok(v); }, function (e) { clearTimeout(t); no(e); });
     });
   }
-  async function callModel(model, sys, msgs, onText, opt) {
+  async function callModel1(model, sys, msgs, onText, opt) {
+    var fin = '';
     opt = opt || { lvl: 'mid', level: 'low', budget: 1024, maxTok: 7000, search: true, to: 35000 };
     function mk(search, think) {
       var o = {
@@ -2201,21 +2202,35 @@
     else {
       var reader = res.body.getReader(), dec = new TextDecoder(), buf = '';
       for (;;) {
-        var r; try { r = await withTimeout(reader.read(), opt.to + 15000); } catch (te) { try { reader.cancel(); } catch (x) {} if (full) break; throw te; } if (r.done) break;
+        var r; try { r = await withTimeout(reader.read(), opt.to + 15000); } catch (te) { try { reader.cancel(); } catch (x) {} if (full) { fin = 'CUT'; break; } throw te; } if (r.done) break;
         buf += dec.decode(r.value, { stream: true });
         var i;
         while ((i = buf.indexOf('\n')) > -1) {
           var line = buf.slice(0, i).replace(/\r$/, '').trim(); buf = buf.slice(i + 1);
           if (line.indexOf('data:') !== 0) continue;
           var d = line.slice(5).trim(); if (!d || d === '[DONE]') continue;
-          try { var t = gemParts(JSON.parse(d)); if (t) { full += t; onText(full); } } catch (e) {}
+          try { var jx = JSON.parse(d), t = gemParts(jx), c0 = jx && jx.candidates && jx.candidates[0]; if (c0 && c0.finishReason) fin = c0.finishReason; if (t) { full += t; onText(full); } } catch (e) {}
         }
       }
     }
     if (!full) throw new GErr(0, 'Khaali jawab aaya.');
+    return { t: full, fin: fin };
+  }
+  async function callModel(model, sys, msgs, onText, opt) {
+    var r = await callModel1(model, sys, msgs, onText, opt), full = r.t, n = 0;
+    while ((r.fin === 'MAX_TOKENS' || r.fin === 'CUT') && n++ < 3) {
+      var base = full, sp = /\s$/.test(base) ? '' : ' ';
+      try { r = await callModel1(model, sys, msgs.concat([{ role: 'ai', text: base }, { role: 'user', text: 'Tumhara pichla jawab beech mein ruk gaya. Bilkul wahin se aage likho jahan ruke the. Pehle ka hissa dobara mat likho.' }]), function (t) { onText(base + sp + t); }, opt); }
+      catch (e) { break; }
+      full = base + sp + r.t;
+    }
     return full;
   }
   async function askGemini(sys, msgs, onText, opt) {
+    try { return await askGemini1(sys, msgs, onText, opt); }
+    catch (e) { if (e instanceof GErr && (e.status === 503 || e.status === 500 || e.status === 429)) { await new Promise(function (ok) { setTimeout(ok, 2500); }); return await askGemini1(sys, msgs, onText, opt); } throw e; }
+  }
+  async function askGemini1(sys, msgs, onText, opt) {
     var models = await modelChain(), avail = models.filter(function (m) { return !(cool[m] > Date.now()); }), lastErr = null, tmo = 0;
     if (!avail.length) { cool = {}; avail = models; }
     var lvl = opt && opt.lvl || 'mid';
