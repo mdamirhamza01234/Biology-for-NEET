@@ -2379,7 +2379,7 @@
     sl.forEach(function (h) {
       var d = data[h.pi + ':' + h.n]; if (!d) return;
       var cn = PQ.papers[h.pi].q[h.n].map(function (c) { return PQ.chapters[c][0]; }).join(', ');
-      var el = pqBot('<div class="pyqh"><b>' + esc2(PQ.papers[h.pi].t) + '</b> · Q' + h.n + ' · ' + esc2(cn) + '</div><img class="qimg" alt="Q' + h.n + '" src="data:image/webp;base64,' + d.i + '"><div class="pyqb"><button data-a>✅ Answer</button><button data-e>💡 Samjhao</button></div>');
+      var el = pqBot('<div class="pyqh"><b>' + esc2(PQ.papers[h.pi].t) + '</b> · Q' + h.n + ' · ' + esc2(cn) + pqTopicLbl(h) + '</div><img class="qimg" alt="Q' + h.n + '" src="data:image/webp;base64,' + d.i + '"><div class="pyqb"><button data-a>✅ Answer</button><button data-e>💡 Samjhao</button></div>');
       var a = el.querySelector('[data-a]'), e = el.querySelector('[data-e]');
       a.onclick = function () { a.remove(); var t = !d.a ? 'Is sawal ki answer key yahan available nahi hai (bonus/dropped ya unclear).' : d.a === 'drop' ? 'Ye sawal NTA ne <b>drop</b> kiya tha (sabko marks mile).' : 'Sahi answer: <b>Option ' + d.a + '</b>' + (d.b ? ' (Option ' + d.b + ' bhi sahi maana gaya)' : ''); el.insertAdjacentHTML('beforeend', '<div class="pyqa">' + t + '</div>'); scrollEnd(); };
       e.onclick = async function () {
@@ -2395,10 +2395,60 @@
     var left = hits.length - off - sl.length;
     if (left > 0) { var more = pqBot('<div class="pyqb"><button>➕ Aur dikhao (' + left + ' baaki)</button></div>'); more.querySelector('button').onclick = function () { more.remove(); pqShow(hits, off + 5); }; }
   }
+  /* ===== topic-level PYQ (YDSE, Krebs cycle...) + "recent PYQ" suggestion ===== */
+  function pqTopics(text) {
+    var q = pqTok(text); if (!q.length || !PQ || !PQ.topics) return [];
+    if (!PQ._tw) { PQ._tw = {}; Object.keys(PQ.topics).forEach(function (id) { var t = PQ.topics[id]; new Set(pqTok(t[0] + ' ' + t[1])).forEach(function (w) { PQ._tw[w] = (PQ._tw[w] || 0) + 1; }); }); }
+    var out = [], x = pqNorm(text);
+    Object.keys(PQ.topics).forEach(function (id) {
+      var t = PQ.topics[id], nw = pqNorm(t[0]).split(' '), as = new Set(pqTok(t[0] + ' ' + t[1])), sc = 0, cw = new Set(pqTok(PQ.chapters[t[2]][0] + ' ' + PQ.chapters[t[2]][1])), chn = new Set(pqTok(PQ.chapters[t[2]][0])), nmn = pqNorm(t[0]);
+      q.forEach(function (w) { if (as.has(w) && !(cw.has(w) && !(nw.indexOf(w) >= 0 && !chn.has(w)) && nmn !== w)) { var n = PQ._tw[w]; sc += (n <= 2 ? 2 : n <= 5 ? 1 : 0.3) + (nw.indexOf(w) >= 0 ? 0.5 : 0); } });
+      if (sc >= 2) out.push({ id: id, sc: sc });
+    });
+    if (!out.length) return [];
+    out.sort(function (a, b) { return b.sc - a.sc; });
+    var top = out[0].sc;
+    return out.filter(function (o) { return o.sc >= top * 0.8; }).slice(0, 3).map(function (o) { return o.id; });
+  }
+  function pqTNames(tids) { return tids.map(function (t) { return PQ.topics[t][0]; }).join(' / '); }
+  function pqTopicLbl(h) { var g = PQ.tags && PQ.tags[h.pi + ':' + h.n]; return g && g.length ? ' · 🔖 ' + g.map(function (t) { return PQ.topics[t] ? PQ.topics[t][0] : t; }).join(', ') : ''; }
+  function pqHitsT(tids, papers) {
+    var res = []; (papers || PQ.papers.map(function (_, i) { return i; })).forEach(function (pi) { Object.keys(PQ.papers[pi].q).forEach(function (n) { var g = PQ.tags[pi + ':' + n]; if (g && g.some(function (t) { return tids.indexOf(t) >= 0; })) res.push({ pi: pi, n: +n }); }); });
+    return res.sort(function (a, b) { return b.pi === a.pi ? a.n - b.n : a.pi - b.pi; });
+  }
+  async function pqTopicOut(tids, papers) {
+    var hits = pqHitsT(tids, papers), nm = pqTNames(tids), pn = papers ? papers.map(function (p) { return PQ.papers[p].t; }).join(' + ') : '';
+    if (!hits.length) {
+      var any = papers ? pqHitsT(tids, null) : [], chs = []; tids.forEach(function (t) { if (chs.indexOf(PQ.topics[t][2]) < 0) chs.push(PQ.topics[t][2]); });
+      var el = pqBot('<b>' + esc2(nm) + '</b>: ' + (papers ? esc2(pn) + ' mein is topic ka koi sawal nahi mila.' : 'is topic ka koi sawal nahi mila.') + (any.length ? ' Baaki saalon mein ' + any.length + ' sawal hain.' : '') + '<div class="pyqb">' + (any.length ? '<button data-k="all">Sab saal ke ' + esc2(nm) + ' sawal</button>' : '') + '<button data-k="ch">Poore chapter ke sawal' + (papers ? ' (' + esc2(pn) + ')' : '') + '</button></div>');
+      el.querySelector('[data-k=ch]').onclick = function () { pqChapterOut(chs, papers); };
+      var ab = el.querySelector('[data-k=all]'); if (ab) ab.onclick = function () { pqTopicOut(tids, null); };
+      return;
+    }
+    var per = {}; hits.forEach(function (h) { per[h.pi] = (per[h.pi] || 0) + 1; });
+    pqBot('<b>' + esc2(nm) + '</b>: ' + hits.length + ' sawal mile — ' + Object.keys(per).map(function (p) { return esc2(PQ.papers[p].t) + ': ' + per[p]; }).join(', ') + ' <small>(offline, naye saal pehle)</small><div class="pyqh" style="margin-top:4px">Topic sawal ke text se pehchana gaya hai; image/formula-only sawal chhoot sakte hain — wo chapter search se mil jayenge.</div>');
+    await pqShow(hits, 0);
+  }
+  function pqSuggest(bubble, q, ch) {
+    if (!PQ || !bubble || bubble.classList.contains('err')) return;
+    var tids = pqTopics(q), ids = [], nm = '';
+    if (tids.length) { if (!pqHitsT(tids, null).length) tids = []; }
+    if (tids.length) nm = pqTNames(tids);
+    else { ids = pqChapters(q); if (!ids.length && ch && PQ_OF[ch]) ids = PQ_OF[ch]; if (!ids.length || !pqHits(ids, null).length) return; nm = ids.slice(0, 2).map(function (c) { return PQ.chapters[c][0]; }).join(' / '); }
+    var d = document.createElement('div'); d.className = 'pyqb'; d.innerHTML = '<button>📝 ' + esc2(nm) + ' ke recent saal ke PYQ dekhna chahte ho?</button>';
+    bubble.appendChild(d);
+    d.querySelector('button').onclick = function () {
+      d.remove(); addMsg('user', nm + ' ke recent PYQ dikhao');
+      (tids.length ? pqTopicOut(tids, null) : pqChapterOut(ids, null)).then(function () { scrollEnd(); }).catch(function (e) { addMsg('ai', '⚠ PYQ nahi nikal paaya: ' + (e && e.message || e), { err: true }); });
+    };
+    scrollEnd();
+  }
   async function pqAsk(q, ch) {
     if (!pqIntent(q)) return false;
     var papers = pqPapers(q), ids = pqChapters(q), nums = [];
     var m = q.match(/\bq\s?(\d{1,3})\b/ig); if (m) m.forEach(function (x) { nums.push(+x.replace(/\D/g, '')); });
+    var tids = pqTopics(q);
+    if (tids.length && !(nums.length && papers)) { await pqTopicOut(tids, papers); return true; }
     if (!ids.length && ch && PQ_OF[ch]) ids = PQ_OF[ch];
     var pn = papers ? papers.map(function (p) { return PQ.papers[p].t; }).join(' + ') : 'sab papers (2011–2026)';
     if (!ids.length && nums.length && papers) {
@@ -2470,6 +2520,7 @@
       var fsp = figSplit(answer); bubble.innerHTML = md(fsp.text, true); figAttach(bubble, fsp.ids, wantsFlash(q)); simAttach(bubble, fsp.sims);
       if (imgReq && engine === 'gemini') aiImageInto(bubble, q + '. Clean, colourful, well-labelled educational illustration for a Class 11/12 NCERT / NEET student. English labels, white background.');
       addMeta(bubble, label, docs);
+      try { pqSuggest(bubble, q, ch); } catch (se) {}
       history.push({ role: 'ai', text: answer, engine: label, docs: docs.slice(0, 3).map(function (d) { return { ch: d.ch, title: d.title }; }) });
     } catch (e) {
       err = friendly(e); bubble.className = 'msg ai err'; bubble.innerHTML = md(err);
