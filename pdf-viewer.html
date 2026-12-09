@@ -229,6 +229,11 @@
   #aiChips{display:flex; gap:8px; overflow-x:auto; padding:10px 0 6px; flex:none; -webkit-overflow-scrolling:touch;}
   #aiChips button{flex:none; padding:8px 12px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.06); font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap;}
   #aiMsgs{flex:1 1 auto; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:10px; padding:6px 0; -webkit-user-select:text; user-select:text;}
+  .qimg{display:block; width:100%; margin-top:8px; border-radius:12px; background:#fff;}
+  .pyqh{font-size:13px; color:var(--soft);} .pyqh b{color:var(--ink);}
+  .pyqb{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;}
+  .pyqb button{padding:8px 14px; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid var(--line); color:var(--ink); font:inherit; font-size:13.5px; font-weight:600;}
+  .pyqa{margin-top:8px; padding:10px 12px; border-radius:12px; background:rgba(52,211,153,.12); border:1px solid rgba(52,211,153,.4); font-size:14.5px;}
   .aiM{max-width:92%; padding:10px 13px; border-radius:16px; font-size:14.5px; line-height:1.55; overflow-wrap:anywhere; -webkit-user-select:text; user-select:text;}
   .aiM.u{align-self:flex-end; background:linear-gradient(135deg,#2563eb,#0891b2); color:#fff; border-bottom-right-radius:5px; white-space:pre-wrap;}
   .aiM.a{align-self:flex-start; background:rgba(255,255,255,.07); border:1px solid var(--line); border-bottom-left-radius:5px;}
@@ -440,6 +445,7 @@
 })();
 </script>
 <script src="remote-pdfs.js"></script>
+<script src="pyq-index.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1979,7 +1985,7 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
     function mk(think){
       var gc = { temperature: 0.4, maxOutputTokens: 4096 };
       if(think) gc.thinkingConfig = /gemini-3/.test(model) ? { thinkingLevel: 'minimal' } : { thinkingBudget: 0 };
-      return JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: msgs.map(function(m){ var pt = [{ text: m.t }]; if(m.i) pt.push({ inlineData: { mimeType: 'image/jpeg', data: m.i } }); return { role: m.r === 'u' ? 'user' : 'model', parts: pt }; }), generationConfig: gc });
+      return JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: msgs.map(function(m){ var pt = [{ text: m.t }]; if(m.i) pt.push({ inlineData: { mimeType: m.mime || 'image/jpeg', data: m.i } }); return { role: m.r === 'u' ? 'user' : 'model', parts: pt }; }), generationConfig: gc });
     }
     var res = await wto(postAuth(model, mk(true)), 12000);
     if(res.status === 400){ var r2 = await wto(postAuth(model, mk(false)), 12000); if(r2.ok) res = r2; }
@@ -2175,6 +2181,167 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
   function setPend(p){ pend = p; openAI(); pendShow(); setTimeout(function(){ try { ta.focus(); } catch(e){} }, 350); }
   window.skcAskArea = function(c){ setPend({ img: c.img, n: c.n, t: c.t, lbl: 'Ghera hua hissa (page ' + c.n + ')', def: 'Maine PDF mein ye hissa gher kar select kiya hai.' }); };
   window.skcAskCard = function(c){ setPend({ img: c.img, n: c.n, t: c.t, lbl: 'Flashcard (page ' + c.n + ')', def: 'Ye flashcard (PDF ka save kiya hua hissa) hai.' }); };
+  function addMsg(role, t){ var d = add(role === 'ai' ? 'a' : 'u', ''); if(role === 'ai') d.innerHTML = t; else d.textContent = t; return d; }
+  function scrollEnd(){ msgs.scrollTop = msgs.scrollHeight; }
+  /* ===== NEET PYQ (biology): chapter / year se purane sawal, offline ===== */
+  var PQ = window.PYQ_IDX || null, PQIMG = null;
+  function viewIds(){ var t = String(title).replace(/^.*?Ch\s*\d+\s*[\u00b7\-:]\s*/i, ''); return pqChapters(t); }
+  var PQ_STOP = new Set('the and for with this that kya hai hain mein se ka ki ke ko ne par aur jo konsa konse kaun kaise sawal sawaal question questions paper neet pyq batao bata dikhao dikha bhejo bhej aaya aaye aayi wala wale wali which what from are was chapter topic liye list sabhi saare sare all show give physics gaya gaye tha thi the pucha puchha puche kitne kitna ab tak abhi pehle pichle previous year years'.split(' '));
+  function pqTok(t) { return (String(t).toLowerCase().match(/[a-z0-9]+/g) || []).filter(function (w) { return w.length > 2 && !PQ_STOP.has(w) && !/^20\d\d$/.test(w); }); }
+  function pqNorm(t) { return String(t).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function pqChapters(text) {
+    var q = pqTok(text); if (!q.length) return []; var x = pqNorm(text), out = [];
+    Object.keys(PQ.chapters).forEach(function (id) {
+      var c = PQ.chapters[id], nmn = pqNorm(c[0]), nw = nmn.split(' '), as = new Set(pqTok(c[0] + ' ' + c[1])), sc = 0;
+      q.forEach(function (w) { if (as.has(w)) sc += (nw.indexOf(w) >= 0 || w.length >= 5) ? 2 : 1; });
+      if (sc && x.indexOf(nmn) >= 0) sc += 4;
+      if (sc) out.push({ id: id, sc: sc });
+    });
+    out.sort(function (a, b) { return b.sc - a.sc; });
+    if (!out.length) return [];
+    var top = out[0].sc; return out.filter(function (o) { return o.sc >= Math.max(2, top * 0.7); }).slice(0, 4).map(function (o) { return o.id; });
+  }
+  function pqPapers(t) {
+    var x = t.toLowerCase(), y = (x.match(/\b(20(?:1[1-9]|2[0-6]))\b/) || [])[1];
+    if (!y) { var m2 = x.match(/\b(?:neet|aipmt|pyq)\s?'?(1[1-9]|2[0-6])\b/); if (m2) y = '20' + m2[1]; }
+    if (!y) { if (/re-?\s?neet/.test(x)) return [0]; return null; }
+    var r = [];
+    PQ.papers.forEach(function (p, i) { if (p.t.indexOf(y) >= 0) r.push(i); });
+    if (!r.length) return null;
+    function pick(re) { var f = r.filter(function (i) { return re.test(PQ.papers[i].t.toLowerCase()); }); return f.length ? f : null; }
+    var f;
+    if (y === '2026') { if (/\bjune?\b|\bjun\b|re-?\s?neet/.test(x)) return [0]; if (/\bmay\b/.test(x)) return [1]; return r; }
+    if (/re-?\s?aipmt|re\s?-?\s?neet/.test(x) && (f = pick(/re-/))) return f;
+    if (/manipur/.test(x) && (f = pick(/manipur/))) return f;
+    if (/corona|covid/.test(x) && (f = pick(/corona/))) return f;
+    if (/odisha|orissa|karnataka/.test(x) && (f = pick(/odisha/))) return f;
+    if (/phase\s?-?\s?1|phase\s?-?\s?i\b|first phase/.test(x) && (f = pick(/phase 1/))) return f;
+    if (/phase\s?-?\s?2|phase\s?-?\s?ii\b|second phase/.test(x) && (f = pick(/phase 2/))) return f;
+    if (/prelim/.test(x) && (f = pick(/prelim/))) return f;
+    if (/\bmains?\b/.test(x) && (f = pick(/mains/))) return f;
+    return r;
+  }
+  function pqIntent(q) {
+    if (!PQ) return false;
+    var strong = /\b(pyq|pyqs|neet|aipmt|previous|pichh?le|puch+a|puch+e|pooch+a|pooch+e|kitne|20(1|2)\d)\b|\bq\s?\d+/i.test(q);
+    var qw = /\b(question|questions|sawal|sawaal|prashn|paper)\b/i.test(q);
+    var qn = /\bq\s?\d+/i.test(q) && /20(1|2)\d/.test(q);
+    if (!qn && !(strong && (qw || /\b(pyq|neet|aipmt|puch+a|puch+e|kitne)\b/i.test(q)))) return false;
+    if (/samjh|explain|derive|formula|proof|kyun|kaise|\bwhy\b|\bhow\b|solve|hal kar/i.test(q) && !/\b(pyq|neet|aipmt|pichh?le|previous|puch+a|puch+e|kitne|20(1|2)\d)\b/i.test(q)) return false;
+    return true;
+  }
+  var PQPAPER = {};
+  function pqLoadPaper(pi) {
+    if (!PQPAPER[pi]) PQPAPER[pi] = fetch('pyq/p' + pi + '.json').then(function (r) { if (!r.ok) throw new Error('pyq/p' + pi + '.json nahi mili'); return r.json(); }).then(function (j) { PQIMG = PQIMG || {}; for (var k in j) PQIMG[k] = j[k]; return j; }).catch(function (e) { PQPAPER[pi] = null; throw e; });
+    return PQPAPER[pi];
+  }
+  function pqLoadFor(list) {
+    var seen = {}, ps = []; list.forEach(function (pi) { if (!seen[pi]) { seen[pi] = 1; ps.push(pqLoadPaper(pi)); } });
+    return Promise.all(ps).then(function () { return PQIMG || {}; });
+  }
+  function pqBot(html) { var el = addMsg('ai', ''); el.innerHTML = html; scrollEnd(); return el; }
+  function pqHits(ids, papers) {
+    var res = []; (papers || PQ.papers.map(function (_, i) { return i; })).forEach(function (pi) { var m = PQ.papers[pi].q; Object.keys(m).forEach(function (n) { if (!ids || m[n].some(function (c) { return ids.indexOf(c) >= 0; })) res.push({ pi: pi, n: +n }); }); });
+    return res.sort(function (a, b) { return b.pi === a.pi ? a.n - b.n : a.pi - b.pi; });
+  }
+  async function pqShow(hits, off) {
+    var sl = hits.slice(off), data = await pqLoadFor(sl.map(function (h) { return h.pi; }));
+    sl.forEach(function (h) {
+      var d = data[h.pi + ':' + h.n]; if (!d) return;
+      var cn = PQ.papers[h.pi].q[h.n].map(function (c) { return PQ.chapters[c][0]; }).join(', ');
+      var el = pqBot('<div class="pyqh"><b>' + esc(PQ.papers[h.pi].t) + '</b> · Q' + h.n + ' · ' + esc(cn) + pqTopicLbl(h) + '</div><img class="qimg" alt="Q' + h.n + '" src="data:image/webp;base64,' + d.i + '"><div class="pyqb"><button data-a>✅ Answer</button><button data-e>💡 Samjhao</button></div>');
+      var a = el.querySelector('[data-a]'), e = el.querySelector('[data-e]');
+      a.onclick = function () { a.remove(); var t = !d.a ? 'Is sawal ki answer key yahan available nahi hai (bonus/dropped ya unclear).' : d.a === 'drop' ? 'Ye sawal NTA ne <b>drop</b> kiya tha (sabko marks mile).' : 'Sahi answer: <b>Option ' + d.a + '</b>' + (d.b ? ' (Option ' + d.b + ' bhi sahi maana gaya)' : ''); el.insertAdjacentHTML('beforeend', '<div class="pyqa">' + t + '</div>'); scrollEnd(); };
+      e.onclick = async function () {
+        if (!(st && st.key)) { el.insertAdjacentHTML('beforeend', '<div class="pyqa">Samjhane ke liye internet aur ⚙ Settings mein Gemini key chahiye.</div>'); return; }
+        e.remove(); var x = document.createElement('div'); x.className = 'pyqa'; x.textContent = 'Samjha raha hoon…'; el.appendChild(x);
+        try {
+          var g = await gemini(RULES, [{ r: 'u', t: 'Photo mein NEET ka ek biology sawal hai.' + ((d.a === 'drop' || !d.a) ? '' : ' NTA answer key ke mutabik sahi option: ' + d.a + '.') + ' Simple Hinglish mein step-by-step samjhao ki ye option kyun sahi hai, zaroori formula likho. Sahi option badalna mat.', i: d.i, mime: 'image/webp' }], function (t) { x.innerHTML = md(t); });
+          x.innerHTML = md(g.t);
+        } catch (er) { x.textContent = '⚠ ' + (er && er.message || 'Jawab nahi aaya'); }
+        scrollEnd();
+      };
+    });
+    var left = hits.length - off - sl.length;
+    if (left > 0) { var more = pqBot('<div class="pyqb"><button>➕ Aur dikhao (' + left + ' baaki)</button></div>'); more.querySelector('button').onclick = function () { more.remove(); pqShow(hits, off + 5); }; }
+  }
+  /* ===== topic-level PYQ (YDSE, Krebs cycle...) + "recent PYQ" suggestion ===== */
+  function pqTopics(text) {
+    var q = pqTok(text); if (!q.length || !PQ || !PQ.topics) return [];
+    if (!PQ._tw) { PQ._tw = {}; Object.keys(PQ.topics).forEach(function (id) { var t = PQ.topics[id]; new Set(pqTok(t[0] + ' ' + t[1])).forEach(function (w) { PQ._tw[w] = (PQ._tw[w] || 0) + 1; }); }); }
+    var out = [], x = pqNorm(text);
+    Object.keys(PQ.topics).forEach(function (id) {
+      var t = PQ.topics[id], nw = pqNorm(t[0]).split(' '), as = new Set(pqTok(t[0] + ' ' + t[1])), sc = 0, cw = new Set(pqTok(PQ.chapters[t[2]][0] + ' ' + PQ.chapters[t[2]][1])), chn = new Set(pqTok(PQ.chapters[t[2]][0])), nmn = pqNorm(t[0]);
+      q.forEach(function (w) { if (as.has(w) && !(cw.has(w) && !(nw.indexOf(w) >= 0 && !chn.has(w)) && nmn !== w)) { var n = PQ._tw[w]; sc += (n <= 2 ? 2 : n <= 5 ? 1 : 0.3) + (nw.indexOf(w) >= 0 ? 0.5 : 0); } });
+      if (sc >= 2) out.push({ id: id, sc: sc });
+    });
+    if (!out.length) return [];
+    out.sort(function (a, b) { return b.sc - a.sc; });
+    var top = out[0].sc;
+    return out.filter(function (o) { return o.sc >= top * 0.8; }).slice(0, 3).map(function (o) { return o.id; });
+  }
+  function pqTNames(tids) { return tids.map(function (t) { return PQ.topics[t][0]; }).join(' / '); }
+  function pqTopicLbl(h) { var g = PQ.tags && PQ.tags[h.pi + ':' + h.n]; return g && g.length ? ' · 🔖 ' + g.map(function (t) { return PQ.topics[t] ? PQ.topics[t][0] : t; }).join(', ') : ''; }
+  function pqHitsT(tids, papers) {
+    var res = []; (papers || PQ.papers.map(function (_, i) { return i; })).forEach(function (pi) { Object.keys(PQ.papers[pi].q).forEach(function (n) { var g = PQ.tags[pi + ':' + n]; if (g && g.some(function (t) { return tids.indexOf(t) >= 0; })) res.push({ pi: pi, n: +n }); }); });
+    return res.sort(function (a, b) { return b.pi === a.pi ? a.n - b.n : a.pi - b.pi; });
+  }
+  async function pqTopicOut(tids, papers) {
+    var hits = pqHitsT(tids, papers), nm = pqTNames(tids), pn = papers ? papers.map(function (p) { return PQ.papers[p].t; }).join(' + ') : '';
+    if (!hits.length) {
+      var any = papers ? pqHitsT(tids, null) : [], chs = []; tids.forEach(function (t) { if (chs.indexOf(PQ.topics[t][2]) < 0) chs.push(PQ.topics[t][2]); });
+      var el = pqBot('<b>' + esc(nm) + '</b>: ' + (papers ? esc(pn) + ' mein is topic ka koi sawal nahi mila.' : 'is topic ka koi sawal nahi mila.') + (any.length ? ' Baaki saalon mein ' + any.length + ' sawal hain.' : '') + '<div class="pyqb">' + (any.length ? '<button data-k="all">Sab saal ke ' + esc(nm) + ' sawal</button>' : '') + '<button data-k="ch">Poore chapter ke sawal' + (papers ? ' (' + esc(pn) + ')' : '') + '</button></div>');
+      el.querySelector('[data-k=ch]').onclick = function () { pqChapterOut(chs, papers); };
+      var ab = el.querySelector('[data-k=all]'); if (ab) ab.onclick = function () { pqTopicOut(tids, null); };
+      return;
+    }
+    var per = {}; hits.forEach(function (h) { per[h.pi] = (per[h.pi] || 0) + 1; });
+    pqBot('<b>' + esc(nm) + '</b>: ' + hits.length + ' sawal mile — ' + Object.keys(per).map(function (p) { return esc(PQ.papers[p].t) + ': ' + per[p]; }).join(', ') + ' <small>(offline, naye saal pehle)</small><div class="pyqh" style="margin-top:4px">Topic sawal ke text se pehchana gaya hai; image/formula-only sawal chhoot sakte hain — wo chapter search se mil jayenge.</div>');
+    await pqShow(hits, 0);
+  }
+  function pqSuggest(bubble, q, ch) {
+    if (!PQ || !bubble || bubble.classList.contains('err')) return;
+    var tids = pqTopics(q), ids = [], nm = '';
+    if (tids.length) { if (!pqHitsT(tids, null).length) tids = []; }
+    if (tids.length) nm = pqTNames(tids);
+    else { ids = pqChapters(q); if (!ids.length) ids = viewIds(); if (!ids.length || !pqHits(ids, null).length) return; nm = ids.slice(0, 2).map(function (c) { return PQ.chapters[c][0]; }).join(' / '); }
+    var d = document.createElement('div'); d.className = 'pyqb'; d.innerHTML = '<button>📝 ' + esc(nm) + ' ke recent saal ke PYQ dekhna chahte ho?</button>';
+    bubble.appendChild(d);
+    d.querySelector('button').onclick = function () {
+      d.remove(); addMsg('user', nm + ' ke recent PYQ dikhao');
+      (tids.length ? pqTopicOut(tids, null) : pqChapterOut(ids, null)).then(function () { scrollEnd(); }).catch(function (e) { addMsg('ai', '⚠ PYQ nahi nikal paaya: ' + (e && e.message || e), { err: true }); });
+    };
+    scrollEnd();
+  }
+  async function pqAsk(q, ch) {
+    if (!pqIntent(q)) return false;
+    var papers = pqPapers(q), ids = pqChapters(q), nums = [];
+    var m = q.match(/\bq\s?(\d{1,3})\b/ig); if (m) m.forEach(function (x) { nums.push(+x.replace(/\D/g, '')); });
+    var tids = pqTopics(q);
+    if (tids.length && !(nums.length && papers)) { await pqTopicOut(tids, papers); return true; }
+    if (!ids.length) ids = viewIds();
+    var pn = papers ? papers.map(function (p) { return PQ.papers[p].t; }).join(' + ') : 'sab papers (2011–2026)';
+    if (!ids.length && nums.length && papers) {
+      var hs = []; papers.forEach(function (pi) { nums.forEach(function (n) { if (PQ.papers[pi].q[n]) hs.push({ pi: pi, n: n }); }); });
+      if (!hs.length) { pqBot('Biology ke sawal paper ke hisaab se Q1/Q46/Q91 se Q180/200 tak alag-alag numbering mein hain. Q number ke saath saal bhi likho (jaise NEET 2024 Q150). Physics/Chemistry yahan nahi hain.'); return true; }
+      await pqShow(hs, 0); return true;
+    }
+    if (!ids.length) {
+      var all = pqHits(null, papers), cnt = {}; all.forEach(function (h) { PQ.papers[h.pi].q[h.n].forEach(function (c) { cnt[c] = (cnt[c] || 0) + 1; }); });
+      var el = pqBot('<b>' + esc(pn) + '</b>: biology ke ' + all.length + ' sawal. Chapter chuno 👇<div class="pyqb">' + Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).map(function (c) { return '<button data-c="' + c + '">' + esc(PQ.chapters[c][0]) + ' (' + cnt[c] + ')</button>'; }).join('') + '</div>');
+      el.querySelectorAll('button').forEach(function (b) { b.onclick = function () { var c = b.dataset.c; pqChapterOut([c], papers); }; });
+      return true;
+    }
+    await pqChapterOut(ids, papers); return true;
+  }
+  async function pqChapterOut(ids, papers) {
+    var hits = pqHits(ids, papers), nm = ids.map(function (c) { return PQ.chapters[c][0]; }).join(' / ');
+    if (!hits.length) { pqBot('<b>' + esc(nm) + '</b> ka koi sawal nahi mila' + (papers ? ' (' + esc(papers.map(function (p) { return PQ.papers[p].t; }).join(' + ')) + ' mein).' : '.')); return; }
+    var per = {}; hits.forEach(function (h) { per[h.pi] = (per[h.pi] || 0) + 1; });
+    pqBot('<b>' + esc(nm) + '</b>: ' + hits.length + ' sawal mile — ' + Object.keys(per).map(function (p) { return esc(PQ.papers[p].t) + ': ' + per[p]; }).join(', ') + ' <small>(offline)</small><div class="pyqh" style="margin-top:4px">2011 se 2026 tak ke papers ka index hai.</div>');
+    await pqShow(hits, 0);
+  }
+
   async function ask(qq, img, pn){
     if(busy) return;
     var fromP = false, uq = '';
@@ -2184,6 +2351,11 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
     var ubb = add('u', fromP ? (askLbl + (uq ? ' \u2014 ' + uq : '')) : (typeof qq === 'string' && img ? (askLbl || 'Flashcard (page ' + pn + ') \u2014 Ask AI') : q));
     if(img && ubb){ var ti = document.createElement('img'); ti.src = 'data:image/jpeg;base64,' + img; ti.style.cssText = 'display:block;max-width:100%;max-height:150px;margin-bottom:6px;border-radius:8px;background:#fff'; ubb.insertBefore(ti, ubb.firstChild); }
     st = lsGet(SK, {}); busy = true; go.disabled = true;
+    if(!img && !fromP){
+      var pqd = false;
+      try { pqd = await pqAsk(q); } catch(pe){ add('a', '\u26a0 PYQ nahi nikal paaya: ' + (pe && pe.message || pe)); pqd = true; }
+      if(pqd){ busy = false; go.disabled = false; msgs.scrollTop = msgs.scrollHeight; return; }
+    }
     var bub = add('a', ''); bub.innerHTML = '<span style="color:var(--soft)">Soch raha hun…</span>';
     var on = function(t){ bub.innerHTML = md(t); msgs.scrollTop = msgs.scrollHeight; };
     var mode = st.mode || 'auto', online = navigator.onLine !== false, eng = 'none';
@@ -2211,6 +2383,7 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
         }
         if(!ans) throw new Error('Khaali jawab aaya.');
         bub.innerHTML = md(ans) + '<span class="eng">' + esc(label) + '</span>';
+        try { pqSuggest(bub, q); } catch(se){}
         hist.push({ r: 'u', t: q }, { r: 'a', t: ans });
       }
     } catch(e){ bub.className = 'aiM a err'; bub.innerHTML = md(nice(e)); }
