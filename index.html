@@ -2398,15 +2398,14 @@
       var cn = PQ.papers[h.pi].q[h.n].map(function (c) { return PQ.chapters[c][0]; }).join(', ');
       var el = pqBot('<div class="pyqh"><b>' + esc2(PQ.papers[h.pi].t) + '</b> · Q' + h.n + ' · ' + esc2(cn) + pqTopicLbl(h) + '</div><img class="qimg" alt="Q' + h.n + '" src="data:image/webp;base64,' + d.i + '"><div class="pyqb"><button data-a>✅ Answer</button><button data-e>💡 Samjhao</button></div>');
       var a = el.querySelector('[data-a]'), e = el.querySelector('[data-e]');
-      a.onclick = function () { a.remove(); var t = !d.a ? 'Is sawal ki answer key yahan available nahi hai (bonus/dropped ya unclear).' : d.a === 'drop' ? 'Ye sawal NTA ne <b>drop</b> kiya tha (sabko marks mile).' : 'Sahi answer: <b>Option ' + d.a + '</b>' + (d.b ? ' (Option ' + d.b + ' bhi sahi maana gaya)' : ''); el.insertAdjacentHTML('beforeend', '<div class="pyqa">' + t + '</div>'); scrollEnd(); };
+      a.onclick = function () { a.remove(); var t = !d.a ? 'Is sawal ki answer key yahan available nahi hai (bonus/dropped ya unclear).' : d.a === 'drop' ? 'Ye sawal NTA ne <b>drop</b> kiya tha (sabko marks mile).' : 'Sahi answer: <b>Option ' + d.a + '</b>' + (d.b ? ' (Option ' + d.b + ' bhi sahi maana gaya)' : ''); el.insertAdjacentHTML('beforeend', '<div class="pyqa">' + t + '</div>'); var ax = el.lastElementChild; if (ax) ax.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
       e.onclick = async function () {
         if (!S.key) { el.insertAdjacentHTML('beforeend', '<div class="pyqa">Samjhane ke liye internet aur ⚙ Settings mein Gemini key chahiye.</div>'); return; }
-        e.remove(); var x = document.createElement('div'); x.className = 'pyqa'; x.textContent = 'Samjha raha hoon…'; el.appendChild(x);
+        e.remove(); var x = document.createElement('div'); x.className = 'pyqa'; x.textContent = 'Samjha raha hoon…'; el.appendChild(x); x.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         try {
           var g = await askGemini(RULES, [{ role: 'user', text: 'Photo mein NEET ka ek biology sawal hai.' + ((d.a === 'drop' || !d.a) ? '' : ' NTA answer key ke mutabik sahi option: ' + d.a + '.') + ' Simple Hinglish mein step-by-step samjhao ki ye option kyun sahi hai, zaroori formula likho. Sahi option badalna mat.', img: { mime: 'image/webp', data: d.i } }], function (t) { x.innerHTML = md(t); }, thinkPlan('samjhao', true));
           x.innerHTML = md(g.text);
         } catch (er) { x.textContent = '⚠ ' + (er && er.message || 'Jawab nahi aaya'); }
-        scrollEnd();
       };
     });
     var left = hits.length - off - sl.length;
